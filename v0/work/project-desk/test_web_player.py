@@ -4,7 +4,7 @@ import asyncio
 import tempfile
 import time
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 from PIL import Image
 
@@ -68,6 +68,20 @@ async def check(path):
             spotify.song_request("Please put on golden hour", play_only=True)
             == "golden hour"
         )
+        for phrase in ("play Amber Vale", "play some Amber Vale",
+                       "Hey Mona, play music by Amber Vale.", "Play songs by Amber Vale"):
+            assert spotify.song_request(phrase, play_only=True) == "Amber Vale"
+        previous = spotify.Track(title="Unrelated", artist="Another Band", playing=True)
+        requested = spotify.Track(title="New song", artist="Singer, Guest", playing=True)
+        assert not spotify.matches_request("Singer", previous)
+        assert not spotify.matches_request("Singer", spotify.Track(title="Song", artist="Singer"))
+        assert spotify.matches_request("Singer", requested)
+        assert spotify.matches_request("New Song by Guest", requested)
+        assert not spotify.matches_request("New Song by Someone Else", requested)
+        with patch.object(spotify, "player", side_effect=[previous, requested]):
+            assert await s.music.confirm_request(web, "Singer", lambda: True)
+            assert s.music.track == requested
+            assert not await s.music.confirm_request(web, "Singer", lambda: False)
         tap(TALK)
         assert s.song_input
         s.speech("Hold TALK to speak", final="Play Song by Artist")
@@ -96,6 +110,7 @@ async def check(path):
                 web, "picture", return_value=Image.new("RGB", (480, 320))
             ) as picture,
             patch.object(web, "keyboard", return_value=True) as keys,
+            patch.object(s.music, "confirm_request", AsyncMock(return_value=True)) as confirm,
         ):
 
             async def show(page, playable=True):
@@ -112,6 +127,12 @@ async def check(path):
             await show(2)
             assert keys.call_count == 2 and not web.browsing
             keys.assert_called_with("F4", "Example")
+            confirm.return_value = False
+            s.search_song("Singer", autoplay=True)
+            await show(2)
+            await show(3)
+            assert not web.browsing and s.song == "Singer" and "Enter" in s.song_status
+            tap(BACK)
             for cancel in ("back", "deadline", "lock"):
                 keys.reset_mock()
                 s.search_song("Example", autoplay=True)

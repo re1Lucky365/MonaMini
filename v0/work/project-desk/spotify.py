@@ -7,6 +7,7 @@ import secrets
 import subprocess
 import threading
 import time
+import unicodedata
 from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
@@ -67,7 +68,7 @@ def song_request(words, explicit=False, play_only=False):
             r"^(?:lay|hey|played|playing|plays)\s+", "", words, flags=re.IGNORECASE
         )
     query = re.sub(
-        r"^(?:(?:me|the song|the track|some music by|some songs by|on spotify)\b[\s,:-]*)+",
+        r"^(?:(?:me|the song|the track|(?:(?:some )?(?:music|songs)|a song|some song) (?:by|from)|on spotify)\b[\s,:-]*)+",
         "",
         query,
         flags=re.IGNORECASE,
@@ -75,6 +76,9 @@ def song_request(words, explicit=False, play_only=False):
     query = re.sub(
         r"(?: on spotify| for me|,? please)+$", "", query, flags=re.IGNORECASE
     )
+    # Strip a conversational prefix only for unqualified searches.
+    if not re.search(r"\s+by\s+", query, re.I):
+        query = re.sub(r"^some\s+(?=\S+\s+\S+)", "", query, flags=re.I)
     query = query.replace('"', "").replace("“", "").replace("”", "").strip(" ,.!?…-")
     query = re.sub(
         r"\b(?:[A-Z][ .-]+){2,}[A-Z]\b", lambda m: re.sub(r"[^A-Z]", "", m[0]), query
@@ -86,6 +90,26 @@ def song_request(words, explicit=False, play_only=False):
     ):
         return None
     return query.strip(" ,.!?")[:110] or None
+
+
+def matches_request(query, track):
+    """Confirm playback against the local media session, including co-credits."""
+    def norm(text):
+        return "".join(c for c in unicodedata.normalize("NFKD", text.lower())
+                       if c.isalnum())
+
+    if not track.playing or not track.title:
+        return False
+    title, artist = norm(track.title), norm(track.artist)
+    parts = re.split(r"\s+by\s+", query, flags=re.I)
+    if len(parts) > 1:
+        wanted = norm(" by ".join(parts[:-1]))
+        who = norm(parts[-1])
+        return bool(wanted and who and wanted in title and who in artist)
+    wanted = norm(query)
+    credits = {norm(a) for a in re.split(r",\s+|\s+(?:&|feat\.?|ft\.?)\s+", track.artist, flags=re.I)}
+    return bool(wanted and (wanted in title or wanted in credits or
+                            wanted in (artist, title + artist)))
 
 
 def airplay_config(path):
@@ -245,6 +269,23 @@ class Music:
                     await asyncio.to_thread(player, pid, "Pause", air, web)
                     self.due = 0
                     return pid, air, web, before
+
+    async def confirm_request(self, proc, query, active):
+        """Wait for actual Spotify playback. A sent key alone proves nothing."""
+        pid = proc.pid
+        deadline = time.monotonic() + 6
+        while pid and active() and time.monotonic() < deadline:
+            async with self.lock:
+                if not active() or self.process is not proc or self.source() != (pid, False, True):
+                    return False
+                with suppress(OSError, ImportError, ValueError, TypeError):
+                    current = await asyncio.to_thread(player, pid, None, False, True)
+                    if active() and matches_request(query, current):
+                        self.track = current
+                        self.due = 0
+                        return True
+            await asyncio.sleep(0.2)
+        return False
 
     async def restore(self, receipt):
         if not receipt:

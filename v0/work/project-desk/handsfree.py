@@ -1118,10 +1118,13 @@ class Assistant:
                     if song and (
                         choosing_song or spotify.song_request(request, play_only=True)
                     ):
+                        # The user replaced the interrupted track. A failed lookup
+                        # must not turn into an implicit resume of the old music.
+                        restore = False
                         if self.restricted:
-                            restore = not await self.play_locked(song)
+                            await self.play_locked(song)
                         else:
-                            restore = not self.screen.search_song(song, autoplay=True)
+                            self.screen.search_song(song, autoplay=True)
                         return
                     if song and not turn and not self.restricted:
                         self.screen.draft_song(song)

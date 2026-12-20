@@ -32,7 +32,9 @@ Copy the `player` directory with Desk. Its large-print view runs only on the Spo
 
 Open Spotify. Use ↓ for AirPlay or ↑ for Browse. Enter pauses or resumes a song and ← → skip tracks from the player. Back returns from Browse to the player. Back again keeps the current track playing while you switch apps.
 
-For hands-free playback, say **“Hey Mona, play Golden Hour by JVKE”** with wake enabled. On the lock screen this also requires `locked_spotify` and `locked_public`. Desk sends a local keyboard search and activates a matching song on the fresh results page once. Back cancels a pending request. If the player cannot match a playable row, give the title and artist again or unlock and pick manually. Say **“Hey Mona, play a song”** to have Mona ask for the title.
+With the wake word enabled, say **“Hey Mona, play Golden Hour by JVKE”** or ask for an artist by name. For artist requests, Mona prioritises tracks that credit the artist, including collaborations. She tries a different track if the paused one is visible among the results. Say **“Hey Mona, play a song”** to have Mona ask for a title.
+
+Desk activates one matching result on the fresh search page and waits for the media session to confirm playback. A failed request leaves the previous song paused. On an unlocked screen you can use Enter to choose manually or Back to cancel a pending request. Locked playback requires both `locked_spotify` and `locked_public`.
 
 For manual selection, hold TALK in Spotify and dictate the artist and song. Undo drops one word, TALK replaces the draft, and Back cancels. Enter submits the query. Pick an item with ↑ ↓ and press Enter to activate the highlighted control. Changing pages may interrupt playback. Suggestions from Codex stay as editable drafts.
 

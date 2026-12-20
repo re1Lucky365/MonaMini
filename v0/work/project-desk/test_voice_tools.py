@@ -328,6 +328,7 @@ async def check(path):
             patch.object(player, "keyboard", return_value=True) as send,
             patch.object(player, "playback_marker") as probe,
             patch.object(player, "picture") as picture,
+            patch.object(screen.music, "confirm_request", AsyncMock(return_value=True)) as confirm,
         ):
             for speech in (
                 ("Please play Example by Singer",),
@@ -350,7 +351,12 @@ async def check(path):
             probe.side_effect = [(2, True), OSError("connection lost")]
             await request("Play Example")
             send.assert_called_once_with("F2", "Example")
-            restore.assert_awaited_once_with("receipt")
+            restore.assert_not_awaited()
+            confirm.return_value = False
+            probe.side_effect = [(3, False), (4, True)]
+            await request("Play Amber Vale")
+            assert confirm.await_args.args[:2] == (player, "Amber Vale")
+            restore.assert_not_awaited()
             send.reset_mock()
 
             def unlocked():

@@ -48,13 +48,20 @@
     const artist=parts.length>1 ? normal(parts.pop()) : '';
     const title=normal(parts.join(' by '));
     if(!title) return;
-    return list.find(({node,name,detail,kind})=>{
-      if(kind!=='▶' || !node.isConnected || node.disabled ||
-         node.getAttribute('aria-disabled')==='true' || /^pause\b/i.test(label(node))) return false;
-      const track=normal(name), who=normal(detail);
-      if(artist) return track.includes(title) && who.includes(artist);
-      return track.includes(title) || who===title || track+who===title;
-    })?.node;
+    const eligible=list.filter(({node,kind})=>kind==='▶' && node.isConnected &&
+      !node.disabled && node.getAttribute('aria-disabled')!=='true' && !/^pause\b/i.test(label(node)));
+    const credited = (row, who) => row.artists.some(a=>normal(a)===who) || normal(row.detail)===who;
+    if(artist) return eligible.find(row=>normal(row.name).includes(title) && credited(row,artist))?.node;
+    // Prefer a credited performer over an unrelated song named after them.
+    // For an artist request, avoid the paused track when another song is available.
+    const byArtist = eligible.filter(row=>credited(row,title));
+    if (byArtist.length) {
+      const current = document.querySelector('[data-testid="now-playing-widget"] a[href*="/track/"]');
+      const other = current && byArtist.find(row=>row.track && row.track!==current.pathname);
+      return (other || byArtist[0]).node;
+    }
+    return eligible.find(row=>normal(row.name)===title)?.node ||
+      eligible.find(row=>normal(row.name).includes(title) || normal(row.name+row.detail)===title)?.node;
   }
   const newNode = (tag,text) => {
     const n=document.createElement(tag); n.textContent=text; return n;
@@ -62,12 +69,12 @@
   function visibleControls() {
     const main = document.querySelector('main,[role="main"]') || document;
     const rows = [], seen=new Set();
-    function add(node,name,detail,kind){
+    function add(node,name,detail,kind,artists=[],track=''){
       if(!node || !name || node.disabled || !node.isConnected || node.closest('[aria-hidden=true]')) return;
       const id = (node.href || name) + '-' + detail;
       if (seen.has(id)) return;
       seen.add(id);
-      rows.push({node,name,detail,kind});
+      rows.push({node,name,detail,kind,artists,track});
     }
     // Only locally mounted, user-visible navigation and music controls.
     if(!library){
@@ -78,9 +85,11 @@
       for(const row of main.querySelectorAll('[data-testid="tracklist-row"],[role="row"][aria-rowindex]')){
         const song = row.querySelector('a[href*="/track/"]');
         const name = clean(song?.innerText || row.querySelector('[data-testid="internal-track-link"],[dir="auto"]')?.innerText);
-        const artist = Array.from(row.querySelectorAll('a[href*="/artist/"]')).map(label).join(', ');
+        const artists = Array.from(row.querySelectorAll('a[href*="/artist/"]'))
+          .map(link=>clean(link.innerText) || label(link)).filter(Boolean);
         const btn = row.querySelector('button[data-testid="play-button"],button[aria-label^="Play "],button[aria-label^="Pause "]');
-        if(name) add(btn||song,name,artist||label(btn)||'Track',btn?'▶':'♫');
+        if(name) add(btn||song,name,artists.join(', ')||label(btn)||'Track',
+          btn?'▶':'♫',artists,song?.pathname);
       }
     }
     if(library || !rows.length) {

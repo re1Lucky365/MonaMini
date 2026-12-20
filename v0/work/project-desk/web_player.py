@@ -205,8 +205,20 @@ class Browser:
                     self.next_frame = time.monotonic() + 0.3
                 else:
                     self.next_frame = 0
-                if code == "F4" and ok:
+                if code == "F4":
+                    def active():
+                        return (current == self.generation and self.browsing
+                                and screen.mode == "spotify" and not screen.settings.locked
+                                and screen.music.process is self and screen.song is None)
+
+                    played = ok and await screen.music.confirm_request(self, query, active)
+                    if not active():
+                        return
                     self.close_view()
+                    if not played:
+                        screen.draft_song(query)
+                        screen.song_status = "Couldn’t start playback · Enter to choose"
+                    screen.paint()
                 if code in ("Return", "F4"):
                     screen.music.due = 0
             except Exception:  # noqa: BLE001 - X11 can close during a key event
@@ -268,7 +280,8 @@ class Browser:
                         elif page is not None and page != previous and ready:
                             # The extension also verifies the title and artist against
                             # this exact query before activating a single matching row.
-                            return await asyncio.to_thread(self.keyboard, "F4", query)
+                            sent = await asyncio.to_thread(self.keyboard, "F4", query)
+                            return sent and await screen.music.confirm_request(self, query, active)
                     await asyncio.sleep(0.15)
             except Exception:  # noqa: BLE001 - X11 drivers can fail during a player restart
                 return False
