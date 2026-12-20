@@ -1,0 +1,53 @@
+@echo -off
+map -r
+if exist fs0:\up7000-status\usb.id then
+  echo UEFI shell reached the Cruzer > fs0:\up7000-status\firmware.txt
+  fs0:\efi\boot\bootx64.efi
+  goto done
+endif
+if exist fs1:\up7000-status\usb.id then
+  echo UEFI shell reached the Cruzer > fs1:\up7000-status\firmware.txt
+  fs1:\efi\boot\bootx64.efi
+  goto done
+endif
+if exist fs2:\up7000-status\usb.id then
+  echo UEFI shell reached the Cruzer > fs2:\up7000-status\firmware.txt
+  fs2:\efi\boot\bootx64.efi
+  goto done
+endif
+if exist fs3:\up7000-status\usb.id then
+  echo UEFI shell reached the Cruzer > fs3:\up7000-status\firmware.txt
+  fs3:\efi\boot\bootx64.efi
+  goto done
+endif
+if exist fs4:\up7000-status\usb.id then
+  echo UEFI shell reached the Cruzer > fs4:\up7000-status\firmware.txt
+  fs4:\efi\boot\bootx64.efi
+  goto done
+endif
+if exist fs5:\up7000-status\usb.id then
+  echo UEFI shell reached the Cruzer > fs5:\up7000-status\firmware.txt
+  fs5:\efi\boot\bootx64.efi
+  goto done
+endif
+if exist fs6:\up7000-status\usb.id then
+  echo UEFI shell reached the Cruzer > fs6:\up7000-status\firmware.txt
+  fs6:\efi\boot\bootx64.efi
+  goto done
+endif
+if exist fs7:\up7000-status\usb.id then
+  echo UEFI shell reached the Cruzer > fs7:\up7000-status\firmware.txt
+  fs7:\efi\boot\bootx64.efi
+  goto done
+endif
+if exist fs8:\up7000-status\usb.id then
+  echo UEFI shell reached the Cruzer > fs8:\up7000-status\firmware.txt
+  fs8:\efi\boot\bootx64.efi
+  goto done
+endif
+if exist fs9:\up7000-status\usb.id then
+  echo UEFI shell reached the Cruzer > fs9:\up7000-status\firmware.txt
+  fs9:\efi\boot\bootx64.efi
+  goto done
+endif
+:done

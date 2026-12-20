@@ -1,0 +1,59 @@
+#!/usr/bin/python3
+import fcntl
+import json
+import struct
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+assets = Path("/usr/local/share/up7000-lcd")
+vt_number = 8
+
+def activate(vt, number):
+    fcntl.ioctl(vt, 0x5606, number)
+    fcntl.ioctl(vt, 0x5607, number)
+
+def show(vt):
+    panel, = [p for p in Path("/sys/class/graphics").glob("fb[0-9]*")
+              if (p / "name").read_text().strip() == "ili9486drmfb"]
+    display = Path("/dev") / panel.name
+    with display.open("rb+", buffering=0) as fb:
+        fcntl.ioctl(fb, 0x4610, struct.pack("II", vt_number, int(panel.name[2:])))
+        activate(vt, vt_number)
+        fcntl.ioctl(vt, 0x4b3a, 1)  # KD_GRAPHICS
+        fcntl.ioctl(fb, 0x4611, 0)  # FB_BLANK_UNBLANK
+
+    port = Path("/sys/kernel/debug/dri/spi35.0/command")
+    line = []
+    for word in json.loads((assets / "panel-init.json").read_text()) + [None]:
+        if word is not None and word <= 255:
+            line.append(word)
+            continue
+        if line:
+            port.write_text(" ".join(f"{byte:02x}" for byte in line) + "\n")
+            line.clear()
+        if word is None:
+            break
+        if word >> 24 == 2:
+            time.sleep((word & 0xffff) / 1000)
+        elif word >> 24 == 1:
+            line.append(word & 255)
+        else:
+            raise ValueError("Unknown LCD initialization instruction")
+    subprocess.run(["/usr/local/libexec/up7000-write-flower", display, assets / "flower.rgb565"], check=True)
+
+def restore(vt):
+    fcntl.ioctl(vt, 0x4b3a, 0)  # KD_TEXT
+    if Path("/sys/class/tty/tty0/active").read_text().strip() == f"tty{vt_number}":
+        activate(vt, 1)
+
+with open(f"/dev/tty{vt_number}", "rb+", buffering=0) as vt:
+    if sys.argv[1:] == ["--restore"]:
+        restore(vt)
+    else:
+        try:
+            show(vt)
+        except Exception:
+            restore(vt)
+            raise

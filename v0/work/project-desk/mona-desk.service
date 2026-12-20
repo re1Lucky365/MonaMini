@@ -1,0 +1,26 @@
+[Unit]
+Description=Mona Desk project picker and voice coding
+After=pipewire.service wireplumber.service
+Wants=pipewire.service
+Conflicts=mona-talk.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/mona-desk
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONPATH=%h/.local/share/mona-talk:%h/.local/share/mona-key-test
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=XAUTHORITY=%t/mona-player/auth
+# Restore before loading the voice model. The monitor also handles late USB arrival.
+ExecStartPre=-/usr/bin/python3 %h/.local/share/mona-desk/dial.py
+# tty1 shares the SPI panel. Hide just its cursor while Desk owns the display.
+ExecStartPre=-/bin/sh -c '/usr/bin/setterm --term linux --cursor off | /usr/bin/sudo -n /usr/bin/tee /dev/tty1 >/dev/null'
+ExecStopPost=-/bin/sh -c '/usr/bin/setterm --term linux --cursor on | /usr/bin/sudo -n /usr/bin/tee /dev/tty1 >/dev/null'
+ExecStart=%h/.local/share/mona-talk/venv/bin/python -u %h/.local/share/mona-desk/desk.py
+Restart=on-failure
+RestartSec=3
+UMask=0077
+TimeoutStopSec=12
+
+[Install]
+WantedBy=default.target

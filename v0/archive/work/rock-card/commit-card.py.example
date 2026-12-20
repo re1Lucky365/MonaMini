@@ -1,0 +1,76 @@
+import base64
+import errno
+import json
+import shutil
+from pathlib import Path
+from dissect.fat import FATFS
+from dissect.extfs import ExtFS
+
+root_edits = json.loads((stage/'root-edits.json').read_text())
+fat_before = (stage/'config-original.img').read_bytes()
+fat_after = (stage/'config-new.img').read_bytes()
+assert len(fat_before) == len(fat_after) == parts[0]['TotalSize']
+assert fat_before == part(1).read()
+fatpos = parts[0]['PartitionMapPartitionOffset']
+rootpos = parts[2]['PartitionMapPartitionOffset']
+root_changes = [(rootpos+off,base64.b64decode(old,validate=True),base64.b64decode(new,validate=True)) for off,old,new in root_edits]
+assert all(rootpos <= off < rootpos+parts[2]['TotalSize'] and len(old)==len(new)==512 and off%512==0 for off,old,new in root_changes)
+fat_changes = [(fatpos+i,fat_before[i:i+512],fat_after[i:i+512]) for i in range(0,len(fat_before),512) if fat_before[i:i+512] != fat_after[i:i+512]]
+assert 0<len(root_changes)<2048 and 0<len(fat_changes)<=32
+changes = root_changes+fat_changes
+assert len({off for off,_,_ in changes})==len(changes)
+checkdisk()
+for off,old,new in changes:
+    assert os.pread(fd,512,off)==old, f'Card changed before update at {off}'
+    assert old!=new
+manifest=stage/'exact-changed-sectors.json'
+with manifest.open('x') as out:
+    os.chmod(manifest,0o600)
+    json.dump([[off,old.hex(),new.hex()] for off,old,new in changes],out)
+    out.flush();os.fsync(out.fileno())
+
+def verify_card():
+    x=ExtFS(part(3))
+    expected=[
+      ('/etc/ssh/authorized_keys/radxa','radxa.pub',0o644),
+      ('/etc/ssh/sshd_config.d/10-rock-mac-login.conf','10-rock-mac-login.conf',0o644),
+      ('/usr/local/sbin/rock-boot-log','rock-boot-log',0o755),
+      ('/etc/systemd/system/rock-boot-log.service','rock-boot-log.service',0o644)]
+    for p,name,perm in expected:
+        n=x.get(p)
+        assert n.open().read()==(stage/name).read_bytes(),p
+        assert n.inode.i_mode & 0o7777==perm and n.inode.i_uid==0 and n.inode.i_gid==0,p
+    assert x.get('/etc/ssh/authorized_keys').inode.i_mode&0o7777==0o755
+    l=x.get('/etc/systemd/system/multi-user.target.wants/rock-boot-log.service')
+    assert l.link=='../rock-boot-log.service',repr(l.link)
+    v=FATFS(part(1))
+    assert v.get('after.txt').open().read()==(stage/'ssh-after.txt').read_bytes()
+    original=FATFS(io.BytesIO(fat_before))
+    for name in ['config.txt','before.txt']:
+        assert v.get(name).open().read()==original.get(name).open().read()
+    assert x.get('/boot/extlinux/extlinux.conf').open().read()==Path('/tmp/rock-image-example/extlinux-stock.conf').read_bytes()
+    assert part(1).read()==fat_after
+    assert any(row.split()[1]=='/config' for row in x.get('/etc/fstab').open().read().decode().splitlines() if row.strip() and not row.lstrip().startswith('#'))
+def persist():
+    os.fsync(fd)
+    try: fcntl.fcntl(fd,51) # Darwin F_FULLFSYNC
+    except OSError as exc:
+        if exc.errno not in (errno.ENOTSUP,errno.ENOTTY,errno.EINVAL):raise
+def apply_and_verify():
+    touched=[]
+    try:
+        for group in (root_changes, fat_changes):
+            for off,old,new in group:
+                touched.append((off,old))
+                assert os.pwrite(fd,new,off)==512, 'Short device write'
+            persist()
+        for off,old,new in changes:assert os.pread(fd,512,off)==new
+        verify_card()
+    except BaseException:
+        for off,old in reversed(touched):
+            assert os.pwrite(fd,old,off)==512
+        persist()
+        for off,old in touched:assert os.pread(fd,512,off)==old
+        print('Restored pre-update sectors after error',flush=True)
+        raise
+    print(f'PHYSICAL READBACK VERIFIED: {len(root_changes)} Linux sectors and {len(fat_changes)} configuration sectors; SSH key, key-only config, logger files and enabled unit, vendor first-boot instructions.',flush=True)

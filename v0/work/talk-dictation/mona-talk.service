@@ -1,0 +1,16 @@
+[Unit]
+Description=Mona TALK button transcription on the 3.5-inch LCD
+After=pipewire.service
+Wants=pipewire.service
+
+[Service]
+Type=simple
+Environment=PYTHONPATH=%h/.local/share/mona-key-test
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=%h/.local/share/mona-talk/venv/bin/python -u %h/.local/share/mona-talk/talk.py
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=default.target

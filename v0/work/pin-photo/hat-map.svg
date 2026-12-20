@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="335" viewBox="0 0 720 335">
+<rect width="720" height="335" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="360" y="32" text-anchor="middle" font-size="24" fill="#17212b" font-weight="bold">Start at your thumb</text>
+<path d="M360 44 v20 m-6 -6 l6 6 6 -6" fill="none" stroke="#17212b" stroke-width="2.5"/>
+<text x="285" y="65" text-anchor="end" font-size="16" fill="#3e4c56">Board edge</text>
+<text x="440" y="65" font-size="16" fill="#3e4c56">Blue printed side</text>
+<rect x="295" y="74" width="130" height="248" rx="8" fill="#242a30"/>
+<g stroke="#73818b" stroke-width="1.5" fill="#171a20">
+<rect x="305" y="83" width="48" height="42" rx="3"/><rect x="367" y="83" width="48" height="42" rx="3"/>
+<rect x="305" y="153" width="48" height="42" rx="3"/><rect x="367" y="153" width="48" height="42" rx="3"/>
+<rect x="305" y="223" width="48" height="42" rx="3"/><rect x="367" y="223" width="48" height="42" rx="3"/>
+<rect x="305" y="293" width="48" height="20" rx="2"/><rect x="367" y="293" width="48" height="20" rx="2"/>
+</g>
+<g text-anchor="middle" fill="#ffffff" font-size="24" font-weight="bold">
+<text x="329" y="113">2</text><text x="391" y="113" fill="#abb4be">1</text>
+<text x="329" y="183" fill="#abb4be">4</text><text x="391" y="183">3</text>
+<text x="329" y="253">6</text><text x="391" y="253">5</text>
+</g>
+<g stroke-width="3"><path d="M247 104 H304" stroke="#bb3e30"/><path d="M247 244 H304" stroke="#293b4c"/><path d="M416 174 H469" stroke="#006a60"/><path d="M416 244 H469" stroke="#205fa1"/></g>
+<g text-anchor="end" font-size="20">
+<text x="237" y="100" fill="#a83226" font-weight="bold">5 V</text><text x="237" y="124" fill="#17212b">Pico pin 40 · VBUS</text>
+<text x="280" y="180" fill="#626d76" font-size="16">Leave empty</text>
+<text x="237" y="240" fill="#293b4c" font-weight="bold">Ground</text><text x="237" y="264" fill="#17212b">Pico pin 8 · GND</text>
+</g>
+<g font-size="20">
+<text x="439" y="110" fill="#626d76" font-size="16">Leave empty</text>
+<text x="478" y="170" fill="#006a60" font-weight="bold">Data · SDA</text><text x="478" y="194" fill="#17212b">Pico pin 6 · GP4</text>
+<text x="478" y="240" fill="#205fa1" font-weight="bold">Clock · SCL</text><text x="478" y="264" fill="#17212b">Pico pin 7 · GP5</text>
+</g></g></svg>

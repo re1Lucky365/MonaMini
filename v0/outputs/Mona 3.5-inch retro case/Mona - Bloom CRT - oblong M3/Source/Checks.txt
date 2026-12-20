@@ -1,0 +1,71 @@
+MONA BLOOM  /  CAD AND SLICE CHECKS
+
+Daisies six 6.30 x 3.25 mm recesses, 3.50 mm through holes, 1.50 mm seats and 2.50 x 12.50 mm blind pilots checked.
+Pixel heart six 6.30 x 3.25 mm recesses, 3.50 mm through holes, 1.50 mm seats and 2.50 x 12.50 mm blind pilots checked.
+Sunset six 6.30 x 3.25 mm recesses, 3.50 mm through holes, 1.50 mm seats and 2.50 x 12.50 mm blind pilots checked.
+M3 x 12 socket-head reference seated 0.25 mm below back. 10.50 mm thread engagement, 2 mm nominal end clearance.
+front face centre -9.5 6.0
+glass centre -9.5 6.0
+outline centre -9.5 6.0
+Housing width at -3.0 = 136.8
+Housing width at -80.0 = 114.0
+Centred in both axes, optical datum matches the 480 x 320 display.
+Original keyboard, sliding latch, trim, frame, screw head, pilot and speaker envelope checked.
+Both side rails, M4s, covers, wire exits, driver gaps and insertion checked.
+Pi ports, screw access, mic space, wire routes and carrier load checked. 561 total clearance checks
+Identical pocket, seat and LCD aperture in the 90.6 by 61.1 mm cutaway.
+Four production M2.5 support seats, pilots and matching carrier at Z -28.3 confirmed.
+Glass, carrier, Pi, port access and central screen opening checked. Nominal glass gap at lip, mm 1.2
+Left slot widths in print STL, mm [18.47, 30.49, 36.18, 38.69, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 38.69, 36.18, 30.49, 18.47]
+Right slot widths in print STL, mm [18.47, 30.49, 36.18, 38.69, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 38.69, 36.18, 30.49, 18.47]
+One oblong per flank. Nine slots span the full 39 mm, centred. Both ends round off monotonically. 652 additional LCD checks.
+stock straight plug nominal shoulder gap 2.5 mm
+low side exit nominal shoulder gap 1.35 mm
+4 mm cable path to keyboard, including the shift to the foot and the latch, clear.
+z -20.8 available to outer contour 21.0 straight plug beyond 8.5 mm
+z -15.8 available to outer contour 22.29 straight plug beyond 7.21 mm
+z -10.8 available to outer contour 23.01 straight plug beyond 6.49 mm
+Additional geometric tests 749
+Daisies web 1.4 mm, max extent 21.95 mm, area 801 mm^2
+Pixel heart web 1.55 mm, max extent 22.625 mm, area 836 mm^2
+Sunset web 1.737 mm, max extent 22.927 mm, area 1008 mm^2
+Envelope bbox: -78.0000001 <= x <= 59.0000001, -1.0000000222044604e-07 <= y <= 156.09607789313813, -1e-07 <= z <= 169.59400544355557
+00 LCD fit frame.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+01 M4 side frame - print two.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+02 CRT shell - M3.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+03 Pi carrier.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+04 Daisies - M3 back.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+05 Blush bezel.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+06 Tangerine flower.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+08 Optional M3 back - Pixel heart.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+09 Optional M3 back - Sunset.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+Mona Bloom - enclosure assembly.step solids 37 valid True
+Speaker - reconstructed fit model.step solids 1 valid True
+Combined screen test verified. Fit frame, production Pi carrier and four 3 mm spacers. Six separate parts, 1:1 dimensions, support-free.
+
+00 LCD fit frame.stl    45.3 min   12.85 g
+01 M4 side frame - print two.stl    24.3 min   7.23 g
+02 CRT shell - M3.stl    615.2 min   181.87 g
+03 Pi carrier.stl    53.4 min   20.69 g
+04 Daisies - M3 back.stl    100.2 min   38.15 g
+05 Blush bezel.stl    33.0 min   14.07 g
+06 Tangerine flower.stl    2.4 min   0.38 g
+08 Optional M3 back - Pixel heart.stl    103.1 min   38.10 g
+09 Optional M3 back - Sunset.stl    88.9 min   37.50 g
+Combined LCD test, carrier and four spacers    99.9 min   33.81 g
+
+Three loose-part plates in cream, pink and orange. Verified toolpaths and filament assignments, no supports or slice warnings.
+1 7 parts 103.3 minutes 35.33 g
+2 1 parts 33.0 minutes 14.07 g
+3 2 parts 7.6 minutes 1.97 g
+
+Digital checks only. The physical mount and finished print still need testing.

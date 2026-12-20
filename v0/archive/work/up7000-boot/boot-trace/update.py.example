@@ -1,0 +1,62 @@
+from pathlib import Path
+import subprocess, os, shutil, sys, hashlib, json, plistlib
+p=Path(__file__).resolve().parent
+base=p.parent
+new=p/'updates'
+tree=base/'alpine-tree'
+vol=Path('/Volumes/REPLACE_USB_VOLUME')
+disk=plistlib.loads(subprocess.check_output(['diskutil','info','-plist',str(vol)]))
+whole=plistlib.loads(subprocess.check_output(['diskutil','info','-plist',disk['ParentWholeDisk']]))
+assert disk['VolumeUUID'].upper()=='REPLACE_VOLUME_UUID'
+assert whole['Size']==31406948352 and not whole['Internal'] and whole['MediaName']=='Cruzer Dial'
+# Check stored documents first and validate every file that will be replaced.
+original=json.loads((base/'cruzer-original-inventory.json').read_text())
+def sha(f):
+    with f.open('rb') as fp: return hashlib.file_digest(fp,'sha256').hexdigest()
+for k,v in original.items():
+    target=vol/k
+    assert (sha(target)==v if v is not None else target.is_dir()),k
+for name in ('startup.nsh','up7000-status'):
+    assert not (vol/name).exists(),name
+cfg=Path('boot/grub/grub.cfg')
+overlay=Path('up7000.apkovl.tar.gz')
+for f in (cfg,overlay):
+    assert sha(vol/f)==sha(tree/f),f
+env=b'# GRUB Environment Block\nboot_stage=waiting\n'
+(new/'up7000-status/grubenv').write_bytes(env.ljust(1024,b'#'))
+(new/cfg).parent.mkdir(parents=True,exist_ok=True)
+config=(tree/cfg).read_text().replace('    linux /boot/','    set boot_stage=grub_started\n    if [ -f /up7000-status/grubenv ]; then\n        save_env -f /up7000-status/grubenv boot_stage\n    fi\n    linux /boot/')
+assert 'save_env' in config
+(new/cfg).write_text(config)
+# Use exclusive temp names and replace only the two verified, task-owned files.
+def copy(src,dst,replace):
+    tmp=dst.with_name(dst.name+'.up7000-new')
+    assert not tmp.exists()
+    with tmp.open('xb') as target,src.open('rb') as source:
+        shutil.copyfileobj(source,target)
+        target.flush(); os.fsync(target.fileno())
+    assert sha(src)==sha(tmp)
+    if not replace: assert not dst.exists()
+    os.replace(tmp,dst)
+(vol/'up7000-status').mkdir()
+for src in sorted(new.rglob('*')):
+    if src.is_file():
+        rel=src.relative_to(new)
+        copy(src,vol/rel,rel in (cfg,overlay))
+# Mirror additions into the test tree used for full read-back verification.
+for src in new.rglob('*'):
+    rel=src.relative_to(new)
+    if src.is_dir():
+        (tree/rel).mkdir(exist_ok=True)
+    else:
+        if (tree/rel).exists(): (tree/rel).chmod(0o644)
+        shutil.copyfile(src,tree/rel)
+# Remove only valid AppleDouble metadata on the new temporary names, if present.
+for src in new.rglob('*'):
+    if not src.is_file(): continue
+    rel=src.relative_to(new)
+    tmp=vol/rel.parent/('._'+rel.name+'.up7000-new')
+    if tmp.exists():
+        with tmp.open('rb') as f: assert f.read(4)==b'\x00\x05\x16\x07'
+        tmp.unlink()
+print('Updated USB boot diagnostics, fallback and diagnostic directory.')

@@ -1,0 +1,19 @@
+#!/sbin/openrc-run
+description="Display the flower on the UP 7000 header LCD"
+depend() {
+    need localmount
+    after hwdrivers modules networking sshd
+}
+start() {
+    ebegin "Displaying the flower"
+    modprobe pinctrl_alderlake && modprobe intel_lpss_pci &&
+        modprobe upboard_fpga && modprobe pinctrl_upboard &&
+        modprobe up7000_lcd &&
+        /usr/local/sbin/up7000-show-flower > /run/up7000-flower.log 2>&1
+    eend $?
+}
+stop() {
+    ebegin "Returning the LCD to the text console"
+    /usr/local/sbin/up7000-show-flower --restore
+    eend $?
+}

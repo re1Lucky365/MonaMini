@@ -1,0 +1,34 @@
+import io
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+
+target = sys.argv[1]
+ssh = ['ssh', '-F', '/dev/null', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', '-o', 'IdentitiesOnly=yes',
+       '-o', 'HostKeyAlias=up7000-usb', '-o', 'StrictHostKeyChecking=yes', '-o',
+       'UserKnownHostsFile=/tmp/mona-panel-assets/known_hosts', '-i', str(Path.home()/'.ssh/REPLACE_KEY'),
+       'root@'+target]
+payload = io.BytesIO()
+base = Path(__file__).resolve().parent
+with tarfile.open(fileobj=payload, mode='w:gz') as archive:
+    for name in ['test-direct.sh', 'direct_panel.py', 'tft35a-init.json', 'cosmos.rgb565']:
+        archive.add(base/name, arcname=name)
+remote = """
+set -eu
+test "$(cat /sys/class/dmi/id/board_name)" = "UP-ADLN01"
+test -f /sys/bus/spi/devices/spi35.0/modalias
+test "$(cat /sys/bus/spi/devices/spi35.0/modalias)" = spi:ili9486
+test "$(basename "$(readlink -f /sys/bus/spi/devices/spi35.0/driver)")" = ili9486
+umask 077
+mkdir -p /tmp/up-flower-test
+cd /tmp/up-flower-test
+tar xzf -
+echo 'e44f2efc82c770f7cc420d3327cf8392b8637fdb6140cff9c8719101ec5dc864  cosmos.rgb565' | sha256sum -c -
+cp cosmos.rgb565 /tmp/up-cosmos.rgb565
+python3 -m py_compile direct_panel.py
+sh -n test-direct.sh
+nohup sh ./test-direct.sh > test.log 2>&1 </dev/null &
+echo "LCD test started as PID $!"
+"""
+subprocess.run(ssh + [remote], input=payload.getvalue(), check=True)

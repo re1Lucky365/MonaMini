@@ -1,0 +1,32 @@
+#!/usr/bin/python3
+import fcntl
+import os
+import sys
+import time
+from pathlib import Path
+
+image = Path(sys.argv[1]).read_bytes()
+for attempt in range(150):
+    panels = [p for p in Path('/sys/class/graphics').glob('fb[0-9]*') if (p/'name').read_text().strip() == 'ili9486drmfb']
+    if panels:
+        break
+    time.sleep(.2)
+if not panels:
+    sys.exit('LCD framebuffer did not appear.')
+panel, = panels
+if (panel/'virtual_size').read_text().strip() != '480,320' or (panel/'bits_per_pixel').read_text().strip() != '16' or int((panel/'stride').read_text()) != 960 or len(image) != 307200:
+    sys.exit('Unexpected LCD dimensions or format.')
+stats = Path('/sys/bus/spi/devices/spi0.0/statistics')
+with (Path('/dev') / panel.name).open('r+b',buffering=0) as fb:
+    fcntl.ioctl(fb, 0x4611, 0)
+    time.sleep(.25)
+    before = int((stats/'bytes_tx').read_text())
+    errors = int((stats/'errors').read_text())
+    n = os.pwrite(fb.fileno(),image,0)
+    if n != len(image):
+        sys.exit('Incomplete LCD write')
+    for _ in range(50):
+        if int((stats/'bytes_tx').read_text())-before >= n: break
+        time.sleep(.1)
+    print('Image readback matches:',os.pread(fb.fileno(),n,0) == image)
+    print('SPI bytes sent:',int((stats/'bytes_tx').read_text())-before, 'SPI errors:',int((stats/'errors').read_text())-errors)

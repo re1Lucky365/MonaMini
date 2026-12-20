@@ -1,0 +1,70 @@
+PICO 2 • EIGHT SWITCHES
+
+Switches
+Each switch connects one Pico GPIO to any Pico GND when pressed. Daisy-chain
+one electrical terminal of all eight switches to GND. Run the other terminal
+of each switch separately. On a bare switch use its two metal contacts.
+The firmware enables pull-ups. Key labels drawn on the render are examples.
+Switch number     1   2   3   4   5   6   7   8
+Pico GPIO        GP0 GP1 GP2 GP3 GP4 GP5 GP6 GP7
+Pico physical     1   2   4   5   6   7   9  10
+Pico GND examples: physical 3, 8 or 13.
+The firmware sends digits 1–8, preserving the earlier number assignments.
+BOOTSEL sends F13 when tapped after startup. App actions can be bound to
+these keys separately. USB HID supports six simultaneous ordinary keys.
+The GPIO link reports all eight plus F13 independently.
+
+Three-wire Pi 5 connection (both boards unpowered during assembly)
+Pico GP8 / physical 11 (UART1 TX) → Pi physical 33 / BCM13 (UART4 RX).
+Pico GND / physical 38 → Pi physical 34 (GND).
+Pi physical 4 (+5 V) → Schottky diode anode; striped cathode → Pico VSYS,
+physical 39. A suitable part is a 1N5819. Insulate both diode leads.
+The serial signal is 3.3 V. Power belongs on VSYS. Disconnect this complete
+harness from the Pico before attaching USB for flashing or standalone tests.
+
+Firmware and listener
+The earlier six-switch USB build cannot speak this serial protocol.
+1. With the Pico disconnected from GPIO, hold BOOTSEL as you attach USB to
+   the Mac. Release when RP2350 mounts. Copy 'Mona Pico 2 Eight Keys.uf2' to
+   that drive to replace the current Pico 2 program. It reboots automatically.
+   This package was built and validated locally and has not been flashed.
+2. On the desktop Pi 5 confirm the model with 'cat /proc/device-tree/model'.
+   Preserve the LCD overlays. Add the following under a [pi5] or applicable
+   [all] section in /boot/firmware/config.txt, then reboot normally:
+       dtoverlay=uart4-pi5
+   This uses physical 32/33 (BCM12/13), even though only RX is wired.
+3. From this keypad folder on the Pi, install the bridge and dependencies:
+       sudo apt install python3-serial python3-evdev
+       sudo install -D -m 0644 keypad_bridge.py /usr/local/lib/mona-pico/keypad_bridge.py
+       sudo install -m 0644 mona-pico-keypad.service /etc/systemd/system/
+       sudo modprobe uinput
+       sudo systemctl daemon-reload
+       sudo systemctl enable --now mona-pico-keypad.service
+   The bridge discovers RP1 UART4 from the device tree. If needed for
+   manual testing you can pass the confirmed device node as an argument.
+4. Connect the harness with the system shut down, then boot. Check
+   'systemctl status mona-pico-keypad.service'; 'sudo evtest' should list
+   Mona Pico GPIO Keypad. Select it, then press and release each switch.
+   This service runs independently of mona.service. Disable the bridge with
+   'sudo systemctl disable --now mona-pico-keypad.service' when using USB
+   HID instead. The bridge releases held keys after 0.5 s without a frame.
+
+Spare pins
+Pico GP9–GP22 and GP26–GP28 are available to plan additional controls on
+this bare-Pico layout. An extra button could connect GP9 (physical 12) to
+ground (physical 13), then be added to the firmware and bridge. The included
+firmware recognises the original eight plus BOOTSEL.
+On the Pi, the screen uses SPI and covers the first 26 positions. The higher
+pins are accessible on a breakout. BCM5/6/16/26 (physical 29/31/36/37) are
+candidates for other digital controls; verify their mode with 'pinctrl get'
+on the actual Pi 5 and review its overlays first. Keep physical 27/28 free
+for HAT identification, 32/33 for UART4 and 35/38/40 for audio. Use 3.3 V
+logic on either board. Each added control needs a matching software binding.
+
+Source
+Rebuild the firmware with Raspberry Pi Pico SDK 2.2.0 and TinyUSB available,
+PICO_SDK_PATH set, cmake -S . -B build -DPICO_BOARD=pico2, and cmake --build
+build. Convert build/mona_keypad.elf to UF2 with picotool uf2 convert.
+Reference pinout and power diagram:
+https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-008299-DS-3-pico-2-datasheet.pdf
+https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README

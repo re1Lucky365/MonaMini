@@ -1,0 +1,51 @@
+from pathlib import Path
+import io, re, secrets, subprocess, tarfile
+from struct import pack_into
+
+base = Path(__file__).parent
+tree = base / 'alpine-tree'
+cfg = tree / 'boot/grub/grub.cfg'
+cfg.chmod(0o644)
+cfg.write_text('''set timeout=1
+menuentry "UP 7000 - Alpine Linux" {
+    linux /boot/vmlinuz-lts modules=loop,squashfs,sd-mod,usb-storage console=tty0 console=ttyS0,115200
+    initrd /boot/initramfs-lts
+}
+''')
+shadow = subprocess.check_output(['bsdtar','-xOf',next((tree/'apks/x86_64').glob('alpine-baselayout-data-*.apk')),'etc/shadow'],text=True)
+# Discard the generated console password. Login uses the Mac's public key.
+passwd_hash = subprocess.check_output(['openssl','passwd','-6','-stdin'],input=secrets.token_hex(48)+'\n',text=True).strip()
+shadow = re.sub('^root:[^:]*:', lambda m: 'root:'+passwd_hash+':', shadow, count=1)
+public_key = (Path.home()/'.ssh/REPLACE_KEY.pub').read_text().strip().split()
+assert public_key[0] == 'ssh-ed25519'
+content = {
+    'etc/hostname': ('up7000\n',0o644),
+    'etc/apk/world': ('alpine-base\nifupdown-ng\nopenssh-server\nopenssh-server-common-openrc\n',0o644),
+    'etc/network/interfaces': ('auto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet dhcp\n',0o644),
+    'etc/shadow': (shadow,0o640),
+    'etc/ssh/sshd_config.d/00-up7000.conf': ('AuthenticationMethods publickey\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin prohibit-password\n',0o644),
+    'root/.ssh/authorized_keys': (' '.join(public_key[:2])+'\n',0o600)
+}
+groups = {'sysinit':'devfs dmesg mdev hwdrivers modloop', 'boot':'modules sysctl hostname bootmisc syslog networking', 'default':'sshd','shutdown':'mount-ro killprocs'}
+links = {'etc/runlevels/'+group+'/'+service:'/etc/init.d/'+service for group,services in groups.items() for service in services.split()}
+dirs = {parent for f in [*content,*links] for parent in Path(f).parents if str(parent) != '.'}
+with tarfile.open(tree/'up7000.apkovl.tar.gz','w:gz',format=tarfile.USTAR_FORMAT) as tf:
+    for parent in sorted(dirs, key=lambda p: (len(p.parts),str(p))):
+        item = tarfile.TarInfo(str(parent))
+        item.type = tarfile.DIRTYPE
+        item.mode = 0o700 if str(parent).startswith('root') else 0o755
+        tf.addfile(item)
+    for path,(data,mode) in content.items():
+        b = data.encode()
+        item = tarfile.TarInfo(path); item.size = len(b); item.mode = mode
+        if path == 'etc/shadow': item.gid = 42
+        tf.addfile(item,io.BytesIO(b))
+    for path,target in links.items():
+        item = tarfile.TarInfo(path); item.type=tarfile.SYMTYPE; item.linkname=target; item.mode=0o777
+        tf.addfile(item)
+# Mock only the removable medium's partition style and start sector.
+mbr = bytearray(512)
+total_sectors = 1572864
+pack_into('<B3sB3sII',mbr,446,0,b'\x00\x21\x00',0x0c,b'\xfe\xff\xff',32,total_sectors-32)
+mbr[-2:]=b'\x55\xaa'
+(base/'test-mbr.bin').write_bytes(mbr)

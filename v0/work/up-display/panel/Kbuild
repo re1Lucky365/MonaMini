@@ -1,0 +1,1 @@
+obj-m := up7000_lcd.o

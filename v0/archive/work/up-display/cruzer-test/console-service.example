@@ -1,0 +1,23 @@
+#!/sbin/openrc-run
+description="Show the tty1 login on the UP 7000 header LCD"
+depend() {
+    need localmount
+    after hwdrivers modules networking sshd
+}
+start() {
+    local fb i status
+    ebegin "Starting the 3.5-inch LCD"
+    modprobe up7000_lcd || { eend 1 "The panel driver for $(uname -r) could not be loaded"; return 1; }
+    for i in $(seq 1 15); do
+        for fb in /sys/class/graphics/fb*; do
+            [ -f "$fb/name" ] || continue
+            case "$(cat "$fb/name")" in
+                *ili9486*)
+                    /usr/local/sbin/up7000-lcd-check tty1 "/dev/${fb##*/}"
+                    status=$?; eend "$status"; return "$status" ;;
+            esac
+        done
+        sleep 1
+    done
+    eend 1 "No ILI9486 framebuffer appeared"
+}

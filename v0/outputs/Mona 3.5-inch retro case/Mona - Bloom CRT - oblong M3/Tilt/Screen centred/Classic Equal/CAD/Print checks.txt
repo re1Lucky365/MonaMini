@@ -1,0 +1,107 @@
+Mona • 22° fixed tilt
+P2S • 0.4 mm • PLA Basic • Textured PEI
+
+02 Classic Equal shell - face up.3mf
+20h 29m 32s
+total filament weight [g] : 384.64
+Maximum vertex discrepancy 0.000002 mm
+3MF SHA-256 67208aac464c1faebd1b3e433251e4a1073d82648326814adb3ca0cc15a269a7
+
+Assembly checks
+slides tested
+housing tested
+Total 218 failed 0
+
+Additional carrier travel checks in mm from seated position
+travel 92 offset 2.25
+travel 82 offset 2.25
+travel 68 offset 2.25
+travel 55 offset 2.25
+travel 47 offset 2.25
+travel 42 offset 2.25
+travel 37 offset 2.25
+travel 35 offset 2.25
+travel 34 offset 2.25
+travel 33 offset 2.25
+travel 32.75 offset 2.25
+travel 32.5 offset 2.25
+travel 32 offset 2.25
+travel 31.5 offset 2.25
+travel 31.1 offset 2.25
+travel 31 offset 2.25
+travel 30.6 offset 2.25
+travel 30.3 offset 2.25
+travel 30 offset 2.25
+travel 29 offset 2.25
+travel 27 offset 2.25
+travel 25 offset 2.25
+travel 23 offset 1.9
+travel 21 offset 1.56
+travel 19 offset 1.21
+travel 17 offset 0.87
+travel 14 offset 0.35
+travel 10 offset 0.0
+travel 7 offset 0.0
+travel 4 offset 0.0
+travel 1 offset 0.0
+travel 0 offset 0.0
+
+Lead bundle route check
+182 checks, 0 failed
+
+Toolpath checks
+cover -60.5 51.6 support in hole 0
+cover -60.5 -39.6 support in hole 0
+cover 41.5 51.6 support in hole 0
+cover 41.5 -39.6 support in hole 0
+cover -9.5 54.25 support in hole 0
+cover -9.5 -42.25 support in hole 0
+seat -47.75 40 n in bore 0 last support Z 56.16 seat interface points 416
+seat -40.75 -30.5 n in bore 0 last support Z 56.16 seat interface points 407
+seat 34.25 40 n in bore 0 last support Z 56.16 seat interface points 420
+seat 34.25 -30 n in bore 0 last support Z 56.16 seat interface points 414
+No disconnected islands found on the revised shell in a 6 px/mm raster check of model extrusions against the previous layer and support paths. Ironing excluded. Physical fit, thermal behaviour and surface quality still need a test print.
+
+Original trim, badge and slots. Matching loops 6 maximum deviation in bounds and length 0.0 mm
+Overall margins including roll, L/R/top [20.05 20.05 20.05]
+Bezel seating gap per side [0.34 0.34 0.34 0.34]
+Cream face margins to bezel incl seat gap, left/right/top [14.05 14.05 14.05]
+Clear window 71.3 x 47.5 mm at -7.85 5.3
+Z 7.59 width 136.223 mm, 5.7 mm added per side
+Z 5.15 width 141.8 mm, 5.7 mm added per side
+Z 2.7 width 145.95 mm, 5.7 mm added per side
+Z 0.6 width 147.8 mm, 5.7 mm added per side
+Z -1.5 width 148.2 mm, 5.7 mm added per side
+Z -5 width 148.2 mm, 5.7 mm added per side
+Z -10 width 147.6 mm, 5.7 mm added per side
+Z -14.8 width 146.5 mm, 5.7 mm added per side
+Z -32.8 width 137.2 mm, 5.7 mm added per side
+Z -47.0 width 132.165 mm, 5.7 mm added per side
+Z -61.0 width 127.2 mm, 5.7 mm added per side
+Z -68.0 width 126.6 mm, 5.7 mm added per side
+Z -80.0 width 126.6 mm, 5.7 mm added per side
+
+Front plane 7.6 corner radii [15.3, 15.3, 15.3, 15.3]
+Front plane -1.5 corner radii [21.3, 21.3, 21.3, 21.3]
+Both speaker grilles open across all 34 slots
+
+02
+orphans 0 []
+worst [(17.666666666666668, 74.6, 'Overhang wall', np.float64(91.667), np.float64(80.333)), (7.166666666666667, 91.24, 'Bridge', np.float64(147.833), np.float64(179.0)), (7.166666666666667, 91.24, 'Bridge', np.float64(135.0), np.float64(183.833))]
+Open 8 mm swept entry, centre at mouth -29.349999999999994
+Old shell 208054.42 Vector: (X=136.8, Y=135.735, Z=93.6)
+Back 53114.97 Vector: (X=110.4, Y=114.6, Z=4.75)
+Frame 6338.54 Vector: (X=48, Y=105.6, Z=16.4)
+New shell 251945.14 Vector: (X=148.2, Y=135.635, Z=92.2)
+Back 39491.56 Vector: (X=110.3, Y=109.1, Z=10.25)
+01 Compact daisy back.step 1 True
+02 Classic Equal shell - face up.step 1 True
+03 Pink bezel - edge to edge.step 1 True
+Mona - classic equal stereo.step 28 True
+01 Compact daisy back.3mf 3h 39m 14s total filament weight [g] : 52.54
+Bambu vs print STL max deviation 2e-06 mm. STEP dimensions in print orientation [110.3   10.25 109.1 ]
+02 Classic Equal shell - face up.3mf 20h 29m 32s total filament weight [g] : 384.64
+Bambu vs print STL max deviation 2e-06 mm. STEP dimensions in print orientation [148.2   135.635  92.2  ]
+03 Pink bezel - edge to edge.3mf 1h 55m 14s total filament weight [g] : 25.19
+Bambu vs print STL max deviation 2e-06 mm. STEP dimensions in print orientation [108.1    5.32  79.1 ]
+The original edge-to-edge trim and slide-in speaker back are reused.

@@ -1,0 +1,10 @@
+[Unit]
+Description=Show the pink flower on Mona's 3.5-inch LCD
+After=systemd-user-sessions.service getty@tty1.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/mona-lcd35-show /usr/local/share/mona-lcd35/cosmos.rgb565
+
+[Install]
+WantedBy=multi-user.target

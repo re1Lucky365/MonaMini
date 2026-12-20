@@ -1,0 +1,12 @@
+Mona • Integrated CRT keyboard
+
+Use this keyboard shell with the one-piece side-firing 3.5-inch CRT housing and the orange sliding latch. The rear shoulder, seating ledge, wiring opening and two latch tabs are printed in one piece with the keyboard.
+
+Fitting the monitor
+1. Feed the Pico wiring through the left opening. Leave enough slack to lift the monitor and reach the connector.
+2. Align the monitor foot over the two tabs and lower it along their slight backwards tilt. The foot rests on the ledge inside a 2.8 mm deep lip. Its straight sides have 0.45 mm designed clearance per side.
+3. Slide the orange latch through the pedestal from the right, narrow end first. Both tabs capture it. The scallop underneath leaves room for your fingertips.
+4. To remove the monitor, pull the orange latch to the right, lift the monitor and unplug the harness if you want to separate the halves.
+
+
+The keyboard uses four M3 × 10 mm screws for its inset floor and two M2 × 6 mm screws with thin washers for the encoder. See Start here.html for the stereo housing.

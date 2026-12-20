@@ -1,0 +1,13 @@
+[Unit]
+Description=Mona local Spotify web player
+After=pipewire-pulse.service
+
+[Service]
+Type=simple
+UMask=0077
+ExecStartPre=/usr/bin/mkdir -m 700 -p %t/mona-player
+ExecStartPre=/usr/bin/touch %t/mona-player/auth
+ExecStart=/usr/bin/xvfb-run -n 77 -f %t/mona-player/auth -s "-screen 0 1080x720x24 -nolisten tcp" /usr/bin/chromium --user-data-dir=%h/.config/mona-web --no-first-run --no-default-browser-check --disable-sync --disable-save-password-bubble --window-position=0,0 --window-size=1080,720 --load-extension=%h/.local/share/mona-desk/player --app=https://open.spotify.com/
+StandardOutput=null
+StandardError=null
+TimeoutStopSec=12

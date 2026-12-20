@@ -1,0 +1,19 @@
+.program inmp441
+; GP20 SCK = side bit 0, GP21 WS = side bit 1, GP22 = input.
+; WS changes one SCK before the MSB. Sample on rising clocks 1..32.
+; With L/R grounded the 24 data bits end up in bits 31..8.
+.side_set 2
+.wrap_target
+    nop             side 0   ; clock 0: WS falls
+    set x, 29       side 1
+    nop             side 0
+left_slot:
+    in pins, 1      side 1   ; 1..30
+    jmp x-- left_slot    side 0
+    in pins, 1      side 1   ; 31
+    set x, 30       side 2   ; 32: WS rises
+    in pins, 1      side 3   ; push, ignore low eight bits
+right_slot:
+    nop             side 2   ; 33..63, unused channel
+    jmp x-- right_slot   side 3
+.wrap

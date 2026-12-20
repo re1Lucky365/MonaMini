@@ -1,0 +1,2 @@
+# USBDEVFS_CONTROL needs a writable descriptor even for the read-only dial status request.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="cafe", ATTR{idProduct}=="4004", ATTR{manufacturer}=="Mona", ATTR{product}=="Pico 2 Keypad", OWNER="REPLACE_WITH_PI_USER", MODE="0660"

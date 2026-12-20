@@ -1,0 +1,20 @@
+Mona • Integrated CRT keyboard
+
+Use this keyboard shell with the tall 3.5-inch CRT housing and the orange sliding latch. The rear shoulder, seating ledge, wiring opening and two latch tabs are printed in one piece with the keyboard.
+
+Fitting the monitor
+1. Feed the Pico wiring through the left opening. Leave enough slack to lift the monitor and reach the connector.
+2. Align the monitor foot over the two tabs and lower it along their slight backwards tilt. The foot rests on the ledge inside a 2.8 mm deep lip. Its straight sides have 0.45 mm designed clearance per side.
+3. Slide the orange latch through the pedestal from the right, narrow end first. Both tabs capture it. The scallop underneath leaves room for your fingertips.
+4. To remove the monitor, pull the orange latch to the right, lift the monitor and unplug the harness if you want to separate the halves.
+
+Printing and reuse
+“Print the integrated keyboard.3mf” prints the revised cream keyboard shell on its rear edge, keeping the key face away from the textured plate. Use the orange latch from the tall CRT kit if you already printed it. The eight staggered switches and caps, left D-shaft knob, inset floor and upper housing are reusable. The keyboard shell replaces the old shell and separate cable-tie dock.
+
+“Test the integrated cradle.3mf” contains the actual right tab and surrounding lip, the matching portion of the monitor socket, and the full latch. These samples preserve their main parts' print orientations. Seat the pieces, slide in the key, check the foot stays seated when lifted, then withdraw the key and separate them. Remove any support from the slot and lip. The latch from this test can be used in the full build.
+
+Fasteners inside the enclosure
+The inset bottom panel fastens from underneath with four M3 × 10 mm screws directly into the shell. Start gently by hand. The floor is flat beneath the Pico and its wiring. Use “Keyboard bottom plate - no Pico posts.3mf” to print it on its own. The encoder uses two M2 × 6 mm screws and thin washers on one side of the board, with a printed seat on the opposite edge. The attachment between monitor and keyboard uses only the printed latch.
+
+Upper housing
+The original 3.5-inch GPIO screen and Pi 5 sit on the carrier. For the nominal 24 mm stack use four 3 mm Pi spacers and M2.5 × 10 mm screws. Check your stack before tightening against the LCD. Fit the MAX98357A to the insulated mounting pad and one enclosed speaker up to 100 × 45 × 21 mm in the rear cup. Four M2.5 × 12 mm screws fasten the carrier and speaker cup to the upper shell. Add the cream screen bezel, pink screen outline and orange badge.

@@ -1,0 +1,17 @@
+{
+  "shaft_x": 37.650000762939456,
+  "shaft_y": 26.525,
+  "board_holes_relative_to_shaft": [
+    [
+      8.4,
+      -5.2
+    ],
+    [
+      8.4,
+      8.6
+    ]
+  ],
+  "left_margin": 11.549999237060547,
+  "right_margin": 11.549999237060543,
+  "min_horizontal_cap_gap": 6.100000762939455
+}

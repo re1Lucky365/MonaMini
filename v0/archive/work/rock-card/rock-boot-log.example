@@ -1,0 +1,41 @@
+#!/bin/sh
+# Keep a short record on the Linux root and on the Radxa configuration partition.
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+umask 022
+linux_log=/var/log/rock-boot.log
+card_log=/config/rock-boot.log
+
+rotate_if_large() {
+    if [ -f "$1" ] && [ "$(wc -c < "$1")" -gt 131072 ]; then
+        mv -f "$1" "$1.previous"
+    fi
+}
+append() {
+    printf '%s\n' "$1" >> "$linux_log"
+    if mountpoint -q /config; then
+        printf '%s\n' "$1" >> "$card_log"
+        sync -f "$card_log"
+    fi
+    sync -f "$linux_log"
+}
+snapshot() {
+    printf 'uptime=%ss time=%s\n' "$(cut -d' ' -f1 /proc/uptime)" "$(date -u +%FT%TZ)"
+    ip -br link
+    ip -br address
+    ip -4 route show default
+    for unit in rsetup.service NetworkManager.service ssh.service; do
+        printf '%s: ' "$unit"
+        systemctl show -p ActiveState -p SubState -p Result "$unit" | tr '\n' ' '
+        printf '\n'
+    done
+    for key in /etc/ssh/ssh_host_ed25519_key.pub; do
+        if [ -s "$key" ]; then ssh-keygen -lf "$key" | cut -d' ' -f1-2; fi
+    done
+}
+rotate_if_large "$linux_log"
+if mountpoint -q /config; then rotate_if_large "$card_log"; fi
+append "=== ROCK boot $(cat /proc/sys/kernel/random/boot_id) kernel $(uname -r) ==="
+for delay in 0 10 20 30 60 60; do
+    sleep "$delay"
+    append "$(snapshot 2>&1)"
+done

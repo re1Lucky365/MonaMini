@@ -1,0 +1,47 @@
+Mona • KY-040 keyboard and volume dial
+
+Use the middle board from the photo. With its component side and shaft facing you and its five pins pointing down, the labels read GND, +, SW, DT, CLK from left to right.
+
+First print
+Start with “02 Encoder mount fit test.stl” at 100% scale in its saved orientation. This little piece reproduces the shaft opening and both mounting posts. Slide the board into it, with the shaft through the large hole and the two posts touching the component side of the PCB. Both PCB screw holes should line up at the same time without flexing the board. The centres are about 13.8 mm apart and 8.4 mm to the left of the shaft in the photo. These offsets are estimated from reference photos, so check them on your actual board. See “Encoder mounting guide.png”.
+
+For the keyboard itself, print “Shell/01 Staggered keyboard shell.stl” in cream and “03 Orange volume knob.stl” in orange, in their saved orientations. If you printed the previous version, the new shell is the only replacement part. The knob, floor and monitor can be reused.
+
+Mount it
+1. Remove the keyboard floor. Insert the module from inside with the shaft pointing out through the round opening and the five-pin header pointing back towards the monitor. The two posts sit against the component side of the board on its GND edge. This is the left edge when you hold the board as in the photo, with its shaft facing you and pins pointing down.
+2. Use two M2 × 6 mm pan-head screws and washers about 5 mm across and 0.4 mm thick. Start each screw through a washer and a board hole from the solder side. Both screws enter the printed posts from inside the case. The 1.65 mm pilots can be tapped for M2 × 0.4 before assembly. Keep the screw and washer clear of solder joints. With a 1.6 mm PCB there is about 4 mm engagement. Tighten just until the board sits on both posts. A 5 mm diameter screwdriver shaft has a straight path through the open floor to each head.
+3. If using the matching barrel washer and nut, check thread engagement and seat them in the round recess beneath the knob. The board screws retain the module. Tap the side hole in the orange grip M3 × 0.5. Slide the grip onto the shaft, align with the D-flat, and gently tighten an M3 × 8 mm grub screw. Aim for about 1.5–2 mm between the knob skirt and deck at rest. Turn and press the knob to confirm free movement before closing the floor.
+4. Route the jumper wires towards the floor after the plug exits the header. Test the module with its cable fitted before closing the case.
+
+Wire to the bare Pico 2 with power disconnected
+Module label    Pico 2 signal    Pico physical pin
+GND             GND              13
++               3V3(OUT)         36
+SW              GP11             15
+DT              GP10             14
+CLK             GP9              12
+
+Use 3.3 V on + so the encoder's pull-ups match the Pico inputs. Read the labels on your board before soldering. GP0–GP7 are still the eight switch inputs. GP8 still transmits to the Pi on the original internal UART link. For that existing three-wire harness, see “Existing Pico link.txt”. Its power lead contains a Schottky diode. These five encoder wires and the internal link keep the Pi USB sockets free.
+
+Install
+1. Disconnect the Pico from the Pi harness. Hold BOOTSEL while plugging the Pico 2 into the Mac with a USB data cable. Copy “Mona Pico 2 KY-040.uf2” onto its RP2350 drive. This replaces the Pico program. After it reboots, disconnect USB and reconnect the internal link with the Pi shut down.
+2. Copy the Pi folder to Mona. Log in as the user who runs Mona's audio session, open that folder, and run “sh install-on-mona.sh”. This installs the keypad bridge and a user volume listener. The installer backs up the boot config before adding the Pi 5 UART4 overlay if needed. If it asks for a reboot, save your work and reboot the Pi normally.
+3. Turn the dial on a quiet output. One clockwise detent raises the default PipeWire playback volume by 5%, anticlockwise lowers it, and pressing toggles mute. The maximum is 100%. If the direction on your particular encoder is reversed, swap only CLK and DT with power off.
+4. Check “wpctl get-volume @DEFAULT_AUDIO_SINK@” between turns. To inspect the listeners, use “systemctl status mona-pico-keypad.service” and “systemctl --user status mona-dial-volume.service”. For a headless boot, the audio user needs a running user session, as for mona.service.
+
+The dial uses the internal serial link. USB by itself continues to present the eight-key keyboard. With the keyboard upright and the knob on the right, the screen-side row now sends 1–4 and the near row sends 5–8, both left to right. BOOTSEL sends F13. The keycap design reads Back / Up / Undo / Talk and Left / Down / Right / Send. The physical layout has the same row spacing at Talk and Send. Assigning the eight actions inside the Mona app is independent of the dial.
+
+Dimensions and checks
+The module matches the KY-040 / HW-040 family. Handson's SWH1030 drawing shows a 26.1 × 18.6 mm board. Similar KY-040 product documentation specifies a 6 mm D-shaft. The outline, five pins and eccentric shaft in the two photos agree with that family. The back photo's four equal 2.54 mm header spaces are consistent with the width. The photos do not establish the clone manufacturer, thread pitch, precise shaft height or cable dimensions.
+
+The visible leftmost 17.9 mm keycap skirt and the knob rim each sit 11.55 mm from the side of the 137 mm base. The keys retain their 4 mm row stagger. An 18.5 mm keycap still has 6.1 mm of horizontal clearance beside the knob.
+
+The CAD collision check reserves 20.05 × 28.0 mm around the PCB, including extra allowance on the wider side. The opening for the nominal 7 mm barrel is 8 mm across. The two M2 pilots stop 5.5 mm below the visible surface. The knob has a 6.4 mm round socket with a side fixing. It measures 19.6 mm across and 17.4 mm tall. Modeled mounting hardware, jumper and bend, full key travels and the pressed and released dial positions clear the enclosure. Test the real parts before printing the large shell.
+
+The Pico 2 firmware was built and inspected for RP2350. Software checks ran clockwise and anticlockwise sequences, contact bounce, clicks, mute/unmute and keyboard frames through the production bridge into PipeWire on a virtual sink. Physical fit, wiring, analog audio output, and installation on Mona need an on-device check.
+
+Source drawings and pinouts
+Handson board drawing, page 2 — https://www.handsontec.com/dataspecs/switches/Rotary%20Encoder.pdf
+Hobby Components pinout and drawing — https://forum.hobbycomponents.com/viewtopic.php?p=3822
+ShillehTek KY-040 shaft and voltage specifications — https://shillehtek.com/blogs/shillehtek-product-manuals/ky-040-rotary-encoder-module-for-arduino-with-demo-code-manual
+Official Raspberry Pi Pico 2 pinout — https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html

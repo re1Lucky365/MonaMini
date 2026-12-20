@@ -1,0 +1,78 @@
+Mona • 22° fixed tilt
+P2S • 0.4 mm • PLA Basic • Textured PEI
+
+00 Speaker wire slide test.3mf
+49m 43s
+total filament weight [g] : 14.09
+Maximum vertex discrepancy 0.000001 mm
+3MF SHA-256 4ef875c4ace5150f0625f47631b62a570406780d5cc448ad428abd8033a05859
+
+01 Compact daisy back.3mf
+3h 39m 14s
+total filament weight [g] : 52.54
+Maximum vertex discrepancy 0.000002 mm
+3MF SHA-256 0a0639bc0626376059ae99726253cf7b954e87ac41d2e0723284f47894cf0e1c
+
+02 Compact shell - face up.3mf
+17h 40m 51s
+total filament weight [g] : 309.61
+Maximum vertex discrepancy 0.000002 mm
+3MF SHA-256 afce5a90fd864b02cd6a9c62e60642d2b18405177c4c24768920134aae077006
+
+Assembly checks
+slides tested
+housing tested
+Total 218 failed 0
+
+Additional carrier travel checks in mm from seated position
+travel 1 offset 0.0
+travel 5 offset 0.0
+travel 10 offset 0.0
+travel 15 offset 0.52
+travel 19 offset 1.21
+travel 23 offset 1.9
+travel 26 offset 2.25
+travel 32 offset 2.25
+travel 42 offset 2.25
+travel 55 offset 2.25
+travel 68 offset 2.25
+travel 82 offset 2.25
+travel 92 offset 2.25
+
+Lead bundle route check
+182 checks, 0 failed
+
+Toolpath checks
+cover -60.5 51.6 support in hole 0
+cover -60.5 -39.6 support in hole 0
+cover 41.5 51.6 support in hole 0
+cover 41.5 -39.6 support in hole 0
+cover -9.5 54.25 support in hole 0
+cover -9.5 -42.25 support in hole 0
+seat -47.75 40 n in bore 0 last support Z 56.16 seat interface points 418
+seat -40.75 -30.5 n in bore 0 last support Z 56.16 seat interface points 419
+seat 34.25 40 n in bore 0 last support Z 56.16 seat interface points 411
+seat 34.25 -30 n in bore 0 last support Z 56.16 seat interface points 408
+No disconnected islands found on the three plates in a 6 px/mm raster check of model extrusions against the previous layer and support paths. Ironing excluded. Physical fit, thermal behaviour and surface quality still need a test print.
+Open 8 mm swept entry, centre at mouth -29.349999999999994
+Old shell 208054.42 Vector: (X=136.8, Y=135.735, Z=93.6)
+Back 53114.97 Vector: (X=110.4, Y=114.6, Z=4.75)
+Frame 6338.54 Vector: (X=48, Y=105.6, Z=16.4)
+New shell 207652.97 Vector: (X=121.4, Y=133.035, Z=92.2)
+Back 39491.56 Vector: (X=110.3, Y=109.1, Z=10.25)
+00 Speaker wire slide test.step 1 True
+01 Compact daisy back.step 1 True
+02 Compact shell - face up.step 1 True
+03 Pink bezel - edge to edge.step 1 True
+Mona - compact stereo.step 28 True
+
+Sliced layers
+02
+orphans 0 []
+worst [(8.666666666666666, 90.12, 'Bridge', np.float64(130.667), np.float64(92.833)), (8.666666666666666, 90.12, 'Bridge', np.float64(130.5), np.float64(87.667)), (8.666666666666666, 90.12, 'Bridge', np.float64(129.667), np.float64(92.167))]
+00
+orphans 0 []
+worst [(4.0, 50.6, 'Bridge', np.float64(143.167), np.float64(136.0)), (3.5, 50.6, 'Bridge', np.float64(142.0), np.float64(132.5)), (3.5, 50.6, 'Bridge', np.float64(141.0), np.float64(132.5))]
+01
+orphans 0 []
+worst [(3.0, 53.8, 'Overhang wall', np.float64(123.167), np.float64(132.833)), (0.6666666666666666, 106.12, 'Bridge', np.float64(125.833), np.float64(131.667)), (0.6666666666666666, 106.12, 'Bridge', np.float64(125.333), np.float64(131.333))]

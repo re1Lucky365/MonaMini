@@ -1,0 +1,83 @@
+import array
+import fcntl
+import io
+import os
+import plistlib
+import socket
+import struct
+import subprocess
+import uuid
+from dissect.extfs import ExtFS
+from dissect.fat import FATFS
+
+def info(device):
+    return plistlib.loads(subprocess.check_output(['diskutil','info','-plist',device]))
+inventory=plistlib.loads(subprocess.check_output(['diskutil','list','-plist']))
+candidates=[]
+for entry in inventory['AllDisksAndPartitions']:
+    partitions=entry.get('Partitions',[])
+    if entry['Size']!=62599987200 or len(partitions)<3:
+        continue
+    dev=entry['DeviceIdentifier']
+    root=info(partitions[2]['DeviceIdentifier'])
+    if not info(dev)['Internal'] and root.get('DiskUUID','').lower()=='REPLACE_VOLUME_UUID':
+        candidates.append((dev,info(partitions[0]['DeviceIdentifier']),root))
+if len(candidates)!=1:
+    raise SystemExit('Expected one 62.6 GB ROCK card, found '+str(len(candidates)))
+dev,conf,root=candidates[0]
+a,b=socket.socketpair()
+p=subprocess.Popen(['/usr/libexec/authopen','-stdoutpipe','/dev/'+dev],stdout=b)
+b.close()
+print('Opening ROCK card read-only.',flush=True)
+_,messages,_,_=a.recvmsg(128,socket.CMSG_SPACE(16))
+if p.wait():raise SystemExit('macOS declined read-only access')
+handles=array.array('i')
+for level,kind,data in messages:
+    if (level,kind)==(socket.SOL_SOCKET,socket.SCM_RIGHTS):handles.frombytes(data[:len(data)//handles.itemsize*handles.itemsize])
+assert len(handles)==1
+fd=handles[0]
+assert fcntl.fcntl(fd,fcntl.F_GETFL)&os.O_ACCMODE==os.O_RDONLY
+class View(io.RawIOBase):
+    def __init__(self,partition):
+        self.offset=partition['PartitionMapPartitionOffset']
+        self.size=partition['TotalSize']
+        self.pos=0
+    def readable(self):return True
+    def seekable(self):return True
+    def tell(self):return self.pos
+    def seek(self,offset,whence=0):
+        self.pos=(0,self.pos,self.size)[whence]+offset
+        if self.pos<0:raise ValueError('negative seek')
+        return self.pos
+    def readinto(self,target):
+        n=min(len(target),max(0,self.size-self.pos))
+        if not n:return 0
+        start=self.offset+self.pos
+        low=start//512*512
+        high=(start+n+511)//512*512
+        data=os.pread(fd,high-low,low)[start-low:start-low+n]
+        if len(data)!=n:raise IOError('short card read')
+        target[:n]=data
+        self.pos+=n
+        return n
+def lastlog(node):
+    s=node.open()
+    n=s.seek(0,2)
+    s.seek(max(0,n-7000))
+    return s.read().decode('utf-8','replace')
+try:
+    assert os.pread(fd,512,512)[:8]==b'EFI PART'
+    sb=os.pread(fd,1024,root['PartitionMapPartitionOffset']+1024)
+    assert str(uuid.UUID(bytes=sb[104:120]))=='REPLACE_VOLUME_UUID'
+    print('Root size, mount time and mount count:',root['TotalSize'],struct.unpack_from('<I',sb,44)[0],struct.unpack_from('<H',sb,52)[0])
+    fat=FATFS(io.BufferedReader(View(conf)))
+    print('Config files:',[node.name for node in fat.root.iterdir()])
+    x=ExtFS(io.BufferedReader(View(root)))
+    assert x.get('/etc/hostname').open().read().strip()==b'rock-5a'
+    for filesystem,path in [(fat,'rock-boot.log'),(x,'/var/log/rock-boot.log')]:
+        try:node=filesystem.get(path)
+        except Exception as err:print(path, type(err).__name__);continue
+        print(path, lastlog(node))
+    print('Journal directories:',list(x.get('/var/log/journal').listdir()))
+finally:
+    os.close(fd)

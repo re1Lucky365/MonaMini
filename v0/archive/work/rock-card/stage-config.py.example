@@ -1,0 +1,15 @@
+import shutil
+stage_tools=Path.cwd()/'work/hosttools/mtools/4.0.50/bin'
+before_volume=FATFS(io.BytesIO(c))
+names={n.name.lower() for n in before_volume.root.iterdir()}
+assert 'after.txt' not in names, names
+before_text=before_volume.get('before.txt').open().read().decode()
+assert 'add_user radxa ' in before_text and 'regenerate_ssh_hostkey' in before_text
+assert '/etc/ssh/sshd_config.d/*.conf' in get('/etc/ssh/sshd_config').decode()
+print('Staging root changes against the actual card (copy on write).',flush=True)
+subprocess.run([shutil.which('node'),str(stage/'stage-root.cjs'),'fd:'+str(fd),str(parts[2]['PartitionMapPartitionOffset']),str(parts[2]['TotalSize']),'root-edits.json'],pass_fds=(fd,),check=True)
+shutil.copyfile(stage/'config-original.img',stage/'config-new.img')
+subprocess.run([str(stage_tools/'mcopy'),'-i',str(stage/'config-new.img'),str(stage/'ssh-after.txt'),'::after.txt'],check=True)
+assert subprocess.check_output([str(stage_tools/'mtype'),'-i',str(stage/'config-new.img'),'::after.txt'])==(stage/'ssh-after.txt').read_bytes()
+subprocess.run(['/sbin/fsck_msdos','-n',str(stage/'config-new.img')],check=True)
+print('Staged first-boot config verified.',flush=True)

@@ -1,0 +1,19 @@
+Mona • Left-hand volume knob
+3.5-inch landscape case | eight MX switches | Raspberry Pi 5
+
+Print the small fit check first. It includes the actual left corner of the keyboard shell, its floor corner, the full encoder keeper and the finished knob. Use one filament. Test one floor fastener, both encoder fasteners, the D-flat, and the encoder click with your hardware. You can reuse the keeper and knob from the test.
+
+For the full build, open Cream housing.3mf in Bambu Studio. It contains the keyboard shell, replacement floor and encoder keeper. Pink D knob.3mf contains the push-on knob. The individual STL files use the same orientations. The full-size floor and shell are a matched pair.
+
+Print orientation
+The shell stands on the 137 mm rear edge. The visible sloped keyboard face rises 75° from the bed and prints mainly as outer walls. The textured plate contacts the back wall. The P2S project uses a 0.4 mm nozzle, 0.16 mm layers, 65 mm/s outer walls, three walls and a 4 mm outer brim. Keep the saved orientation. Remove brim and accessible supports from the neck, holes and mounting pockets. The filament itself influences sheen. The floor prints flat and the knob prints socket-up to keep its keyed bore clear.
+
+Fasteners
+Use six M3 × 10 mm socket-head screws and six standard M3 hex nuts (5.5 mm across flats, approximately 2.4 mm thick). Four go in the floor, two in the encoder clamp. The model allows a 5.5 mm diameter by 3 mm high screw head. The Pico keeps its original four M2 mounting points. The existing monitor mounts and switch clip ledges keep their previous dimensions.
+
+1. With the floor removed, insert the encoder shaft through the shell from inside. The five-pin header points toward the monitor. The component side of the PCB rests on a ledge at each edge. The operating shaft uses the original barrel washer/nut if fitted.
+2. Slide one M3 nut into each encoder post through the slot facing the keyboard's front. Place the printed keeper across the solder side of the PCB. Its two raised pads face the PCB, and its broad flat side faces the removable floor. Start both screws through the keeper ears and snug them evenly. The bridge leaves room over the solder joints and the screws pass outside the PCB. Check that the module sits square and the encoder clicks freely.
+3. Line up the shaft flat with the flat inside the knob and push it on gently while supporting the encoder. The knob uses a nominal 6.0 mm shaft measuring 5.0 mm from flat to opposite arc. Its 6.26 mm cylindrical bore and 5.23 mm across-flat opening allow a sliding fit. The upper flat carries the turning load and the blind end sets the skirt height. Check rotation and push travel before closing the case.
+4. Seat the four remaining nuts in the open hex pockets at the top of the corner bosses. Hold the floor in place and start all four screws from underneath before tightening. The 3.70 mm floor passages have chamfered entries. The shell bores have a pointed roof for their print orientation. The heads recess into 6.70 mm pockets and sit above the bottom surface.
+
+The knob and PCB mount were checked digitally using your 5.0 mm shaft measurement and the KY-040 module envelope from the previous design. The fit sample lets you check actual print shrinkage, header clearance and push travel before committing to the full shell.

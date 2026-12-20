@@ -1,0 +1,15 @@
+MONA   •   Right-side USB-C   /   3.5-inch display
+Directions refer to looking at the screen. This replaces just the cream monitor shell (02) and one screw. Keep the full-post Pi carrier B, stereo frames, keyboard, bezel and six M3 rear fasteners.
+
+Test first
+1. Print 00 at 100% using the saved orientation. The P2S 0.4 mm profile with PLA and 0.16 mm layers estimates 45 minutes and 15 g. Clear away the supports, including those inside the cable opening.
+2. With power disconnected, hold the test piece against the top right of the Pi carrier, matching the screw hole. The extra stop on this test sits just above the carrier. Use one M2.5 × 6 mm screw here. Avoid the old 12 mm screw at this one corner.
+3. Lower the flat 90° USB-C adapter through the top access opening into the Pi. Its socket must point directly towards your right as you look at the display. Insert the unpowered PSU plug through the new side port. Check it seats fully and releases without twisting the Pi socket. Remove the test piece before installing the full housing.
+4. Print 02 only after confirming fit. P2S estimate 10 h 07 min, 179 g. Install the carrier first without the adapter. Use M2.5 × 6 mm at the power corner (upper left when viewed from behind), M2.5 × 12 mm at the other three carrier corners. Fit the elbow from above and the cable from the right as in step 3. The rear cover keeps six M3 × 12 mm screws. The speakers keep their M4 mounts.
+
+Design basis
+The elbow is a simplified 27 × 12 × 7 mm body, based on the Delock 60245 outline. Connector offsets and cable shape are estimates. Check that your adapter supports 5 A USB Power Delivery for the full Pi 5 supply. A listing photo cannot establish the dimensions, rating or negotiation behaviour. The side opening is 21.4 × 13.2 mm with rounded corners. The CAD tests clear a 17.1 × 10.5 mm plug traverse and a 29.35 × 7.9 mm rounded drop-in envelope. An 8.1 mm envelope grazes the inside shoulder. Test your actual parts. The STEP assembly is for fit reference only.
+https://cdn-reichelt.de/documents/datenblatt/E910/DELOCK_60245_DB-EN.pdf
+https://www.raspberrypi.com/products/27w-power-supply/
+
+Source is a snapshot of the scripts in work/keyboard-base/bloom-right-power. Run there using the project's build123d environment and existing keyboard project assets. Pass the same scratch directory each time. For the two printable parts, run build.py <scratch> body then coupon.py <scratch>. For assembly checks also populate the reference parts using build.py <scratch> carrier frame panel speaker ring badge variants before running power_check.py <scratch> and assembly.py <scratch> export. The reference assembly omits the flexible wiring, keycaps and loose electronics. Preview adds decorative details.

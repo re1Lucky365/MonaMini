@@ -1,0 +1,32 @@
+MONA COMPACT  /  CAD AND SLICE CHECKS
+
+front face centre -9.5 6.0
+glass centre -9.5 6.0
+outline centre -9.5 6.0
+Centred in both axes, optical datum matches the 480 x 320 display.
+Original keyboard, sliding latch, trim, frame, screw head, pilot and speaker envelope checked.
+Both side rails, M4s, covers, wire exits, driver gaps and insertion checked.
+Pi ports, screw access, amp and mic space, wire routes and carrier load checked. 460 total clearance checks
+Maximum shoulder radius 9.5 mm. Design radius 9.5 mm.
+Knob and eight keycaps checked at rest, plus 4 mm cap travel. Knob min local Z 18.269 mm against 9.4 mm front limit.
+
+Validation Result with no explicit variants set
+Success!
+Envelope bbox: -78.0000001 <= x <= 59.0000001, -1.0000000222044604e-07 <= y <= 156.0404086527541, -1e-07 <= z <= 168.47955380442906
+01 M4 side frame - print two.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+02 One-piece CRT shell.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+03 Dual amp Pi carrier.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+04 Flush rear panel.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+Mona compact - enclosure assembly.step solids 37 valid True
+Speaker - reconstructed fit model.step solids 1 valid True
+
+01 M4 side frame - print two.stl    24.3 min   7.23 g
+02 One-piece CRT shell.stl    646.2 min   192.19 g
+03 Dual amp Pi carrier.stl    56.5 min   22.66 g
+04 Flush rear panel.stl    72.9 min   37.55 g
+
+Digital checks only. The physical mount and finished print still need testing.

@@ -1,0 +1,55 @@
+from pathlib import Path
+import hashlib
+import json
+import os
+import plistlib
+import shutil
+import subprocess
+import sys
+
+volume = Path("/Volumes/REPLACE_USB_VOLUME")
+scratch = Path("/tmp/mona-panel-assets")
+workspace = Path(__file__).resolve().parents[3]
+info = plistlib.loads(subprocess.check_output(["diskutil", "info", "-plist", str(volume)]))
+whole = plistlib.loads(subprocess.check_output(["diskutil", "info", "-plist", info["ParentWholeDisk"]]))
+assert info["VolumeUUID"].upper() == "REPLACE_VOLUME_UUID"
+assert not whole["Internal"] and "Cruzer" in whole["MediaName"] and whole["Size"] == 31406948352
+assert (volume / "up7000-status/usb.id").read_text().strip() == "UP7000-CRUZER-558E3248"
+cfg = volume / "boot/grub/grub.cfg"
+original = (scratch / "build/cruzer-original.cfg").read_bytes()
+new = (scratch / "build/cruzer-test.cfg").read_bytes()
+test = volume / "up7000-lcd-test"
+
+def digest(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+def copy_verified(src, dst):
+    with src.open("rb") as source, dst.open("xb") as target:
+        shutil.copyfileobj(source, target)
+        target.flush()
+        os.fsync(target.fileno())
+    assert digest(src) == digest(dst)
+
+if sys.argv[1] == "stage":
+    assert cfg.read_bytes() == original and not test.exists()
+    test.mkdir()
+    for name in ["vmlinuz", "ramfs.gz"]:
+        copy_verified(scratch / "out" / name, test / name)
+    copy_verified(scratch / "build/cruzer-original.cfg", test / "original-grub.cfg")
+    print("Verified both new boot files and the saved configuration.")
+elif sys.argv[1] == "activate":
+    assert cfg.read_bytes() == original and (test / "original-grub.cfg").read_bytes() == original
+    for name in ["vmlinuz", "ramfs.gz"]:
+        assert digest(test / name) == digest(scratch / "out" / name)
+    tmp = cfg.with_name("lcd-grub.new")
+    copy_verified(scratch / "build/cruzer-test.cfg", tmp)
+    os.replace(tmp, cfg)
+    subprocess.run(["sync"], check=True)
+    assert cfg.read_bytes() == new
+    before = json.loads((workspace / "work/up7000-boot/cruzer-original-inventory.json").read_text())
+    files = [(volume / n, h) for n,h in before.items() if h is not None]
+    assert all(digest(f) == h for f,h in files)
+    print(f"Boot menu verified. All {len(files)} original file checksums match.")
+else:
+    raise ValueError("Unknown operation")

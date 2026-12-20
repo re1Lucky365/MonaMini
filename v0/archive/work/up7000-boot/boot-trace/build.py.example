@@ -1,0 +1,83 @@
+from pathlib import Path
+import io, tarfile, subprocess
+here=Path(__file__).parent
+original=here.parent/'alpine-tree'
+dest=here/'updates'
+dest.mkdir(exist_ok=True)
+tag='UP7000-CRUZER-558E3248'
+d=dest/'up7000-status'; d.mkdir(exist_ok=True)
+(d/'usb.id').write_text(tag+'\n')
+(d/'readme.txt').write_text('Linux writes early.txt and network.txt here when it boots. firmware.txt is written only if the UEFI shell runs startup.nsh.\n')
+# The firmware fallback only invokes the bootloader on this particular stick.
+script=['@echo -off','map -r']
+for i in range(10):
+    unit='fs'+str(i)+':'
+    script += ['if exist '+unit+r'\up7000-status\usb.id then',
+               '  echo UEFI shell reached the Cruzer > '+unit+r'\up7000-status\firmware.txt',
+               '  '+unit+r'\efi\boot\bootx64.efi','  goto done','endif']
+script+=[':done']
+(dest/'startup.nsh').write_bytes(('\r\n'.join(script)+'\r\n').encode('ascii'))
+write_log='''#!/bin/sh
+set -eu
+case "${1-}" in early|network) stage=$1;; *) exit 1;; esac
+for usb in /media/*; do
+    folder="$usb/up7000-status"
+    [ -f "$folder/usb.id" ] || continue
+    [ "$(cat "$folder/usb.id")" = 'UP7000-CRUZER-558E3248' ] || continue
+    dev=$(awk -v m="$usb" '$2==m && $3=="vfat"{print $1; exit}' /proc/mounts)
+    [ -b "$dev" ] || continue
+    mount -o remount,rw "$dev" "$usb" || exit 1
+    trap 'sync; mount -o remount,ro "$dev" "$usb"' EXIT
+    out="$folder/$stage.tmp"
+    {
+        date -u
+        cat /sys/class/dmi/id/board_vendor /sys/class/dmi/id/board_name 2>/dev/null || true
+        uname -r
+        for net in /sys/class/net/*; do
+            printf '%s ' "${net##*/}"
+            for attr in address operstate carrier; do cat "$net/$attr" 2>/dev/null || true; done
+        done
+        ip -4 addr show
+        ip route show
+        ps | grep '[s]shd' || true
+    } > "$out"
+    mv -f "$out" "$folder/$stage.txt"
+    exit 0
+done
+exit 1
+'''
+early='''#!/sbin/openrc-run
+depend() {
+    need localmount
+    after hwdrivers
+    before networking
+}
+start() {
+    modprobe r8169 2>/dev/null || true
+    for net in /sys/class/net/*; do
+        [ "$(cat "$net/address" 2>/dev/null)" = 'REPLACE_BOARD_MAC' ] || continue
+        iface=${net##*/}
+        if [ "$iface" != eth0 ]; then
+            printf 'auto lo\\niface lo inet loopback\\n\\nauto %s\\niface %s inet dhcp\\n' "$iface" "$iface" > /etc/network/interfaces
+        fi
+    done
+    /usr/local/sbin/up7000-write-status early
+}
+'''
+network='''#!/sbin/openrc-run
+depend() {
+    after networking sshd
+}
+start() {
+    /usr/local/sbin/up7000-write-status network
+}
+'''
+original_seed=original/'up7000.apkovl.tar.gz'
+with tarfile.open(original_seed) as src, tarfile.open(dest/original_seed.name,'w:gz',format=tarfile.USTAR_FORMAT) as out:
+    for item in src:
+        out.addfile(item,src.extractfile(item) if item.isfile() else None)
+    for path,body in {'usr/local/sbin/up7000-write-status':write_log,'etc/init.d/up7000-early':early,'etc/init.d/up7000-network':network}.items():
+        subprocess.run(['/bin/sh','-n'],input=body,text=True,check=True)
+        b=body.encode(); item=tarfile.TarInfo(path); item.mode=0o755; item.size=len(b); out.addfile(item,io.BytesIO(b))
+    for target,level in [('up7000-early','boot'),('up7000-network','default')]:
+        item=tarfile.TarInfo(f'etc/runlevels/{level}/{target}'); item.type=tarfile.SYMTYPE; item.linkname='/etc/init.d/'+target; item.mode=0o777; out.addfile(item)

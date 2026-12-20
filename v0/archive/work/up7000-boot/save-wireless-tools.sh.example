@@ -1,0 +1,29 @@
+set -eu
+umask 077
+usb=/media/usb
+test "$(cat "$usb/up7000-status/usb.id")" = UP7000-CRUZER-558E3248
+test "$(cat /sys/class/dmi/id/board_name)" = UP-ADLN01
+dir=$(mktemp -d /run/up7000-wireless.XXXXXX)
+trap 'rm -rf "$dir"' EXIT
+mkdir "$dir/seed"
+tar -xzf "$usb/up7000.apkovl.tar.gz" -C "$dir/seed"
+cmp -s "$dir/seed/etc/ssh/ssh_host_ed25519_key" /etc/ssh/ssh_host_ed25519_key
+cp -p /etc/apk/world "$dir/seed/etc/apk/world"
+test -L "$dir/seed/etc/runlevels/default/ntpd"
+rm "$dir/seed/etc/runlevels/default/ntpd"
+ln -s /etc/init.d/chronyd "$dir/seed/etc/runlevels/default/chronyd"
+# Archive contents explicitly. The staging directory's private mode must never become the root filesystem mode.
+tar -czf "$dir/new.gz" -C "$dir/seed" etc root usr
+tar -xzOf "$dir/new.gz" etc/ssh/ssh_host_ed25519_key | cmp -s - /etc/ssh/ssh_host_ed25519_key
+tar -xzOf "$dir/new.gz" etc/apk/world | cmp -s - /etc/apk/world
+dev=$(awk '$2=="/media/usb" && $3=="vfat"{print $1}' /proc/mounts)
+test -b "$dev"
+mount -o remount,rw "$dev" "$usb"
+trap 'sync; mount -o remount,ro "$dev" "$usb"; rm -rf "$dir"' EXIT
+test ! -e "$usb/up7000-wireless.new"
+cp "$dir/new.gz" "$usb/up7000-wireless.new"
+cmp -s "$dir/new.gz" "$usb/up7000-wireless.new"
+mv -f "$usb/up7000-wireless.new" "$usb/up7000.apkovl.tar.gz"
+sync
+cmp -s "$dir/new.gz" "$usb/up7000.apkovl.tar.gz"
+printf 'Saved Wi-Fi tools and verified the boot configuration.\n'

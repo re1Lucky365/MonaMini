@@ -1,0 +1,25 @@
+Edge to edge • 3.5-inch LCD
+P2S • 0.4 mm • PLA Basic • Textured PEI
+
+00 Slip-in check for existing fixture.3mf
+9m 11s
+total filament weight [g] : 1.77
+Maximum vertex discrepancy 0.000000 mm
+3MF SHA-256 df4e6292efea5ba12c195e38e75cdf134b5025f90531f6f4f099e979918b8072
+
+Raster check found no isolated regions or long unsupported runs.
+01 Pink bezel - edge to edge.3mf
+1h 55m 14s
+total filament weight [g] : 25.19
+Maximum vertex discrepancy 0.000002 mm
+3MF SHA-256 6b92165a3b47db2d75f921d7a127de5f0907148ac4fefea938020f87e28dc772
+
+Raster check found no isolated regions or long unsupported runs.
+
+ring volume 19502 mm3 Vector: (X=108.1, Y=79.1, Z=5.32)
+mask volume 1316 mm3 Vector: (X=83.6, Y=59.4, Z=1.16)
+Clear of mating part. Window Vector: (X=71.3, Y=47.5, Z=0) centre Vector: (X=-7.85, Y=5.3, Z=4.48)
+Clear of mating part. Window Vector: (X=71.3, Y=47.5, Z=0) centre Vector: (X=-7.85, Y=5.3, Z=4.48)
+
+Maximum XY distance to the support interface below the long upper lip 0.313 mm.
+Display geometry inferred from the photographed jig. Physical fit requires the slip-in check.

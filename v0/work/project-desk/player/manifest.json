@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Mona large-print music keys",
+  "version": "1.0.0",
+  "description": "A local focus view for the physical keypad, scoped to the web player.",
+  "content_scripts": [{
+    "matches": ["https://open.spotify.com/*"],
+    "js": ["focus.js"],
+    "run_at": "document_idle"
+  }]
+}

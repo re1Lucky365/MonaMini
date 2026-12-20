@@ -1,0 +1,80 @@
+Mona • 22° fixed tilt
+P2S • 0.4 mm • PLA Basic • Textured PEI
+
+00 Screen fit check.3mf
+56m 21s
+total filament weight [g] : 12.48
+Maximum vertex discrepancy 0.000002 mm
+3MF SHA-256 14d8febd3ae4365826de6b940612e854c6d267b41072fec30a77bf4877de59d3
+
+01 Pink frame - on edge.3mf
+1h 39m 5s
+total filament weight [g] : 20.12
+Maximum vertex discrepancy 0.000002 mm
+3MF SHA-256 4874f32f93152be09fa688e83729a2b925d994f1caf2734697f54da54c6f7de8
+
+02 Cream shell - face up.3mf
+18h 36m 56s
+total filament weight [g] : 335.47
+Maximum vertex discrepancy 0.000002 mm
+3MF SHA-256 14e9854652af33360ad96f99686ef3acb167d574e2c870db1fff650589ad7a6e
+
+Assembly checks
+Fixture and shell have matching seats and bore depth. Fixture accepts USB, board and carrier.
+Power fit OK elbow
+Power fit OK plug
+Power fit OK lead with 0.2 radial allowance
+Rear cover and speaker slide past power lead. 5.2 mm cord gauge passes the open throat.
+front face centre -9.5 6.0
+glass centre -11.75 5.0
+outline centre -9.5 6.0
+Housing width at -3.0 = 136.8
+Housing width at -80.0 = 115.2
+Lit centre aligned to housing using photo estimate. PCB and glass are offset intentionally.
+Vertical USB-A channel checked, 8 x 14 over 64.35 height
+Original keyboard, sliding latch, trim, frame, screw head, pilot and speaker envelope checked.
+Both side rails, M4s, covers, wire exits, driver gaps and insertion checked.
+Pi ports, screw access, preplugged keyboard elbow, wire routes and carrier load checked. 576 total clearance checks
+Envelope bbox: -78.0000001 <= x <= 59.0000001, -1.0000000222044604e-07 <= y <= 182.02082128240386, -1e-07 <= z <= 172.00966550219857
+
+Additional carrier travel checks in mm from seated position
+travel 26 offset 2.25
+travel 24 offset 2.08
+travel 23 offset 1.9
+travel 22 offset 1.73
+travel 21 offset 1.56
+travel 20 offset 1.38
+travel 19 offset 1.21
+travel 18 offset 1.04
+travel 17 offset 0.87
+travel 16 offset 0.69
+travel 15 offset 0.52
+travel 14 offset 0.35
+travel 13 offset 0.17
+travel 12 offset 0.0
+travel 11 offset 0.0
+travel 10 offset 0.0
+travel 9 offset 0.0
+travel 6 offset 0.0
+travel 4 offset 0.0
+travel 1 offset 0.0
+travel 35 offset 2.25
+travel 45 offset 2.25
+travel 52 offset 2.25
+travel 60 offset 2.25
+travel 70 offset 2.25
+travel 85 offset 2.25
+travel 95 offset 2.25
+
+Toolpath checks
+cover -49.25 59.15 support in hole 0
+cover -49.25 -47.15 support in hole 0
+cover -9.5 59.15 support in hole 0
+cover -9.5 -47.15 support in hole 0
+cover 30.25 59.15 support in hole 0
+cover 30.25 -47.15 support in hole 0
+seat -47.75 40 n in bore 0 last support Z 57.44 seat interface points 277
+seat -40.75 -30.5 n in bore 0 last support Z 57.44 seat interface points 268
+seat 34.25 40 n in bore 0 last support Z 57.44 seat interface points 274
+seat 34.25 -30 n in bore 0 last support Z 57.44 seat interface points 277
+No disconnected islands found on the three plates in a 6 px/mm raster check of model extrusions against the previous layer and support paths. Ironing excluded. This is a slicer check, not proof of physical fit, thermal behaviour or surface quality.

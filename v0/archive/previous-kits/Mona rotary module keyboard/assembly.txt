@@ -1,0 +1,21 @@
+Mona • rotary module fit test
+For the left-shifted eight-key shell and 3.5-inch monitor
+
+Start with the two small prints
+02 Rotary module plate.stl  — cream, at 100%
+03 Orange volume knob.stl   — orange, at 100%
+Both files are oriented for the bed. The larger shell and floor are included for a new build. If you already printed the left-shifted shell, use the two small parts with it.
+
+Compare your hardware
+The photo suggests a KY-040-style module. The trial design assumes a 6 mm metal shaft, a nominal 7 mm threaded barrel and a matching panel nut/washer. The plate hole is 7.4 mm and the knob bore is 6.4 mm. Clearance under the skirt is 13.1 mm in diameter. An M3 × 8 mm grub screw holds the knob. The grip is 19.6 mm across and 19.8 mm tall. Check the two small prints on the module first.
+
+Install on the bench
+1. Bring the shaft through the plate from the raised collar side. The collar faces down into the case. If the body has a small locating tab, line it up with an underside pocket. Check that the threaded section projects far enough to engage the washer and nut securely, then tighten by hand.
+2. Tap the knob's side pilot hole M3 × 0.5 before fitting the grub screw. Slide the knob over the shaft. Leave about 1.5–2 mm between its skirt and the plate. Snug the screw against the shaft flat if present. Verify a full turn and a free click and return if the shaft is pushable.
+3. With the floor off, fit the plate to the existing shell bosses using the two M2 countersunk screws. Orient the side header towards the monitor and curve the leads down towards the floor as they leave the jumper plugs. Check fit with the real connector installed before closing.
+
+The CAD check used a 19.2 × 26.5 mm board envelope, nominal 6 mm shaft, 7 mm barrel, and a rear-facing jumper with a flexible wire bend. The PCB, header position, washer, and shaft on clone modules can differ. This is a mechanical fit test. The existing Pico build sends 1–8; turning the dial still needs a software mapping.
+
+Prototype key legends, from left to right
+Screen-side row    Back     Up      Undo     Talk
+Front row          Left     Down    Right    Send

@@ -1,0 +1,43 @@
+from pathlib import Path
+import hashlib, json, os, plistlib, subprocess, sys
+base = Path(__file__).parent
+vol = Path('/Volumes/REPLACE_USB_VOLUME')
+expected = 'REPLACE_VOLUME_UUID'
+info = lambda arg: plistlib.loads(subprocess.check_output(['diskutil','info','-plist',str(arg)]))
+disk = info(vol)
+whole = info(disk['ParentWholeDisk'])
+assert disk['VolumeUUID'].upper() == expected and whole['Size'] == 31406948352 and not whole['Internal']
+assert disk['MountPoint'] == str(vol) and 'Cruzer' in whole['MediaName'],whole['MediaName']
+baseline = base/'cruzer-original-inventory.json'
+mode = sys.argv[1]
+tree = base/'alpine-tree'
+added = {x.name.casefold() for x in tree.iterdir()}
+def digest(p):
+    with p.open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+def inventory():
+    items = {}
+    for p in sorted(vol.iterdir()):
+        if p.name in {'.Spotlight-V100','.Trashes','.fseventsd'}:
+            continue
+        if p.name.casefold() in added:
+            if mode=='before': raise RuntimeError('destination exists: '+p.name)
+            continue
+        paths = [p,*p.rglob('*')] if p.is_dir() else [p]
+        for path in paths:
+            items[str(path.relative_to(vol))] = None if path.is_dir() else digest(path)
+    return items
+items=inventory()
+if mode=='before':
+    if baseline.exists():
+        assert items==json.loads(baseline.read_text())
+    else:
+        with baseline.open('x') as f: json.dump(items,f,sort_keys=True)
+elif mode=='after':
+    assert items==json.loads(baseline.read_text()), 'pre-existing items changed'
+    for path in tree.rglob('*'):
+        target=vol/path.relative_to(tree)
+        if path.is_dir(): assert target.is_dir()
+        else: assert digest(path)==digest(target),path.relative_to(tree)
+else: raise ValueError(mode)
+print(mode, 'original verified inventory:',sum(v is not None for v in items.values()),'files, including metadata sidecars')

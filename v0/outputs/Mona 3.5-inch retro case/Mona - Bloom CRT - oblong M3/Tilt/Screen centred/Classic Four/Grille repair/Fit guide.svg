@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="806" viewBox="0 0 1060 806" font-family="Helvetica Neue, Helvetica, sans-serif">
+<title>Mona • Classic Four side grille repair</title>
+<rect x="0" y="0" width="1060" height="806" rx="0" fill="#FFFBF5"/>
+<text x="48" y="44" fill="#AD3D55" font-size="15" font-weight="700" text-anchor="start">MONA    /    CLASSIC FOUR</text>
+<text x="46" y="92" fill="#302833" font-size="38" font-weight="700" text-anchor="start">Speaker grille repair</text>
+<text x="48" y="127" fill="#645D67" font-size="19" font-weight="400" text-anchor="start">Keep the pieces in order as you lift them off the plate. All measurements are in mm.</text>
+<path d="M48 150 L1008 150" stroke="#DCCFBD" stroke-width="1.5"/>
+<text x="48" y="188" fill="#302833" font-size="23" font-weight="700" text-anchor="start">On the build plate</text>
+<text x="572" y="188" fill="#302833" font-size="23" font-weight="700" text-anchor="start">On the case</text>
+<text x="48" y="218" fill="#645D67" font-size="16" font-weight="400" text-anchor="start">Top view, printer door closest to you</text>
+<text x="572" y="218" fill="#645D67" font-size="16" font-weight="400" text-anchor="start">Screen on the left, open back on the right</text>
+<polygon fill="#AD3D55" points="126.50,265.17 249.68,243.55 295.18,242.25 321.50,242.25 321.50,261.75 295.18,261.75 249.68,263.70 126.50,285.54"/>
+<text x="56" y="269" fill="#AD3D55" font-size="18" font-weight="700" text-anchor="middle">A</text>
+<text x="376" y="269" fill="#AD3D55" font-size="17" font-weight="700" text-anchor="start">30.0</text>
+<polygon fill="#AD3D55" points="111.55,320.80 249.68,296.55 295.18,295.25 336.45,295.25 336.45,314.75 295.18,314.75 249.68,316.70 111.55,341.19"/>
+<text x="56" y="322" fill="#AD3D55" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<text x="376" y="322" fill="#AD3D55" font-size="17" font-weight="700" text-anchor="start">34.6</text>
+<polygon fill="#AD3D55" points="103.75,375.16 249.68,349.55 295.18,348.25 344.25,348.25 344.25,367.75 295.18,367.75 249.68,369.70 103.75,395.57"/>
+<text x="56" y="375" fill="#AD3D55" font-size="18" font-weight="700" text-anchor="middle">C</text>
+<text x="376" y="375" fill="#AD3D55" font-size="17" font-weight="700" text-anchor="start">37.0</text>
+<polygon fill="#AD3D55" points="99.20,428.96 249.68,402.55 295.18,401.25 348.80,401.25 348.80,420.75 295.18,420.75 249.68,422.70 99.20,449.38"/>
+<text x="56" y="428" fill="#AD3D55" font-size="18" font-weight="700" text-anchor="middle">D</text>
+<text x="376" y="428" fill="#AD3D55" font-size="17" font-weight="700" text-anchor="start">38.4</text>
+<polygon fill="#645D67" points="99.20,481.96 249.68,455.55 295.18,454.25 348.80,454.25 348.80,473.75 295.18,473.75 249.68,475.70 99.20,502.38"/>
+<text x="56" y="481" fill="#645D67" font-size="18" font-weight="700" text-anchor="middle">+</text>
+<text x="376" y="481" fill="#645D67" font-size="17" font-weight="400" text-anchor="start">38.4  spare</text>
+<polygon fill="#645D67" points="99.20,534.96 249.68,508.55 295.18,507.25 348.80,507.25 348.80,526.75 295.18,526.75 249.68,528.70 99.20,555.38"/>
+<text x="56" y="534" fill="#645D67" font-size="18" font-weight="700" text-anchor="middle">+</text>
+<text x="376" y="534" fill="#645D67" font-size="17" font-weight="400" text-anchor="start">38.4  spare</text>
+<text x="56" y="594" fill="#106861" font-size="18" font-weight="700" text-anchor="middle">E</text>
+<rect x="157.7" y="578" width="41.6" height="19.5" rx="0" fill="#106861"/>
+<rect x="248.7" y="578" width="41.6" height="19.5" rx="0" fill="#106861"/>
+<text x="376" y="594" fill="#106861" font-size="17" font-weight="700" text-anchor="start">6.4  tips</text>
+<rect x="653" y="231" width="260" height="406" rx="32" fill="#F1DFC4"/>
+<rect x="738.1118254860778" y="246.0745" width="89.77634902784439" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="708.910930862781" y="268.6735" width="148.17813827443803" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="695.085020558223" y="291.2725" width="175.8299588835538" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="688.9756082777169" y="313.8715" width="188.04878344456628" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="688.23" y="336.4705" width="189.54000000000002" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="688.23" y="359.0695" width="189.54000000000002" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="688.23" y="381.66850000000005" width="189.54000000000002" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="688.23" y="404.26750000000004" width="189.54000000000002" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="688.23" y="426.86650000000003" width="189.54000000000002" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="688.23" y="449.4655" width="189.54000000000002" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="688.23" y="472.0645" width="189.54000000000002" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="688.23" y="494.66350000000006" width="189.54000000000002" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="688.23" y="517.2625" width="189.54000000000002" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="688.9756082777169" y="539.8615" width="188.04878344456628" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="695.085020558223" y="562.4605" width="175.8299588835538" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="708.910930862781" y="585.0595" width="148.17813827443803" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="738.1118254860778" y="607.6585" width="89.77634902784439" height="13.851" rx="6.9255" fill="#302833"/>
+<rect x="713.745" y="282.5245" width="138.51000000000002" height="8.748000000000001" rx="0" fill="#AD3D55"/>
+<path d="M607 286.8985 L713.745 286.8985" stroke="#AD3D55" stroke-width="1.5"/>
+<text x="590" y="292.8985" fill="#AD3D55" font-size="17" font-weight="700" text-anchor="middle">A</text>
+<rect x="701.595" y="305.1235" width="162.81" height="8.748000000000001" rx="0" fill="#AD3D55"/>
+<path d="M607 309.4975 L701.595 309.4975" stroke="#AD3D55" stroke-width="1.5"/>
+<text x="590" y="315.4975" fill="#AD3D55" font-size="17" font-weight="700" text-anchor="middle">B</text>
+<rect x="695.763" y="327.72249999999997" width="174.47400000000002" height="8.748000000000001" rx="0" fill="#AD3D55"/>
+<path d="M607 332.0965 L695.763 332.0965" stroke="#AD3D55" stroke-width="1.5"/>
+<text x="590" y="338.0965" fill="#AD3D55" font-size="17" font-weight="700" text-anchor="middle">C</text>
+<rect x="692.604" y="350.3215" width="180.79200000000003" height="8.748000000000001" rx="0" fill="#AD3D55"/>
+<path d="M607 354.69550000000004 L692.604 354.69550000000004" stroke="#AD3D55" stroke-width="1.5"/>
+<text x="590" y="360.69550000000004" fill="#AD3D55" font-size="17" font-weight="700" text-anchor="middle">D</text>
+<rect x="846.1800000000001" y="463.3165" width="24.786" height="8.748000000000001" rx="0" fill="#106861"/>
+<path d="M870.48 467.69050000000004 L946 467.69050000000004" stroke="#106861" stroke-width="1.5"/>
+<text x="960" y="473.69050000000004" fill="#106861" font-size="18" font-weight="700" text-anchor="middle">E</text>
+<path d="M48 662 L1008 662" stroke="#DCCFBD" stroke-width="1.5"/>
+<text x="48" y="698" fill="#AD3D55" font-size="19" font-weight="700" text-anchor="start">A–D</text>
+<text x="117" y="698" fill="#302833" font-size="17" font-weight="400" text-anchor="start">Fit shortest to longest, working down. Point the long slope toward the screen and the flat end back.</text>
+<text x="48" y="736" fill="#106861" font-size="19" font-weight="700" text-anchor="start">E</text>
+<text x="117" y="736" fill="#302833" font-size="17" font-weight="400" text-anchor="start">Keep the partly broken bar. Shorten one straight tip to fill the gap at its rear end.</text>
+<text x="48" y="774" fill="#302833" font-size="18" font-weight="700" text-anchor="start">Fit</text>
+<text x="117" y="774" fill="#302833" font-size="17" font-weight="400" text-anchor="start">Line the bends up with the intact bars. File the ends a little at a time, then glue only the joints.</text>
+</svg>

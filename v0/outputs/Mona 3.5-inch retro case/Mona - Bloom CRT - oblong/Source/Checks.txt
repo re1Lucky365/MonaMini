@@ -1,0 +1,77 @@
+MONA BLOOM  /  CAD AND SLICE CHECKS
+
+front face centre -9.5 6.0
+glass centre -9.5 6.0
+outline centre -9.5 6.0
+Housing width at -3.0 = 136.8
+Housing width at -80.0 = 114.0
+Centred in both axes, optical datum matches the 480 x 320 display.
+Original keyboard, sliding latch, trim, frame, screw head, pilot and speaker envelope checked.
+Both side rails, M4s, covers, wire exits, driver gaps and insertion checked.
+Pi ports, screw access, amp and mic space, wire routes and carrier load checked. 513 total clearance checks
+Identical pocket, seat and LCD aperture in the 90.6 by 61.1 mm cutaway.
+Four production M2.5 support seats, pilots and matching carrier at Z -28.3 confirmed.
+Glass, carrier, Pi, port access and central screen opening checked. Nominal glass gap at lip, mm 1.2
+Left slot widths in print STL, mm [18.47, 30.49, 36.18, 38.69, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 38.69, 36.18, 30.49, 18.47]
+Right slot widths in print STL, mm [18.47, 30.49, 36.18, 38.69, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 39.0, 38.69, 36.18, 30.49, 18.47]
+One oblong per flank. Nine slots span the full 39 mm, centred. Both ends round off monotonically. 604 cumulative checks including the LCD fixture.
+stock straight plug nominal shoulder gap 2.5 mm
+low side exit nominal shoulder gap 1.35 mm
+4 mm cable path to keyboard, including the shift to the foot and the latch, clear.
+z -20.8 available to outer contour 21.0 straight plug beyond 8.5 mm
+z -15.8 available to outer contour 22.29 straight plug beyond 7.21 mm
+z -10.8 available to outer contour 23.01 straight plug beyond 6.49 mm
+Additional geometric tests 709
+Daisies 801 square mm of through openings, full cover fit checked.
+Pixel heart 836 square mm of through openings, full cover fit checked.
+Sunset 1008 square mm of through openings, full cover fit checked.
+Cumulative checks 820
+
+Daisies final six holes and speaker clearances confirmed
+Pixel heart final six holes and speaker clearances confirmed
+Sunset final six holes and speaker clearances confirmed
+
+Daisies web 1.4 mm, max extent 21.95 mm, area 801 mm^2
+Pixel heart web 1.55 mm, max extent 22.625 mm, area 836 mm^2
+Sunset web 1.737 mm, max extent 22.927 mm, area 1008 mm^2
+
+Knob and eight keycaps checked at rest, plus 4 mm cap travel. Knob min local Z 18.269 mm against 9.32 mm front limit.
+
+
+Validation Result with no explicit variants set
+Success!
+Envelope bbox: -78.0000001 <= x <= 59.0000001, -1.0000000222044604e-07 <= y <= 156.0404086527541, -1e-07 <= z <= 169.59400544355557
+00 LCD fit frame.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+01 M4 side frame - print two.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+02 One-piece CRT shell.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+03 Dual amp Pi carrier.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+04 Flush rear panel.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+05 Blush bezel.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+06 Tangerine flower.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+08 Optional back - Pixel heart.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+09 Optional back - Sunset.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+Mona Bloom - enclosure assembly.step solids 39 valid True
+Speaker - reconstructed fit model.step solids 1 valid True
+Combined screen test verified. Fit frame, production Pi carrier and four 3 mm spacers. Six separate parts, 1:1 dimensions, support-free.
+
+00 LCD fit frame.stl    45.3 min   12.85 g
+01 M4 side frame - print two.stl    24.3 min   7.23 g
+02 One-piece CRT shell.stl    617.7 min   184.38 g
+03 Dual amp Pi carrier.stl    53.3 min   20.69 g
+04 Flush rear panel.stl    92.8 min   34.84 g
+05 Blush bezel.stl    33.0 min   14.07 g
+06 Tangerine flower.stl    2.4 min   0.38 g
+08 Optional back - Pixel heart.stl    95.4 min   34.74 g
+09 Optional back - Sunset.stl    81.4 min   34.12 g
+Combined LCD test, carrier and four spacers    99.9 min   33.81 g
+
+Digital checks only. The physical mount and finished print still need testing.

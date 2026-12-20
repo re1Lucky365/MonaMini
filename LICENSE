@@ -1,0 +1,36 @@
+Mona
+Copyright (c) 2026 Mona contributors
+
+This project includes hardware, software and documentation. The following
+licences apply by type of work. A file's own licence notice and third-party
+rights take priority. See THIRD_PARTY.md for exceptions and attributions.
+
+Hardware designs — CERN-OHL-P-2.0
+The original mechanical and electrical designs, CAD construction code,
+wiring drawings, CAD models, printable meshes and original design content
+of the print projects are Covered Source under the CERN Open Hardware
+Licence Version 2 – Permissive. You may redistribute and modify them under
+the terms of LICENSES/CERN-OHL-P-2.0.txt. This includes original design
+material in each version’s work/keyboard-base, work/mona-case and outputs
+directories.
+
+Software — MIT
+The original firmware and application code, utility scripts, tests,
+configuration and tooling are distributed under LICENSES/MIT.txt. This
+includes software in archival and example directories. Geometry definition
+code is hardware design material as specified above.
+
+Documentation and artwork — CC-BY-4.0
+The original guides, text, renders, animations and artwork are licensed
+under Creative Commons Attribution 4.0 International. See LICENSES/CC-BY-4.0.txt.
+For attribution, credit "Mona contributors", link to the source and licence
+and indicate changes. Technical wiring drawings use the hardware licence.
+
+Source location
+Design sources ship alongside the builds in this repository. See the
+version index in README.md and the generators in each version’s work/
+directory.
+
+All materials are provided without warranty to the extent permitted by law.
+The licence texts in LICENSES govern. Nothing grants rights in third-party
+trademarks, separately supplied parts, software, models, fonts or services.

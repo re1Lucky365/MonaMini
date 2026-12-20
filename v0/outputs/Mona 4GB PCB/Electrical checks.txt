@@ -1,0 +1,9 @@
+Mona A0  /  Engineering prototype
+Standalone KiCad file parsed with KiUtils, tested with Shapely and NetworkX.
+14 footprints, 107 component holes, 23 through vias.
+23 nets connected by explicit copper, before ground fills. No open or short found in this check.
+Minimum measured gap between different copper nets or NPTH edges 0.218 mm.
+Board edge to copper or hole 0.640 mm. Hole separation 0.708 mm.
+Eight key nets, encoder signals, stereo I2S groups, mic port and separate amplifier input matched.
+This check omits refill, signal integrity, thermal limits, sequence, solder mask, legend and real parts.
+KiCad native DRC, schematic review, actual fit and bench test outstanding. Do not order from this draft.

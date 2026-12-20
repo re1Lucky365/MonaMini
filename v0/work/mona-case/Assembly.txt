@@ -1,0 +1,38 @@
+MONA DESKTOP CASE
+Raspberry Pi 5 · GPIO-mounted 3.5-inch LCD · Raspberry Pi Pico 2 · eight loose MX-style switches in a 4-column × 2-row layout
+All dimensions in millimetres. Print at 100%. Prototype, digitally checked, physical fit pending.
+
+FIT BEFORE PRINTING THE LARGE SHELLS
+1. Measure the LCD glass and any protruding parts of the LCD PCB. The trim opening is 88 × 59 with 2.5 mm corner radii. The assumed glass is 86 × 57, centred 2 mm left of the monitor centre. Print the thin screen trim and hold it over the unpowered screen. Check the active area and flex-cable edge.
+2. With the LCD fully seated on the Pi's GPIO, measure from the UNDERSIDE of the Pi PCB to the viewing surface. The design uses 24 mm. With the supplied 3 mm spacers, the glass sits 1.2 mm behind the cream housing face. For the same setback with another stack, the required spacer thickness is 27 mm minus the measured stack height. If that gives less than zero, shorten the carrier posts by increasing STACK in the source and regenerate. Use appropriate screw lengths. Check that the display is supported by the header and clears the bezel without pressure.
+3. Try a switch in switch-fit-test.stl. It uses a 14.1 × 14.1 square and a 1.5 mm clip edge. The eight positions have 22 mm horizontal pitch and 19.05 mm row pitch. The case uses your switches and standard separately supplied 1U keycaps. The preview shows optional TALK and SEND accent keys.
+4. Check the widest part of each plug, including its strain relief, against the openings below. The case expects the USB bank to face LEFT and the Pi USB-C power edge to face UP when viewed from the front.
+
+CONNECTOR ACCESS
+• Upper left of monitor — 65 × 34 opening for both stacks of Pi USB ports and Ethernet. The mic head is exposed to the room through this opening. The plug-to-wall setback is roughly 8–10 mm at the USB bank.
+• Monitor top — 76 × 30 for straight USB-C power and micro-HDMI plugs.
+• Lower left of keyboard base — 22 × 15 for the Pico micro-USB plug. Route the working USB cable as a loose loop outside the left side between the two openings. The plug bodies and cable bend sit outside the case.
+• Right side of monitor — 29 × 20 opening at the microSD edge. Three slots above provide airflow. The removable rear carrier has additional vents.
+• Leave real cable space outside the printed envelope. The CAD check includes more than 50 mm of straight space beyond the monitor side wall and top, and 51 mm beyond the keyboard side wall. A thick right-angle adapter or an unusual HAT may need different openings.
+• The enclosure is about 118 wide × 118 deep × 112.3 high before plugs. The screen is 8° back from vertical and the key deck tilts 15°.
+
+PRINT PARTS
+One each of keyboard-shell, base-cover, monitor-shell, screen-trim and pi-carrier.
+Four copies of pi-spacer-print-four. The switch-fit-test is optional.
+The STLs are in print orientation. The monitor opening and visible screen trim face the bed. The rear carrier and floor print with their board posts upward. Inspect supports under the sloped keyboard roof and internal screw bosses in your slicer. Breakaway supports can be removed through the open floor or rear.
+The STEP is an assembly of the enclosure and four spacers; the boards and keycaps in the preview are reference geometry.
+The Python source regenerates the STEP and STLs with Python 3.12, build123d 0.14.0 and trimesh. Run python model.py EXPORT_DIRECTORY.
+
+ASSEMBLY
+• Fasteners are small screws threaded into printed pilot holes. Nominal quantities and lengths are below. Gently hand-start each screw and adapt the pilot to your material/printer. Keep power disconnected during assembly.
+• Attach the monitor shell to the base first. With the floor off, insert four M3 × 8 screws upward through the two saddle rails into the monitor shell.
+• Clip all eight switches into the deck from above. Each switch takes one GPIO and a common ground. GP0–GP5 are wired as before; GP6 (Pico physical pin 9) and GP7 (physical pin 10) are available for the two additional switches. Eight-key legends in the preview are a layout suggestion. The existing six-key firmware must be extended to scan GP6 and GP7 before those two switches work.
+• Secure the Pico to the floor posts using four M2 × 5 screws. The micro-USB socket faces the open left wall. Close the base with four M2.5 × 8 screws. Tie down slack clear of the switch legs.
+• Put one spacer on each tall Pi post on the rear carrier. Screw the Pi to the posts through its four holes with four low-profile M2.5 × 10 screws for the default stack. Seat the screen on the GPIO header. Slide the assembly into the open back of the monitor and secure the rear cover with four M2.5 × 8 screws.
+• Dry-fit the sage trim's four locating pegs. If desired, use small dots of removable adhesive between the printed trim and housing. Keep adhesive off the LCD.
+• Reconnect the mic, Pico USB cable and power. Try the screen, switches and card removal with the real assembly. Cooling and real connector fit have not been bench-tested.
+
+REFERENCE GEOMETRY
+Pi 5 mechanical drawing — https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf
+Pico 2 mechanical specification, figure 3 — https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-008299-DS-3-pico-2-datasheet.pdf
+The LCD, switch model and plug overmoulds are provisional dimensions inferred from the photos. Digital checks covered watertight, single-solid meshes, interference between printed parts, four connector insertion volumes and insertion of the assumed LCD outline.

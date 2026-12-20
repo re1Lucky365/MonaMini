@@ -1,0 +1,68 @@
+import array, code, fcntl, hashlib, io, os, plistlib, socket, struct, subprocess, sys, uuid
+from pathlib import Path
+from dissect.fat import FATFS
+from dissect.extfs import ExtFS
+stage=Path(str(sys.argv[1])).resolve()
+device=sys.argv[2]
+def dinfo(name):
+    return plistlib.loads(subprocess.check_output(['/usr/sbin/diskutil','info','-plist',name]))
+whole=dinfo(device)
+parts=[dinfo(device+'s'+str(i)) for i in (1,2,3)]
+assert whole['Internal'] is False and whole['TotalSize']==62599987200
+assert all(not p.get('MountPoint') for p in parts)
+assert parts[2]['DiskUUID'].lower()=='REPLACE_VOLUME_UUID'
+assert parts[2]['PartitionMapPartitionOffset']==348127232 and parts[0]['TotalSize']==16777216
+mode=os.O_RDWR if len(sys.argv)<4 or sys.argv[3]!='readonly' else os.O_RDONLY
+parent,child=socket.socketpair()
+proc=subprocess.Popen(['/usr/libexec/authopen','-stdoutpipe','-o',str(mode),'/dev/'+device],stdout=child)
+child.close()
+print('Waiting for macOS card authorization', flush=True)
+_,cms,_,_=parent.recvmsg(128,socket.CMSG_SPACE(16))
+if proc.wait(): raise SystemExit('macOS did not grant access')
+a=array.array('i')
+for level,kind,msg in cms:
+    if level==socket.SOL_SOCKET and kind==socket.SCM_RIGHTS:a.frombytes(msg[:len(msg)//a.itemsize*a.itemsize])
+assert len(a)==1
+fd=a[0]
+assert (fcntl.fcntl(fd,fcntl.F_GETFL)&os.O_ACCMODE)==mode
+def checkdisk():
+    g=os.pread(fd,512,512)
+    assert g[:8]==b'EFI PART'
+    start,count,esize=struct.unpack_from('<QII',g,72)
+    e=os.pread(fd,4096,start*512)
+    assert str(uuid.UUID(bytes_le=e[2*esize+16:2*esize+32]))==parts[2]['DiskUUID'].lower()
+    mounted=subprocess.check_output(['/sbin/mount']).decode().splitlines()
+    assert not any(row.startswith('/dev/'+device+'s') for row in mounted)
+    sb=os.pread(fd,1024,parts[2]['PartitionMapPartitionOffset']+1024)
+    assert sb[56:58]==b'\x53\xef' and str(uuid.UUID(bytes=sb[104:120]))=='REPLACE_VOLUME_UUID'
+checkdisk()
+class Part(io.RawIOBase):
+    def __init__(self,n):
+        self.pos=0; self.offset=parts[n-1]['PartitionMapPartitionOffset']; self.size=parts[n-1]['TotalSize']
+    def readable(self):return True
+    def seekable(self):return True
+    def tell(self):return self.pos
+    def seek(self,o,w=0):
+        self.pos=(0,self.pos,self.size)[w]+o
+        if self.pos<0:raise ValueError('seek')
+        return self.pos
+    def readinto(self,b):
+        n=min(len(b),max(0,self.size-self.pos))
+        if not n:return 0
+        o=self.offset+self.pos;base=o//512*512;end=(o+n+511)//512*512
+        data=os.pread(fd,end-base,base)[o-base:o-base+n]
+        if len(data)!=n: raise OSError('short read')
+        b[:n]=data;self.pos+=n;return n
+def part(n):return io.BufferedReader(Part(n),buffer_size=65536)
+def ls(ext,p):return sorted(set(ext.get(p).listdir())-{'.','..'})
+ext=ExtFS(part(3))
+def get(p):return ext.get(p).open().read()
+assert get('/etc/hostname').strip()==b'rock-5a'
+c=part(1).read()
+assert hashlib.sha256(c).hexdigest()==Path('/tmp/rock-image-example/config-original.sha256').read_text().strip()
+(stage/'config-original.img').write_bytes(c)
+print('Authorized and identified ROCK card. SSH configuration:',flush=True)
+print('\n'.join(x for x in get('/etc/ssh/sshd_config').decode().splitlines() if x.strip() and not x.lstrip().startswith('#')))
+print('systemd',ls(ext,'/etc/ssh/sshd_config.d'), 'local locations', ls(ext,'/usr/local'), 'FAT files',[n.name for n in FATFS(part(1)).root.iterdir()])
+print('READY',flush=True)
+code.interact(banner='',local=globals(),exitmsg='')

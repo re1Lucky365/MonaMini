@@ -1,0 +1,40 @@
+from pathlib import Path
+import base64, hashlib, re, subprocess, uuid
+w=Path(__file__).resolve().parent
+m=w/'hosttools/mtools/4.0.50/bin'
+p=w/'radxa-config.img'
+(w/'config-original.sha256').write_text(hashlib.sha256(p.read_bytes()).hexdigest())
+stock=subprocess.check_output(['git','-C',w/'rsetup','show','0.4.11:config/before.txt'])
+image=p.read_bytes()
+assert image.count(stock)==1
+start=stock.index(b'# Enable SSH on headless first boot');end=stock.index(b'# Remove first-boot package',start)
+setup=b'# Enable SSH and USB networking on first boot.\nenable_service ssh\nenable_service radxa-ncm@fc000000.usb.service\n'
+size=end-start-len(setup); assert size>=2
+modified=stock[:start]+setup+b'#'+b' '*(size-2)+b'\n'+stock[end:]
+assert len(modified)==len(stock)
+p.write_bytes(image.replace(stock,modified))
+assert subprocess.check_output([m/'mtype','-i',p,'::before.txt'])==modified
+c=(w/'extlinux-stock.conf').read_text(); anchor='\tfdtdir /usr/lib/linux-image-6.1.43-20-rk2312/\n'; assert c.count(anchor)==2
+# Apply only to the normal boot entry. The vendor update tool will also detect the enabled overlay later.
+c=c.replace(anchor,anchor+'\tfdtoverlays /boot/dtbo/rk3588-dwc3-peripheral.dtbo\n',1);(w/'extlinux-usb.conf').write_text(c)
+(w/'rock5a-usb.nmconnection').write_text(f'''[connection]
+id=Mac USB connection
+uuid={uuid.uuid4()}
+type=ethernet
+interface-name=usb0
+autoconnect=true
+
+[ethernet]
+
+[ipv4]
+method=manual
+address1=169.254.53.1/16
+never-default=true
+
+[ipv6]
+method=link-local
+never-default=true
+''')
+(w/'10-usb-access.conf').write_text('AuthorizedKeysFile .ssh/authorized_keys /etc/ssh/authorized_keys/%u\nPasswordAuthentication no\nKbdInteractiveAuthentication no\n')
+public=(Path.home()/'.ssh/REPLACE_KEY.pub').read_text().strip().split();assert public[0]=='ssh-ed25519' and len(base64.b64decode(public[1],validate=True))==51
+(w/'mac-public-key').write_text(' '.join(public[:2])+'\n')

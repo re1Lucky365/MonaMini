@@ -1,0 +1,23 @@
+MONA STEREO  /  CAD AND SLICE CHECKS
+
+Original keyboard, sliding latch, trim, frame, screw head, pilot and speaker envelope checked.
+Both side rails, M4s, covers, wire exits, driver gaps and insertion checked.
+Pi ports, screw access, amp and mic space, wire routes and carrier load checked. 378 total clearance checks
+Envelope bbox: -78.0000001 <= x <= 59.0000001, -1.0000000222044604e-07 <= y <= 181.8220633154204, -1e-07 <= z <= 170.5778509674887
+01 M4 side frame - print two.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+02 One-piece CRT shell.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+03 Dual amp Pi carrier.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+04 Flush rear panel.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+Mona side speakers - enclosure assembly.step solids 37 valid True
+Speaker - reconstructed fit model.step solids 1 valid True
+
+01 M4 side frame - print two.stl    24.3 min   7.23 g
+02 One-piece CRT shell.stl    746.6 min   236.87 g
+03 Dual amp Pi carrier.stl    76.7 min   27.56 g
+04 Flush rear panel.stl    69.6 min   37.12 g
+
+Digital checks only. The physical mount and finished print still need testing.

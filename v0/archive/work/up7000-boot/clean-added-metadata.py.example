@@ -1,0 +1,22 @@
+from pathlib import Path
+import json
+here=Path(__file__).parent
+tree=here/'alpine-tree'
+drive=Path('/Volumes/REPLACE_USB_VOLUME')
+original=json.loads((here/'cruzer-original-inventory.json').read_text())
+from subprocess import check_output
+import plistlib
+info=plistlib.loads(check_output(['diskutil','info','-plist',str(drive)]))
+assert info['VolumeUUID'].upper()=='REPLACE_VOLUME_UUID'
+extras=[]
+for added in tree.rglob('*'):
+    relative=added.relative_to(tree)
+    sidecar=relative.parent/('._'+relative.name)
+    target=drive/sidecar
+    assert str(sidecar) not in original
+    if target.is_file():
+        with target.open('rb') as f: assert f.read(4)==b'\x00\x05\x16\x07',sidecar
+        extras.append(target)
+for sidecar in extras:
+    sidecar.unlink()
+print('Cleared macOS metadata sidecars on',len(extras),'new boot entries')

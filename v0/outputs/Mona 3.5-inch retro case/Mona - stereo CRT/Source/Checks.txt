@@ -1,0 +1,20 @@
+MONA STEREO  /  CAD AND SLICE CHECKS
+
+PASS speaker insertion, four-hole gauge, eight M4 approaches and cone clearance.
+PASS original Pi, front, spacer, port, fastener, sliding latch and lift-off clearances.
+PASS amp envelopes, two lead windows, wire exits and 5.7 mm routing depth. 231 checks
+Envelope bbox: -78.0000001 <= x <= 59.0000001, -1.0000000222044604e-07 <= y <= 158.78157454787814, -1e-07 <= z <= 152.00149098495606
+01 M4 fit test.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+02 Twin speaker back.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+03 Dual amp Pi carrier.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+Mona stereo - enclosure assembly.step solids 32 valid True
+Speaker - reconstructed fit model.step solids 1 valid True
+
+01 M4 fit test.stl    20.9 min   6.11 g
+02 Twin speaker back.stl    262.4 min   96.00 g
+03 Dual amp Pi carrier.stl    100.7 min   38.16 g
+
+Digital checks only. The physical mount and finished print still need testing.

@@ -1,0 +1,16 @@
+#!/bin/sh
+stage=$1
+dev=$(cat /run/test-usb 2>/dev/null) || exit 0
+dir=/mnt/cruzer/up7000-status
+[ "$(cat "$dir/usb.id" 2>/dev/null)" = UP7000-CRUZER-558E3248 ] || exit 1
+mount -o remount,rw "$dev" /mnt/cruzer || exit 1
+trap 'sync; mount -o remount,ro "$dev" /mnt/cruzer' EXIT
+{
+    date -u; echo "stage=$stage"; uname -r; cat /proc/sys/kernel/random/boot_id
+    ip -4 addr; ip route; ss -lnt; efibootmgr | cut -c1-100
+    ls /sys/bus/acpi/devices | grep -E 'AANT|AAEON|INTC1055' || :
+    ls /sys/class/gpio /sys/class/spi_master /sys/class/graphics
+    cat /run/lcd-result /run/lcd-dhcp.log /run/lcd-sshd.log 2>/dev/null || :
+    tail -55 /run/lcd-boot.log; dmesg | tail -100
+} > "$dir/lcd-$stage.tmp"
+mv "$dir/lcd-$stage.tmp" "$dir/lcd-$stage.txt"

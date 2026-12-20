@@ -1,0 +1,8 @@
+A x4 posts, envelope, hole centre spacing 36 x 90, seat Z16.4, depth 12.2, min wall 1.5 mm
+B x4 posts, envelope, hole centre spacing 36 x 90, seat Z16.4, depth 12.2, min wall 1.44 mm
+C x4 posts, envelope, hole centre spacing 36 x 90, seat Z16.4, depth 12.2, min wall 1.38 mm
+quick G-code, right hand pitch [0.7001 0.6993 0.7   ] mm, layers checked 29 per post
+test G-code, right hand pitch [0.7    0.7    0.7001] mm, layers checked 124 per post
+A G-code, right hand pitch [0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7] mm, layers checked 124 per post
+B G-code, right hand pitch [0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7] mm, layers checked 124 per post
+C G-code, right hand pitch [0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7] mm, layers checked 124 per post

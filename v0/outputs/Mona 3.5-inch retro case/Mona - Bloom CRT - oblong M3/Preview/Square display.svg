@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 610" width="1080" height="610" role="img" aria-labelledby="title desc">
+<title id="title">Mona • 4-inch display connection</title>
+<desc id="desc">Back of the screen as in the listing. Green terminal block at the top. A USB-A to USB-C data cable joins the Pi to the socket above the microSD slot. The Pi stays powered from the wall. Requires custom display firmware.</desc>
+<rect width="1080" height="610" fill="#faf5ed" rx="22"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#282522">
+<text x="44" y="47" font-weight="bold" letter-spacing="3.4" font-size="15" fill="#a0442d">MONA   /   OPTIONAL DISPLAY</text>
+<text x="42" y="96" font-size="39" font-weight="bold">One cable inside the case</text>
+<text x="44" y="129" font-size="20">RP2350-Touch-LCD-4 • back of the board, as pictured in the listing</text>
+<g transform="translate(53 171)">
+<rect width="286" height="280" rx="13" fill="#1a3c64" stroke="#112a4a" stroke-width="3"/>
+<g fill="#faf5ed" stroke="#c69761" stroke-width="6"><circle cx="19" cy="19" r="8"/><circle cx="267" cy="19" r="8"/><circle cx="19" cy="261" r="8"/><circle cx="267" cy="261" r="8"/></g>
+<rect x="61" y="-6" width="164" height="50" rx="3" fill="#9bcf7a"/>
+<path d="M68 10h150" stroke="#416a45" stroke-width="9" stroke-dasharray="10 5.6"/>
+<text x="143" y="35" font-weight="bold" font-size="13" text-anchor="middle" fill="#204022">LEAVE EMPTY</text>
+<rect x="48" y="93" width="81" height="81" rx="5" fill="#17232d"/>
+<text x="89" y="139" fill="#faf5ed" font-size="16" text-anchor="middle">RP2350</text>
+<path d="M90 219v61h104v-61" fill="#de9243"/><rect x="72" y="207" width="139" height="19" rx="3" fill="#fef6e4"/>
+<rect x="219" y="130" width="69" height="61" rx="3" fill="#c0c9ca"/><text x="253" y="166" text-anchor="middle" font-size="14">microSD</text>
+<rect x="272" y="205" width="19" height="14" rx="3" fill="#ddd"/>
+<rect x="272" y="231" width="19" height="14" rx="3" fill="#ddd"/>
+<text x="264" y="217" text-anchor="end" font-size="12" fill="white">BOOT</text>
+<text x="264" y="243" text-anchor="end" font-size="12" fill="white">RST</text>
+<rect x="252" y="68" width="37" height="39" rx="6" fill="#ffda95" stroke="#ff8751" stroke-width="4"/>
+<text x="235" y="95" fill="#ffdfb3" font-size="19" font-weight="bold" text-anchor="end">USB-C</text>
+</g>
+<g transform="translate(755 219)">
+<rect width="275" height="169" rx="15" fill="#275b50"/>
+<rect x="-5" y="13" width="62" height="54" rx="4" fill="#ffda95" stroke="#ff8751" stroke-width="4"/>
+<path d="M1 30H49M1 49H49" stroke-width="8" stroke="#173759"/>
+<text x="73" y="45" fill="#ffe0ba" font-size="20" font-weight="bold">USB-A</text>
+<text x="74" y="92" fill="white" font-size="22" font-weight="bold">Raspberry Pi 5</text>
+<rect x="67" y="144" width="165" height="10" fill="#17382c"/>
+<path d="M72 149h158" stroke="#e6bb73" stroke-width="6" stroke-dasharray="3 5"/>
+<rect x="223" y="-7" width="35" height="20" rx="4" fill="#c0c9ca"/>
+</g>
+<path d="M995 210v-34H873" fill="none" stroke="#656360" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="859" y="182" text-anchor="end" font-size="16" font-weight="bold">27 W wall supply</text>
+<path d="M356 259H717" fill="none" stroke="#d95b31" stroke-width="11"/>
+<rect x="344" y="243" width="62" height="32" rx="6" fill="#b74320"/>
+<rect x="659" y="239" width="89" height="40" rx="7" fill="#b74320"/>
+<text x="532" y="229" font-weight="bold" font-size="19" text-anchor="middle">USB data cable</text>
+<text x="539" y="317" font-size="17" text-anchor="middle">← Power + Mona’s words</text>
+<text x="539" y="345" font-size="17" text-anchor="middle">Touch events →</text>
+<text x="895" y="418" font-size="16" text-anchor="middle">Keep the Pico and mic connected.</text>
+<line x1="44" x2="1036" y1="487" y2="487" stroke="#d4c9b9"/>
+<text x="44" y="528" font-size="21" font-weight="bold">The display needs its own firmware.</text>
+<text x="44" y="562" font-size="18">The Pi sends updates over USB serial. The screen draws the interface and sends taps back.</text>
+<text x="44" y="588" font-size="16" fill="#70665b">Proposed connection • schematic view • this display requires a different front opening and mount</text>
+</g></svg>

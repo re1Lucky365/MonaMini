@@ -1,0 +1,54 @@
+import os
+import select
+import subprocess
+import sys
+import termios
+import time
+from pathlib import Path
+
+def run(*args):
+    return subprocess.check_output(args, text=True).strip()
+
+assert Path('/etc/hostname').read_text().strip() == 'mona'
+assert b'Raspberry Pi 5' in Path('/proc/device-tree/model').read_bytes()
+port = Path('/dev/ttyAMA0')
+if port.exists():
+    sys.exit('UART0 already exists. Check its owner before attaching.')
+before = run('pinctrl', 'get', '14-15').splitlines()
+if len(before) != 2 or not all('no    pd' in line for line in before):
+    sys.exit('Header UART pins are in use; leaving them as found.')
+
+run('dtoverlay', 'uart0-pi5')
+try:
+    run('udevadm', 'settle', '--timeout=5')
+    if not port.exists():
+        sys.exit('UART0 did not appear.')
+    print(run('pinctrl', 'get', '14-15'), flush=True)
+    fd = os.open(port, os.O_RDONLY | os.O_NONBLOCK | os.O_NOCTTY)
+    try:
+        flags = termios.tcgetattr(fd)
+        flags[0] = flags[1] = flags[3] = 0
+        flags[2] = termios.CS8 | termios.CREAD | termios.CLOCAL
+        flags[4] = flags[5] = termios.B1500000
+        flags[6][termios.VMIN] = 1
+        flags[6][termios.VTIME] = 0
+        termios.tcsetattr(fd, termios.TCSANOW, flags)
+        termios.tcflush(fd, termios.TCIFLUSH)
+        print('Ready for ROCK power-on. Listening at 1500000 baud.', flush=True)
+        stop = time.monotonic() + 240
+        received = 0
+        while time.monotonic() < stop and received < 512 * 1024:
+            if not select.select([fd], [], [], min(5, max(0, stop-time.monotonic())))[0]:
+                continue
+            data = os.read(fd, 4096)
+            if not data: break
+            sys.stdout.buffer.write(data)
+            sys.stdout.buffer.flush()
+            received += len(data)
+        print('\nCaptured', received, 'bytes.', flush=True)
+    finally:
+        os.close(fd)
+finally:
+    if any(s.rstrip().endswith(':  uart0-pi5') for s in run('dtoverlay','-l').splitlines()):
+        run('dtoverlay', '-r', 'uart0-pi5')
+    run('pinctrl', 'set', '14-15', 'no', 'pd')

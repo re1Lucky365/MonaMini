@@ -1,0 +1,19 @@
+Mona • Tall CRT housing with lift-off dock
+
+Use the existing eight-key, left-knob keyboard with the inset floor. The mounting footprint is the same. The monitor leans back 8°. The screen opening follows the original rectangular 3.5-inch display.
+
+Keyboard joint
+1. Fit the cream cable-tie dock on the two raised keyboard supports, tongues up. Its rectangular cable opening lines up with the opening to the left of the supports when you face the keyboard.
+2. With the keyboard floor open, use two narrow 2.5 × 100 mm cable ties. Loop each tie up through one existing screw hole and back down through the other hole on that same support. Lay its strap in the shallow top channel. Keep the tie heads inside the keyboard. Snug each until the dock seats flat.
+3. Pass the Pico wiring up through the separate opening on the left. Leave enough slack to lift the monitor and reach the connector without pulling on the solder joints.
+4. Lower the monitor onto the two tongues along the direction of the tongues. From the right side of the pedestal, slide in the printed key, narrow end first, until the thumb tab sits against the pedestal. The bar crosses both tongues. A small spring bump helps hold it in place.
+5. Pull the key straight out to the right and lift the monitor. The dock stays on the keyboard and the underside cover can stay closed. For a full separation, disconnect the keyboard wiring. Leave the right side clear for about 65 mm of key travel.
+
+Start with “Try the lift-off joint.3mf”. It contains the real dock, sliding key and a short sample of the monitor foot. Try the three together by hand. Check that the lock prevents lifting, the key pulls out with your fingers and the foot lifts clear once unlocked. Physical fit depends on your printer and filament. The same dock and key can be used in the finished housing.
+
+Pi, screen and speaker
+Use cream for the shell, bezel, carrier, dock and rear speaker cup. The thin screen outline is pink. The chin badge and thumb latch can be orange. Press the trim pegs into their matching holes and use small removable adhesive dots for the screen outline and badge if needed.
+
+The upper housing uses the original 3.5-inch Pi 5 screen stack, one enclosed speaker up to 100 × 45 × 21 mm and the MAX98357A amp. Use four 3 mm spacers with the four M2.5 × 10 mm Pi screws for the nominal 24 mm board-underside-to-glass stack. Check your own height with the display seated before tightening. Four M2.5 × 12 mm screws fasten the rear speaker cup and carrier to the monitor. The amplifier fits on the insulated mounting pad. Route the speaker wires through the carrier and secure the speaker enclosure with two soft ties at the grille.
+
+STLs are in millimetres and saved in print orientation. Keep the sliding surfaces, tongue windows and latch slot clear of supports. The dock and latch have flat printing faces. Use build-plate supports as needed for the cream monitor shell. Try the fit plate first.

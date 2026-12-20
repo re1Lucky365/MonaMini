@@ -1,0 +1,11 @@
+Single sealed mesh with nine bores. [56.   44.    4.08]
+M2.5 A  CAD core 2.133 mm  /  sliced pitch 0.4500 mm  /  29 layers checked
+M2.5 B  CAD core 2.253 mm  /  sliced pitch 0.4502 mm  /  29 layers checked
+M2.5 C  CAD core 2.373 mm  /  sliced pitch 0.4502 mm  /  29 layers checked
+M3 A  CAD core 2.619 mm  /  sliced pitch 0.5002 mm  /  29 layers checked
+M3 B  CAD core 2.739 mm  /  sliced pitch 0.5000 mm  /  29 layers checked
+M3 C  CAD core 2.859 mm  /  sliced pitch 0.4994 mm  /  29 layers checked
+M4 A  CAD core 3.442 mm  /  sliced pitch 0.6996 mm  /  29 layers checked
+M4 B  CAD core 3.562 mm  /  sliced pitch 0.6995 mm  /  29 layers checked
+M4 C  CAD core 3.682 mm  /  sliced pitch 0.7002 mm  /  29 layers checked
+All nine thread paths verified. Physical fit needs a screw test.

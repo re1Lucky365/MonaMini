@@ -1,0 +1,1 @@
+Linux writes early.txt and network.txt here when it boots. firmware.txt is written only if the UEFI shell runs startup.nsh.

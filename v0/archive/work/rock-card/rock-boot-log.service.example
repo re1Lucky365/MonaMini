@@ -1,0 +1,11 @@
+[Unit]
+Description=Record ROCK startup and Ethernet details
+After=local-fs.target
+Before=rsetup.service
+
+[Service]
+Type=simple
+ExecStart=/bin/sh /usr/local/sbin/rock-boot-log
+
+[Install]
+WantedBy=multi-user.target

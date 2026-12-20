@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mona | Stereo CRT · build guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f0e8;color:#382f2d;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1050px,92%);margin:32px auto 80px}header,section{margin:0 0 22px;background:#fffaf3;border:1px solid #e6dbd0;border-radius:20px;overflow:hidden}
+.flex{display:grid;grid-template-columns:1fr 1fr;align-items:center}img{display:block;width:100%}.in{padding:clamp(21px,3.1vw,42px)}
+b.tag{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.12em;color:#97422d;text-transform:uppercase}h1,h2{margin:9px 0 15px;line-height:1.08;letter-spacing:-.045em}h1{font-size:clamp(40px,5.8vw,72px)}h2{font-size:clamp(27px,3.4vw,40px)}p{margin:10px 0}a{color:#943c27;text-underline-offset:3px}button,.button{background:#8c3d2d;color:#fff;border-radius:30px;display:inline-block;font-weight:650;text-decoration:none;padding:12px 22px;margin:10px 0 0}
+ol,ul{padding-left:1.2em}li{margin:9px 0}li::marker{color:#a34b33;font-weight:bold}.note{border-left:4px solid #d96234;background:#ffeee1;padding:12px 18px;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:12px 5px;text-align:left;border-bottom:1px solid #d9c9b9}th{font-size:13px}td:last-child{text-align:right}footer{font-size:14px;padding:12px}
+@media(max-width:720px){.flex{grid-template-columns:1fr}.in{padding:22px}th,td{font-size:13px}}@media print{main{margin:0;width:100%}header,section,footer{break-inside:avoid}body{font-size:12px}.in{padding:16px}h2{font-size:24px}}
+</style><main>
+<header class="flex"><div class="in"><b class="tag">Mona &nbsp; / &nbsp; 3.5″ CRT &nbsp; / &nbsp; STEREO</b>
+<h1>Two speakers,<br>one back.</h1>
+<p>Keep your keyboard, latch, screen shell, bezel and Pi spacers. Replace the single-speaker cup and its Pi carrier together. Each black box sits behind two round grilles.</p>
+<a class="button" href="Print/01 M4 fit test.3mf">Start with the 21-minute test</a></div><img src="Preview/02 Rear grilles.png" alt="Twin grille columns at the back of Mona"></header>
+<section class="flex"><img src="Preview/04 Gauge.png" alt="Black speaker aligned over the four test posts, driver side down"><div class="in">
+<b class="tag">01 &nbsp; / &nbsp; Test one frame with both boxes</b><h2>Check the ears first</h2>
+<p>The four posts are on <b>90 × 36 mm centres</b>. This is an estimate from orthographic CAD views. The same posts and blind holes appear in the full back.</p>
+<ol><li>Set the frame flat with the four posts up. Lower the speaker with its two circles facing down. Rest the recessed ears on the posts. The diaphragms must stay clear.</li>
+<li>Check all four holes line up without bending an ear. Check the screw heads actually bear on the plastic around the holes and clear the recesses.</li>
+<li>Lift the speaker off to prepare the threads. Refit it, start all four screws loosely, then snug them diagonally by hand. Repeat with the second box.</li></ol>
+<p class="note">If a screw binds, the speaker rocks, a head slips through, or a cone touches, stop before printing the full parts. Measure the two pitches and the ear thickness. Keep the original speaker holes intact.</p>
+</div></section>
+<section class="in"><b class="tag">02 &nbsp; / &nbsp; Parts and hardware</b><h2>Print in cream PLA</h2>
+<table><thead><tr><th>Part</th><th>P2S plate</th><th>Filament</th><th>Time</th></tr></thead><tbody>
+<tr><td><a href="Print/01 M4 fit test.stl">Fit frame</a></td><td><a href="Print/01 M4 fit test.3mf">01 · 3MF</a></td><td>6.1 g</td><td>21 min</td></tr>
+<tr><td><a href="Print/02 Twin speaker back.stl">Stereo back</a></td><td><a href="Print/02 Twin speaker back.3mf">02 · 3MF</a></td><td>96.0 g</td><td>4 h 22 min</td></tr>
+<tr><td><a href="Print/03 Dual amp Pi carrier.stl">Pi carrier</a></td><td><a href="Print/03 Dual amp Pi carrier.3mf">03 · 3MF</a></td><td>38.2 g</td><td>1 h 41 min</td></tr>
+</tbody></table>
+<p>Estimates use the Bambu Lab P2S, 0.4 mm nozzle, 0.16 mm layers, textured PEI, four walls and no supports. Use the supplied orientation. The grille faces down. The carrier posts face up.</p>
+<ul><li><b>Speakers</b> · Eight M4 × 12 mm socket-head screws, four per speaker, measured under the head. Design allowance is a 7 mm head diameter and 4 mm head height. No nuts. Use the same four screws for the test.</li>
+<li><b>Printed threads</b> · The 3.4 mm pilot holes are smooth and 12.2 mm deep. Cut M4 × 0.7 threads before assembly. Use a bottoming tap with a depth stop for the blind holes. Aim for 10 mm of usable thread for the assumed 2 mm ear. Clear the chips and check each screw reaches its seat without bottoming out. Never force a screw or drill through the grille.</li>
+<li><b>Existing hardware</b> · Four M2.5 × 12 mm screws secure the rear pack and carrier to the original monitor. Four M2.5 × 10 mm screws and 3 mm spacers hold the Pi with the original nominal 24 mm display stack. Keep any shims already fitted. Use two nonconductive adhesive pads for the amplifiers.</li></ul>
+</section>
+<section class="flex"><div class="in"><b class="tag">03 &nbsp; / &nbsp; Install from inside</b>
+<h2>Face the cones out</h2>
+<ol><li>Disconnect power. Label the speaker leads left and right as heard from the keyboard. Viewed from behind the computer, left and right swap.</li>
+<li>With the grille flat on the bench and posts up, point both cable exits toward the edge with the larger gap below the speakers. Screw both boxes in with their flat backs facing you. The four deep outer holes stay open for the housing screws.</li>
+<li>Route each wire pair around the lower edge and over the flat back of its box. The two rounded rectangular openings in the new carrier take the separate pairs. Leave slack, keep the wires clear of the rim and screw columns, and preserve polarity.</li></ol>
+</div><img src="Preview/03 Mounting screws.png" alt="Back cover from inside, showing the eight M4 screws in the ears"></section>
+<section class="flex"><img src="Preview/01 Mona.png" alt="Mona front with rectangular display, pink keys and volume knob"><div class="in">
+<b class="tag">04 &nbsp; / &nbsp; Reassemble</b><h2>Keep the front</h2>
+<p>Fit the two MAX98357A modules on the raised 22 × 21 mm lands on the Pi side of the carrier. Insulate solder joints. Keep any tall pins clear of the Pi. Reuse the Pi spacers, existing wiring and keyboard latch.</p>
+<p>Check the display sits freely, the plugs still reach and the two cable pairs lie clear. Close the pack with the four original M2.5 screws through the recessed outer holes. Test each channel at low volume before increasing it.</p>
+<p><b>Envelope</b> · About 137 mm wide, 159 mm deep and 152 mm high, excluding cables. The CAD shows fit volumes for the electronics. The illustrations omit wires.</p>
+</div></section>
+<footer>
+<b>Design basis</b> · <a href="https://www.waveshare.com/8ohm-5w-speaker.htm">Waveshare 14595</a> lists a 100 × 45 × 21 mm body. The mounting features are reconstructed from the <a href="https://marathon-os.com/library/mini-speaker-5w-8ohm-100mmx45mm-681842e72bc75683ff3329f4">orthographic model views</a> and compared with the supplied photo. <a href="https://www.printables.com/model/1274311-waveshare-8o-5w-speaker">François Stander’s sample model</a> is a further reference. The available Waveshare HAT STEP covers the audio board. The speaker STEP here is a dimensional approximation. A physical fit and listening test are still needed.
+<p><a href="CAD/Mona stereo - enclosure assembly.step">Assembly STEP</a> &nbsp; · &nbsp; <a href="CAD/Speaker - reconstructed fit model.step">Speaker reference STEP</a></p>
+</footer></main></html>

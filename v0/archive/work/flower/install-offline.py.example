@@ -1,0 +1,52 @@
+import hashlib
+import json
+import os
+from pathlib import Path
+import plistlib
+import shutil
+import subprocess
+
+here = Path(__file__).resolve().parent
+source = Path("/tmp/mona-panel-assets")
+def diskinfo(name):
+    return plistlib.loads(subprocess.check_output(["diskutil","info","-plist",str(name)]))
+def sha(path):
+    with path.open("rb") as inp:
+        return hashlib.file_digest(inp,"sha256").hexdigest()
+volumes = []
+for path in Path("/Volumes").iterdir():
+    info=diskinfo(path)
+    if info.get("VolumeUUID","").upper()=="REPLACE_VOLUME_UUID": volumes.append((path,info))
+assert len(volumes)==1, "Expected the identified Cruzer"
+volume,part=volumes[0]
+drive=diskinfo(part["ParentWholeDisk"])
+assert not drive["Internal"] and "Cruzer" in drive["MediaName"] and drive["Size"]==31406948352
+assert (volume/"up7000-status/usb.id").read_text().strip()=="UP7000-CRUZER-558E3248"
+test=volume/"up7000-lcd-test"
+cfg=volume/"boot/grub/grub.cfg"
+base=(source/"build/cruzer-test.cfg").read_bytes()
+new=(here/"flower-grub.cfg").read_bytes()
+assert cfg.read_bytes() in (base,new), "Unexpected boot menu"
+for name in ("vmlinuz","ramfs.gz"): assert sha(test/name)==sha(source/"out"/name)
+original=json.loads((here.parent/"up7000-boot/cruzer-original-inventory.json").read_text())
+def originals_match():
+    return all(sha(volume/k)==h for k,h in original.items() if h is not None)
+assert originals_match()
+def write_temp(dst, data):
+    with dst.open("xb") as out:
+        out.write(data);out.flush();os.fsync(out.fileno())
+    assert dst.read_bytes()==data
+image=test/"flower.cpio.gz"
+if not image.exists():
+    staging=test/"flower.cpio.pending"
+    write_temp(staging,(here/"flower.cpio.gz").read_bytes())
+    os.replace(staging,image)
+assert sha(image)==sha(here/"flower.cpio.gz")
+if cfg.read_bytes()!=new:
+    staging=cfg.with_name("flower-menu.pending")
+    write_temp(staging,new)
+    os.replace(staging,cfg)
+subprocess.run(["sync"],check=True)
+assert cfg.read_bytes()==new and originals_match()
+print("Verified flower overlay, boot menu, and every original document.")
+subprocess.run(["diskutil","eject",drive["DeviceIdentifier"]],check=True)

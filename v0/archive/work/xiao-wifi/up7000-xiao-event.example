@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+nic=${INTERFACE:-${1:-}}
+action=${ACTION:-add}
+case "$nic" in ''|*[!A-Za-z0-9_.-]*) exit 0;; esac
+pidfile="/run/up7000-xiao-$nic.pid"
+if [ "$action" = add ]; then
+    [ "$(cat "/sys/class/net/$nic/address" 2>/dev/null)" = REPLACE_BOARD_MAC ] || exit 0
+elif [ "$action" = remove ]; then
+    [ -f "$pidfile" ] || exit 0
+else
+    exit 0
+fi
+exec 9>"/run/up7000-xiao-$nic.lock"
+flock 9
+pid=$(cat "$pidfile" 2>/dev/null || true)
+running=false
+case "$pid" in
+    ''|*[!0-9]*) ;;
+    *) if [ -r "/proc/$pid/cmdline" ] && tr '\000' '\n' < "/proc/$pid/cmdline" | grep -Fxq "$pidfile"; then running=true; fi;;
+esac
+if [ "$action" = remove ]; then
+    if "$running"; then kill "$pid" 2>/dev/null || true; fi
+    rm -f "$pidfile"
+elif ! "$running"; then
+    ip link set dev "$nic" up
+    IF_METRIC=120 /sbin/udhcpc -b -R -t 2 -T 2 -A 6 -p "$pidfile" -i "$nic" -x hostname:up7000-wifi 9>&- >/dev/null 2>&1
+fi

@@ -1,0 +1,16 @@
+A one watertight solid [103.   81.    9.5] mm
+    x -18.5, y -24.1   OD 6.40   height 7.10   core 2.133   pitch 0.4500 mm from 74 layers
+    x -18.5, y  24.9   OD 6.40   height 7.10   core 2.133   pitch 0.4500 mm from 74 layers
+    x  39.5, y -24.1   OD 6.40   height 7.10   core 2.133   pitch 0.4499 mm from 74 layers
+    x  39.5, y  24.9   OD 6.40   height 7.10   core 2.133   pitch 0.4499 mm from 74 layers
+B one watertight solid [103.   81.    9.5] mm
+    x -18.5, y -24.1   OD 6.40   height 7.10   core 2.253   pitch 0.4500 mm from 74 layers
+    x -18.5, y  24.9   OD 6.40   height 7.10   core 2.253   pitch 0.4500 mm from 74 layers
+    x  39.5, y -24.1   OD 6.40   height 7.10   core 2.253   pitch 0.4500 mm from 74 layers
+    x  39.5, y  24.9   OD 6.40   height 7.10   core 2.253   pitch 0.4500 mm from 74 layers
+C one watertight solid [103.   81.    9.5] mm
+    x -18.5, y -24.1   OD 6.40   height 7.10   core 2.373   pitch 0.4500 mm from 74 layers
+    x -18.5, y  24.9   OD 6.40   height 7.10   core 2.373   pitch 0.4500 mm from 74 layers
+    x  39.5, y -24.1   OD 6.40   height 7.10   core 2.373   pitch 0.4500 mm from 74 layers
+    x  39.5, y  24.9   OD 6.40   height 7.10   core 2.373   pitch 0.4500 mm from 74 layers
+All three variants match the M2.5 test series. Physical fit depends on printer, screw and material.

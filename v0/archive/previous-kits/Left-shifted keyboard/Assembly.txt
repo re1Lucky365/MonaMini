@@ -1,0 +1,8 @@
+Mona 3.5-inch keyboard base
+Eight MX switches, two rows with 4 mm stagger, right-hand volume knob
+
+Print at 100% using the saved orientations. The shell, encoder mounting plate and knob were sliced with the Bambu P2S 0.4 mm PLA profile. Use the two-switch sample to try your switches and keycaps first. The case uses 14.1 mm square openings, a 1.5 mm clip ledge, and an 18.5 mm square allowance per cap.
+
+Use the staggered shell with the existing 3.5-inch monitor and the supplied floor. Fit the switches from the top and wire them underneath with the floor removed. The shell and plate can be cream and the knob orange.
+
+The encoder mount is sized for a bare Bourns PEC11R-4215F-S0024, with M7 panel bushing and 6 mm D-shaft. Pass the bushing through the removable plate from below. Install its washer and nut above the plate, route the leads into the base, and secure the plate with two small M2 countersunk screws. Fit the knob to the flat on the shaft, leaving a little clearance for its push action. Test the fit on your own encoder before tightening. Wiring the encoder and assigning it to volume on the Pi are separate steps.

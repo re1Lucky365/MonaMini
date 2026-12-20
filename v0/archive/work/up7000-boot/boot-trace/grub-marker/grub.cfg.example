@@ -1,0 +1,12 @@
+set timeout=1
+menuentry "UP 7000 - Alpine Linux" {
+    set boot_stage=grub_started
+    if [ -f /up7000-status/grubenv ]; then
+        insmod /boot/grub/disk.mod
+        insmod /boot/grub/extcmd.mod
+        insmod /boot/grub/loadenv.mod
+        save_env -f /up7000-status/grubenv boot_stage
+    fi
+    linux /boot/vmlinuz-lts modules=loop,squashfs,sd-mod,usb-storage console=tty0 console=ttyS0,115200
+    initrd /boot/initramfs-lts
+}

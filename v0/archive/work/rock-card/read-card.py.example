@@ -1,0 +1,72 @@
+import array
+import datetime
+import fcntl
+import os
+import plistlib
+import re
+import socket
+import struct
+import subprocess
+import sys
+import tempfile
+import uuid
+from pathlib import Path
+
+def disk_info(identifier):
+    return plistlib.loads(subprocess.check_output(["diskutil", "info", "-plist", identifier]))
+
+disk = sys.argv[1]
+parts = [disk_info(disk + "s" + str(n)) for n in (1, 2, 3)]
+info = disk_info(disk)
+assert not info["Internal"] and info["TotalSize"] == 62599987200
+assert parts[2]["DiskUUID"].lower() == "REPLACE_VOLUME_UUID"
+node = "/dev/" + disk
+parent, child = socket.socketpair()
+proc = subprocess.Popen(["/usr/libexec/authopen", "-stdoutpipe", node], stdout=child)
+child.close()
+print("Waiting for macOS read-only authorization for", node, flush=True)
+msg, ancillary, _, _ = parent.recvmsg(128, socket.CMSG_SPACE(16))
+proc.wait()
+if proc.returncode:
+    raise SystemExit(f"Read-only authorization/open returned {proc.returncode}")
+handles = array.array("i")
+for level, kind, data in ancillary:
+    if (level, kind) == (socket.SOL_SOCKET, socket.SCM_RIGHTS):
+        handles.frombytes(data[:len(data) // handles.itemsize * handles.itemsize])
+if len(handles) != 1:
+    raise SystemExit("Did not receive a read-only disk handle")
+fd = handles[0]
+assert fcntl.fcntl(fd, fcntl.F_GETFL) & os.O_ACCMODE == os.O_RDONLY
+gpt = os.pread(fd, 512, 512)
+assert gpt[:8] == b"EFI PART"
+entry_start, entries, entry_size = struct.unpack_from("<QII", gpt, 72)
+entry_block = os.pread(fd, 4096, entry_start * 512)
+assert str(uuid.UUID(bytes_le=entry_block[2*entry_size+16:2*entry_size+32])) == parts[2]["DiskUUID"].lower()
+root = parts[2]["PartitionMapPartitionOffset"]
+def stamp(n):
+    return datetime.datetime.fromtimestamp(n, datetime.timezone.utc).isoformat() if n else "never recorded"
+for p in parts:
+    off = p["PartitionMapPartitionOffset"]
+    block = os.pread(fd, 4096, off)
+    sb = block[1024:2048]
+    if sb[56:58] == b'\x53\xef':
+        print(p["DeviceIdentifier"],uuid.UUID(bytes=sb[104:120]),"label",sb[120:136].rstrip(b'\0'),"last mount",stamp(struct.unpack_from("<I",sb,44)[0]),"last write",stamp(struct.unpack_from("<I",sb,48)[0]),"mount count",struct.unpack_from("<H",sb,52)[0],"state",hex(struct.unpack_from("<H",sb,58)[0]),flush=True)
+    else:
+        print(p["DeviceIdentifier"],"first sector signature",block[:12].hex(),block[510:512].hex(),flush=True)
+def debug(cmd):
+    r = subprocess.run(["/opt/homebrew/opt/e2fsprogs/sbin/debugfs","-R",cmd,f"/dev/fd/{fd}?offset={root}"],pass_fds=(fd,),capture_output=True)
+    return r.stdout.decode(errors="replace"),r.stderr.decode(errors="replace").strip()
+cmds=["cat /etc/hostname","cat /etc/debian_version","cat /etc/os-release","cat /boot/extlinux/extlinux.conf","ls -p /boot","ls -p /var/log","ls -p /var/log/journal","ls -p /var/lib/NetworkManager","ls -p /etc/NetworkManager/system-connections","ls -p /etc/ssh/authorized_keys","ls -p /etc/systemd/system/multi-user.target.wants","stat /var/log/wtmp","stat /etc/machine-id"]
+for cmd in cmds:
+    out,err = debug(cmd)
+    if cmd.startswith("ls -p /etc/systemd/"):
+        out="\n".join(s for s in out.splitlines() if re.search("ssh|NetworkManager|networking|radxa",s,re.I))
+    print(cmd, out[:4500], err.replace("debugfs 1.47.4 (6-Mar-2025)","").strip(),sep="\n",flush=True)
+print("READY for additional read-only filesystem checks",flush=True)
+for line in sys.stdin:
+    line=line.strip()
+    if line=="done": break
+    if line.startswith(("ls -p /","stat /","cat /","dump /","rdump /")):
+        out,err=debug(line)
+        print(line,out[:5500],err,sep="\n",flush=True)
+os.close(fd)

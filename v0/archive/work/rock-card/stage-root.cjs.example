@@ -1,0 +1,91 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const {withMountedDisk} = require('ext2fs');
+const [source, startStr, sizeStr, resultName] = process.argv.slice(2);
+const fd = /^fd:[0-9]+$/.test(source) ? Number(source.slice(3)) : fs.openSync(source, 'r');
+const base = Number(startStr);
+const size = Number(sizeStr);
+const sector = 512;
+const stage = __dirname;
+const modified = new Map();
+function alignedRead(position, n) {
+    assert(position >= 0 && n >= 0 && position + n <= size);
+    const low = Math.floor(position / sector) * sector;
+    const high = Math.ceil((position + n) / sector) * sector;
+    const raw = Buffer.alloc(high-low);
+    assert.equal(fs.readSync(fd, raw, 0, raw.length, base+low),raw.length);
+    return raw.subarray(position-low, position-low+n);
+}
+const disk = {
+    async read(buf, off, n, position) {
+        const data = alignedRead(position, n);
+        const end = position+n;
+        for (let block = Math.floor(position/sector)*sector; block < end; block += sector) {
+            if (!modified.has(block)) continue;
+            const lo = Math.max(block,position), hi = Math.min(block+sector,end);
+            modified.get(block).copy(data,lo-position,lo-block,hi-block);
+        }
+        data.copy(buf,off);
+    },
+    async write(buf, off, n, position) {
+        assert(position >= 0 && position+n <= size);
+        const end=position+n;
+        for(let block=Math.floor(position/sector)*sector; block<end; block+=sector) {
+            const data = modified.get(block) || Buffer.from(alignedRead(block,sector));
+            const lo=Math.max(position,block), hi=Math.min(end,block+sector);
+            Buffer.from(buf.buffer,buf.byteOffset+off+lo-position,hi-lo).copy(data,lo-block);
+            modified.set(block,data);
+        }
+    },
+    async flush(){},
+    async discard(){throw new Error('Discard is unsupported');}
+};
+const dir='/etc/ssh/authorized_keys';
+const files = [
+    ['radxa.pub',dir+'/radxa',0o644],
+    ['10-rock-mac-login.conf','/etc/ssh/sshd_config.d/10-rock-mac-login.conf',0o644],
+    ['rock-boot-log','/usr/local/sbin/rock-boot-log',0o755],
+    ['rock-boot-log.service','/etc/systemd/system/rock-boot-log.service',0o644]
+];
+const link='/etc/systemd/system/multi-user.target.wants/rock-boot-log.service';
+const target='../rock-boot-log.service';
+async function validate(v) {
+    for (const [src,dst,mode] of files) {
+        assert.deepEqual(Buffer.from(await v.readFile(dst)),fs.readFileSync(path.join(stage,src)));
+        const st=await v.stat(dst);
+        assert.equal(st.mode&0o7777,mode);
+        assert.equal(st.uid,0);assert.equal(st.gid,0);
+    }
+    assert.equal((await v.readlink(link)).toString(),target);
+    const st=await v.stat(dir);
+    assert.equal(st.mode&0o7777,0o755);assert.equal(st.uid,0);
+}
+async function main(){
+    await withMountedDisk(disk,0,async({promises:v})=>{
+        assert.equal((await v.readFile('/etc/hostname')).toString().trim(),'rock-5a');
+        const ssh=(await v.readFile('/etc/ssh/sshd_config')).toString();
+        assert(/^\s*Include\s+\/etc\/ssh\/sshd_config\.d\/\*\.conf\s*$/m.test(ssh));
+        assert.deepEqual(await v.readdir('/etc/ssh/sshd_config.d'),[]);
+        assert(!(await v.readdir('/etc/ssh')).includes('authorized_keys'));
+        assert(!(await v.readdir('/etc/systemd/system/multi-user.target.wants')).includes('rock-boot-log.service'));
+        await v.mkdir(dir,{mode:0o755});await v.chmod(dir,0o755);
+        for(const [src,dst,mode] of files){
+            await v.writeFile(dst,fs.readFileSync(path.join(stage,src)),{flag:'wx',mode});
+            await v.chmod(dst,mode);
+        }
+        await v.symlink(target,link);
+        await validate(v);
+    });
+    await withMountedDisk(disk,0,async({promises:v})=>validate(v));
+    const edits=[];
+    for(const [offset,data] of [...modified].sort((a,b)=>a[0]-b[0])){
+        const old=alignedRead(offset,sector);
+        if(!old.equals(data)) edits.push([offset,old.toString('base64'),data.toString('base64')]);
+    }
+    assert(edits.length>0 && edits.length<2048);
+    fs.writeFileSync(path.join(stage,resultName),JSON.stringify(edits),{mode:0o600,flag:'wx'});
+    console.log('Verified SSH and boot logger in staged root, changed sectors:',edits.length);
+}
+main().catch(err=>{console.error(err);process.exitCode=1;});

@@ -1,0 +1,25 @@
+MONA  /  PREWIRED STEREO   •   3.5-inch display
+
+Only the cream monitor housing changes. Keep the keyboard, Pi carrier B, M4 C speaker frames, orange sliding latch, pink bezel and daisy panel. The right-hand USB-C opening is unchanged.
+
+Fitting the shell
+01   Disconnect power. Leave the daisy back off. Clear the print supports from the curved slot, foot and rails. Smooth any sharp edges near the wires. Install the Pi and display carrier before the speakers.
+02   Keep both speakers wired and screwed into their frames. Support them behind the keyboard. Hold the shell just above its seat, with the open rear towards you.
+03   Slip the leads sideways, a pair at a time, into the wide end of the slot. Follow the orange arrow in Preview/02. Move them all the way to the existing rectangular hole. Only the wires go through the slot.
+04   Check for slack, then lower the shell into the keyboard and insert the orange latch. Keep wires clear of the mating surfaces. If the shell resists, lift it and check for pinched wires.
+05   Slide each speaker with its frame into the rear rails, drivers facing out through the side grilles. Guide the slack inward as you go. Keep it out of the rails and screw holes. Fit the daisy panel last with the six M3 × 12 mm screws.
+
+Clearance
+The opening flares from 9.3 to 15.3 mm at the rear. A 7.5 mm path cleared in CAD. The sample routes use two 3.2 mm wire pairs and about 52 mm and 122 mm of free length above the keyboard in their final positions. Allow extra slack to handle the speakers. These paths are a fit check, not wire-cutting lengths. Real wire length, bend and printed fit still need checking.
+
+Project contents
+Plate 1   Cream housing with open slot
+Plate 2   Daisy back
+Plate 3   Pink bezel
+Plate 4   Orange flower and latch
+Plate 5   Optional right-side USB-C corner test
+
+The five-plate project and Print/02 use the original face-down orientation. Print/00 tests the adapter fit. The CAD folder has the updated shell and the assembly reference. See USB-C fit notes for the short screw at the power corner.
+
+Upright option
+Print/Mona - prewired - Upright.3mf contains just the shell, rotated −90° on X from the original print orientation. The keyboard mounting foot touches the bed and the display faces forward. The same CAD is used. Print only one shell. This option uses a 6 mm outer brim and support from the build plate. The P2S 0.4 mm slice estimates 10 h 32 min and 211 g. Expect support cleanup inside the housing and below the overhangs. Remove the brim carefully so the foot seats flush.

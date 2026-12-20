@@ -1,0 +1,135 @@
+Mona • 22° fixed tilt
+P2S • 0.4 mm • PLA Basic • Textured PEI
+
+01 Four screw daisy back.3mf
+3h 35m 58s
+total filament weight [g] : 52.39
+Maximum vertex discrepancy 0.000002 mm
+3MF SHA-256 88358664996c2ce7439ca02eb41b07946c50d9e7207ac8e7d6416938bda408f6
+
+02 Classic Four shell - face up.3mf
+18h 57m 52s
+total filament weight [g] : 347.31
+Maximum vertex discrepancy 0.000002 mm
+3MF SHA-256 f2052c0ecdc277ef04b8d841ee76e634d1093d5d469132981c7c3419f9d227e6
+
+03 Centred pink frame.3mf
+1h 27m 4s
+total filament weight [g] : 19.45
+Maximum vertex discrepancy 0.000002 mm
+3MF SHA-256 48da78b9e18f7763f38d15638acda9964f13cffa0a4df82793be80314e586f75
+
+Assembly checks
+slides tested
+housing tested
+Total 195 failed 0
+
+Additional carrier travel checks in mm from seated position
+travel 92 offset 3.92 -3.82
+travel 82 offset 3.92 -3.82
+travel 68 offset 3.92 -3.82
+travel 55 offset 3.92 -3.82
+travel 47 offset 3.92 -3.82
+travel 42 offset 3.92 -3.82
+travel 37 offset 3.92 -3.82
+travel 35 offset 3.31 -3.82
+travel 34 offset 3.01 -3.82
+travel 33 offset 2.71 -3.82
+travel 32.75 offset 2.63 -3.51
+travel 32.5 offset 2.56 -3.2
+travel 32 offset 2.4 -2.59
+travel 31.5 offset 2.25 -1.97
+travel 31.2 offset 2.16 -1.6
+travel 31.1 offset 2.13 -1.6
+travel 31 offset 2.1 -1.6
+travel 30.6 offset 2.1 -1.6
+travel 30.3 offset 2.1 -1.6
+travel 30 offset 2.1 -1.6
+travel 29 offset 2.1 -1.6
+travel 27 offset 2.1 -1.39
+travel 25 offset 1.85 -1.17
+travel 23 offset 1.61 -0.96
+travel 21 offset 1.36 -0.75
+travel 19 offset 1.11 -0.53
+travel 17 offset 0.86 -0.32
+travel 14 offset 0.49 -0.0
+travel 10 offset 0.0 -0.0
+travel 7 offset 0.0 -0.0
+travel 4 offset 0.0 -0.0
+travel 1 offset 0.0 -0.0
+travel 0 offset 0.0 -0.0
+
+Lead bundle route check
+164 checks, 0 failed
+
+Toolpath checks
+cover -60.5 51.6 support in hole 0
+cover -60.5 -39.6 support in hole 0
+cover 41.5 51.6 support in hole 0
+cover 41.5 -39.6 support in hole 0
+seat -49.42 43.82 n in bore 0 last support Z 56.16 seat interface points 410
+seat -42.42 -26.68 n in bore 0 last support Z 56.16 seat interface points 424
+seat 32.58 43.82 n in bore 0 last support Z 56.16 seat interface points 419
+seat 32.58 -26.18 n in bore 0 last support Z 56.16 seat interface points 420
+No disconnected islands found on all three plates in a 6 px/mm raster check of model extrusions against the previous layer and support paths. Ironing excluded. Physical fit, thermal behaviour and surface quality still need a test print.
+
+Original face, badge and slots after 3.05 mm lift. Matching loops 6 maximum deviation in bounds and length 0.0 mm
+Pink L/R/top/bottom [12.7 12.7 12.7 12.7]
+Overall margins including roll, L/R/top [20.05 20.05 20.05]
+New pink trim width and height 96.7 72.9
+Bezel seating gap per side [0.34 0.34 0.34 0.34]
+Cream face margins to bezel incl seat gap, left/right/top [14.05 14.05 14.05]
+Clear window 71.3 x 47.5 mm at -9.5 9.1
+Z 7.59 width 124.823 mm, matches original
+Z 5.15 width 130.4 mm, matches original
+Z 2.7 width 134.55 mm, matches original
+Z 0.6 width 136.4 mm, matches original
+Z -1.5 width 136.8 mm, matches original
+Z -5 width 136.8 mm, matches original
+Z -10 width 136.2 mm, matches original
+Z -14.8 width 135.1 mm, matches original
+Z -32.8 width 125.8 mm, matches original
+Z -47.0 width 120.765 mm, matches original
+Z -61.0 width 115.8 mm, matches original
+Z -68.0 width 115.2 mm, matches original
+Z -80.0 width 115.2 mm, matches original
+Assembly LCD vs window overlap in mm, L/R/T/B [0.5 0.5 0.5 0.5]
+Assembly trim and estimated LCD centres coincide at -9.5 9.1
+
+Front plane 7.6 corner radii [15.3, 15.3, 15.3, 15.3]
+Front plane -1.5 corner radii [21.3, 21.3, 21.3, 21.3]
+Both speaker grilles open across all 34 slots
+
+01
+orphans 0 []
+worst [(3.0, 53.8, 'Overhang wall', np.float64(123.167), np.float64(132.833)), (0.5, 103.4, 'Bridge', np.float64(176.5), np.float64(131.333)), (0.5, 103.4, 'Bridge', np.float64(176.167), np.float64(131.667))]
+
+02
+orphans 0 []
+worst [(15.5, 90.12, 'Bridge', np.float64(141.333), np.float64(98.667)), (15.333333333333334, 90.12, 'Bridge', np.float64(118.667), np.float64(96.167)), (15.166666666666666, 90.12, 'Bridge', np.float64(111.167), np.float64(84.5))]
+
+03
+orphans 0 []
+worst [(0.16666666666666666, 0.32, 'Overhang wall', np.float64(164.333), np.float64(128.333)), (0.16666666666666666, 0.32, 'Overhang wall', np.float64(164.0), np.float64(128.333)), (0.16666666666666666, 0.32, 'Overhang wall', np.float64(92.0), np.float64(128.333))]
+
+Longest XY distance to support interface under top edge, mm 0.445
+
+Contact widths at straight edges in mm, L/R/B/T [7.32 7.32 5.72 6.28]
+Nominal gap between the new shoulder and modelled glass 0.5 mm
+Classic speaker, flower and Pi carrier unchanged.
+4 rear fasteners. Both centre counterbores filled and both centre posts removed.
+15 open roof slots, 39 x 2.8 mm on 5.65 mm centres.
+Open 8 mm swept entry, centre at mouth -29.349999999999994
+New shell 223807.06 Vector: (X=136.8, Y=135.635, Z=92.2)
+Back 39637.46 Vector: (X=110.3, Y=109.1, Z=10.25)
+01 Four screw daisy back.step 1 True
+02 Classic Four shell - face up.step 1 True
+03 Centred pink frame.step 1 True
+Mona - classic four stereo.step 26 True
+01 Four screw daisy back.3mf 3h 35m 58s total filament weight [g] : 52.39
+Bambu vs print STL max deviation 2e-06 mm. STEP dimensions in print orientation [110.3   10.25 109.1 ]
+02 Classic Four shell - face up.3mf 18h 57m 52s total filament weight [g] : 347.31
+Bambu vs print STL max deviation 2e-06 mm. STEP dimensions in print orientation [136.8   135.635  92.2  ]
+03 Centred pink frame.3mf 1h 27m 4s total filament weight [g] : 19.45
+Bambu vs print STL max deviation 2e-06 mm. STEP dimensions in print orientation [96.7   5.32 72.9 ]
+Unchanged pink frame. Four rear screws, four carrier screws.

@@ -1,0 +1,10 @@
+MONA  /  3.5-INCH LANDSCAPE  /  EIGHT-KEY CASE
+
+Keyboard first
+1. Print 00 Two-switch fit test at 100%. The broad flat face sits on the bed. Insert two HOTUT switches through that smooth face so their clips catch underneath. Fit two of your actual 1u keycaps. Both should travel independently, return freely and stay seated when pressed at a corner.
+2. Print 01 Keyboard shell and 02 Removable floor at 100%, in their saved orientations. The keyboard face prints against the bed. Slicer check used PLA, 0.20 mm layers, three walls, 15% infill and auto supports from the build plate for the shell. Remove supports, including in the neck and cable passage. Keep the clip ledges intact.
+3. Press each switch in from the top. Hand-wire the metal contacts from below. The two rows have eight 14.1 mm square openings and 1.5 mm clip ledges. Pitch is 22 mm across and 19.05 mm front to back. CAD checks used 18.5 mm square moving caps and 13.6 mm below the deck for switch bodies, tabs and wires.
+4. Mount the bare Pico 2 on the four floor posts with M2 × 5 mm screws. Its micro-USB socket faces the left-side opening. Secure the wiring through the low tie bridge. Fasten the floor with four M2.5 × 8 mm countersunk screws. The three-wire Pico link passes up through the left-hand neck. Unplug that harness when USB-testing the Pico alone.
+
+
+Verified in CAD and Bambu Studio. Test your own switches and keycaps with the sample first.

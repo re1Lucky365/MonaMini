@@ -1,0 +1,41 @@
+import re, socket, subprocess, sys, time
+from pathlib import Path
+base=Path(__file__).resolve().parent
+want_mac='REPLACE_BOARD_MAC'
+def addresses():
+    arp=subprocess.check_output(['/usr/sbin/arp','-an'],text=True)
+    found=[]
+    for ip,mac in re.findall(r'\(([0-9.]+)\) at ([a-fA-F0-9:]+) ',arp):
+        if ':'.join(p.zfill(2) for p in mac.lower().split(':'))==want_mac:
+            found.append(ip)
+    return found
+deadline=time.monotonic()+int(sys.argv[1])
+last=None
+while time.monotonic()<deadline:
+    for ip in addresses():
+        try:
+            with socket.create_connection((ip,22),1.6) as s:
+                s.settimeout(3)
+                banner=s.recv(254)
+            if not banner.startswith(b'SSH-'): continue
+        except OSError: continue
+        if ip not in addresses(): continue
+        print('Board SSH answered at',ip,flush=True)
+        result=subprocess.run(['ssh','-F','/dev/null','-o','BatchMode=yes','-o','ConnectTimeout=5','-o','StrictHostKeyChecking=accept-new','-o','HostKeyAlias=up7000-usb','-o','UserKnownHostsFile='+str(base/'physical_known_hosts'),'-o','IdentitiesOnly=yes','-i',str(Path.home()/'.ssh/REPLACE_KEY'),'root@'+ip,'''set -e
+hostname
+cat /etc/alpine-release
+cat /sys/class/dmi/id/board_vendor /sys/class/dmi/id/board_name /sys/class/dmi/id/product_name
+cat /proc/mounts | awk '$2=="/" || $2=="/media/usb" {print}'
+printf "Ethernet MAC "; cat /sys/class/net/eth0/address
+ls /sys/block
+ls /sys/class/graphics
+ls /sys/class/sound 2>/dev/null || true
+ls /sys/bus/spi/devices 2>/dev/null || true
+ls /sys/bus/i2c/devices 2>/dev/null || true'''],text=True,capture_output=True,timeout=18)
+        if result.returncode==0:
+            print(result.stdout,flush=True)
+            sys.exit(0)
+        last=result.stderr.strip()
+    time.sleep(4)
+print('No verified board login during this check.', last or '',flush=True)
+sys.exit(1)

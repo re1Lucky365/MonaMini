@@ -1,0 +1,25 @@
+from pathlib import Path
+import os, shutil, subprocess, sys
+base=Path(__file__).parent
+tree=base/'alpine-tree'
+target=Path('/Volumes/REPLACE_USB_VOLUME')
+entries=sorted(tree.iterdir())
+expected={'apks','boot','efi','.alpine-release','up7000.apkovl.tar.gz'}
+assert {p.name for p in entries}==expected
+subprocess.run([sys.executable,str(base/'check-cruzer.py'),'before'],check=True)
+assert all(not (target/p.name).exists() for p in entries)
+def add(src,dst):
+    if src.is_symlink():
+        raise ValueError('unexpected link')
+    if src.is_dir():
+        dst.mkdir(exist_ok=False)
+        for child in sorted(src.iterdir()):
+            add(child,dst/child.name)
+    else:
+        with src.open('rb') as incoming,dst.open('xb') as outgoing:
+            shutil.copyfileobj(incoming,outgoing,1024*1024)
+for p in entries:
+    add(p,target/p.name)
+os.sync() if hasattr(os,'sync') else subprocess.run(['/bin/sync'],check=True)
+subprocess.run([sys.executable,str(base/'check-cruzer.py'),'after'],check=True)
+print('Verified all added files and existing user files.',flush=True)

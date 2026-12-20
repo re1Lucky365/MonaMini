@@ -1,0 +1,25 @@
+PICO 2 • EIGHT SWITCHES
+
+Switches
+Each switch connects one Pico GPIO to any Pico GND when pressed. Daisy-chain
+one electrical terminal of all eight switches to GND. Run the other terminal
+of each switch separately. On a bare switch use its two metal contacts.
+The firmware enables pull-ups. Key labels drawn on the render are examples.
+Upright key       BACK  UP  UNDO TALK  LEFT DOWN RIGHT SEND
+Digit                1   2     3    4     5    6     7    8
+Pico GPIO          GP3 GP2   GP1  GP0   GP7  GP6   GP5  GP4
+Pico physical        5   4     2    1    10    9     7    6
+Pico GND examples: physical 3, 8 or 13.
+The firmware sends digits 1–8, preserving the earlier number assignments.
+BOOTSEL sends F13 when tapped after startup. App actions can be bound to
+these keys separately. USB HID supports six simultaneous ordinary keys.
+The GPIO link reports all eight plus F13 independently.
+
+Three-wire Pi 5 connection (both boards unpowered during assembly)
+Pico GP8 / physical 11 (UART1 TX) → Pi physical 33 / BCM13 (UART4 RX).
+Pico GND / physical 38 → Pi physical 34 (GND).
+Pi physical 4 (+5 V) → Schottky diode anode; striped cathode → Pico VSYS,
+physical 39. A suitable part is a 1N5819. Insulate both diode leads.
+The serial signal is 3.3 V. Power belongs on VSYS. Disconnect this complete
+harness from the Pico before attaching USB for flashing or standalone tests.
+

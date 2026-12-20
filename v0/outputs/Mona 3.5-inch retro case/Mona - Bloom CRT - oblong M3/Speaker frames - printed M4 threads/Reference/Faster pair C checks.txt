@@ -1,0 +1,4 @@
+fast verified both meshes, supports off, 4 walls. Total layers 175 estimated min 88.32 grams 15.03
+Right-handed pitch for all eight holes in mm [0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7] 124 layers per hole.
+repeat verified both meshes, supports off, 4 walls. Total layers 175 estimated min 88.16 grams 15.03
+Right-handed pitch for all eight holes in mm [0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7] 124 layers per hole.

@@ -1,0 +1,93 @@
+Mona • 22° fixed tilt
+P2S • 0.4 mm • PLA Basic • Textured PEI
+
+02 Wide shell - face up.3mf
+19h 45m 44s
+total filament weight [g] : 364.07
+Maximum vertex discrepancy 0.000002 mm
+3MF SHA-256 d691be10fe5f7ad64a4f9fdccf669f633d9f086d6889ca6c5d1500578528fe89
+
+Assembly checks
+slides tested
+housing tested
+Total 218 failed 0
+
+Additional carrier travel checks in mm from seated position
+travel 92 offset 2.25 -5.2
+travel 82 offset 2.25 -5.2
+travel 68 offset 2.25 -5.2
+travel 55 offset 2.25 -5.2
+travel 47 offset 2.25 -5.2
+travel 42 offset 2.25 -5.2
+travel 37 offset 2.25 -5.2
+travel 35 offset 1.93 -5.2
+travel 34 offset 1.77 -5.2
+travel 33 offset 1.6 -5.2
+travel 32.75 offset 1.56 -4.9
+travel 32.5 offset 1.52 -4.46
+travel 32 offset 1.44 -3.57
+travel 31.5 offset 1.36 -2.69
+travel 31.1 offset 1.3 -2.16
+travel 31 offset 1.28 -2.16
+travel 30.6 offset 1.28 -2.16
+travel 30.3 offset 1.28 -2.16
+travel 30 offset 1.28 -2.16
+travel 29 offset 1.28 -2.16
+travel 27 offset 1.28 -1.87
+travel 25 offset 1.13 -1.58
+travel 23 offset 0.98 -1.3
+travel 21 offset 0.83 -1.01
+travel 19 offset 0.68 -0.72
+travel 17 offset 0.53 -0.43
+travel 14 offset 0.3 -0.0
+travel 10 offset 0.0 -0.0
+travel 7 offset 0.0 -0.0
+travel 4 offset 0.0 -0.0
+travel 1 offset 0.0 -0.0
+
+Lead bundle route check
+182 checks, 0 failed
+
+Toolpath checks
+cover -60.5 51.6 support in hole 0
+cover -60.5 -39.6 support in hole 0
+cover 41.5 51.6 support in hole 0
+cover 41.5 -39.6 support in hole 0
+cover -9.5 54.25 support in hole 0
+cover -9.5 -42.25 support in hole 0
+seat -47.75 45.2 n in bore 0 last support Z 56.16 seat interface points 408
+seat -40.75 -25.3 n in bore 0 last support Z 56.16 seat interface points 420
+seat 34.25 45.2 n in bore 0 last support Z 56.16 seat interface points 410
+seat 34.25 -24.8 n in bore 0 last support Z 56.16 seat interface points 413
+No disconnected islands found on the revised shell in a 6 px/mm raster check of model extrusions against the previous layer and support paths. Ironing excluded. Physical fit, thermal behaviour and surface quality still need a test print.
+
+Pink, all four sides [11. 11. 11. 11.]
+Seating clearance [0.34 0.34 0.34 0.34]
+Cream including seat gap, left/right/top [20. 20. 20.]
+Cream including rolled lip, left/right/top [24.5 24.5 24.5]
+Opening 71.3 47.5 centre -7.85 10.5
+Width at z -1.5 142.3
+Width at z -8 140.05
+Width at z -14 137.4
+Width at z -23 133.5
+Width at z -38 127.25
+Width at z -62 118.45
+Width at z -84.2 114.8
+
+Front plane 7.6 corner radii [11.5, 11.5, 11.5, 11.5]
+Front plane -1.5 corner radii [16.0, 16.0, 16.0, 16.0]
+Both speaker grilles open across all 34 slots
+
+02
+orphans 0 []
+worst [(16.333333333333332, 74.6, 'Overhang wall', np.float64(73.667), np.float64(78.333)), (8.0, 90.12, 'Bridge', np.float64(136.5), np.float64(83.667)), (8.0, 90.12, 'Bridge', np.float64(128.833), np.float64(91.333))]
+Open 8 mm swept entry, centre at mouth -29.349999999999994
+Old shell 208054.42 Vector: (X=136.8, Y=135.735, Z=93.6)
+Back 53114.97 Vector: (X=110.4, Y=114.6, Z=4.75)
+Frame 6338.54 Vector: (X=48, Y=105.6, Z=16.4)
+New shell 239128.99 Vector: (X=142.3, Y=139.785, Z=92.2)
+Back 39491.56 Vector: (X=110.3, Y=109.1, Z=10.25)
+01 Compact daisy back.step 1 True
+02 Wide shell - face up.step 1 True
+03 Slim pink bezel.step 1 True
+Mona - wide stereo.step 28 True

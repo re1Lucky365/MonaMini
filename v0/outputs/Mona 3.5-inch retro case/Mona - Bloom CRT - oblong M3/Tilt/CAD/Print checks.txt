@@ -1,0 +1,64 @@
+Mona • 22° fixed tilt
+P2S • 0.4 mm • PLA Basic • Textured PEI
+
+00 Fit - screen and upward USB.3mf
+1h 20m 56s
+total filament weight [g] : 26.50
+Maximum vertex discrepancy 0.000001 mm
+3MF SHA-256 e65c2511a17562259d10dae5891090d61ab83c3b42f2afb96132f7d02561ed02
+
+01 Pi carrier - USB up B.3mf
+39m 21s
+total filament weight [g] : 13.40
+Maximum vertex discrepancy 0.000000 mm
+3MF SHA-256 811b8323d7740ca553c27187b01994aee3f67d55585dbee2a0a8f4e7b46e40fa
+
+02 Mona - 22 degree shell.3mf
+12h 10m 22s
+total filament weight [g] : 214.58
+Maximum vertex discrepancy 0.000002 mm
+3MF SHA-256 99e77f09b6d3eb0d8d550be2bb6e0f0987eb365efab9336d7a8558f895e186d9
+
+03 Optional LCD centring shim.3mf
+3m 48s
+total filament weight [g] : 0.91
+Maximum vertex discrepancy 0.000000 mm
+3MF SHA-256 74adcc4234c6a8a909e353ee2f0f199e60c7c82f30687d1e4eeeae9d9945bb4f
+
+Assembly checks
+Fixture and shell have matching seats and bore depth. Fixture accepts USB, board and carrier.
+Power fit OK elbow
+Power fit OK plug
+Power fit OK lead with 0.2 radial allowance
+Rear cover and speaker slide past power lead. 5.2 mm cord gauge passes the open throat.
+front face centre -9.5 6.0
+glass centre -9.5 6.0
+outline centre -9.5 6.0
+Housing width at -3.0 = 136.8
+Housing width at -80.0 = 115.2
+Centred in both axes, optical datum matches the 480 x 320 display.
+Vertical USB-A channel checked, 8 x 14 over 64.35 height
+Original keyboard, sliding latch, trim, frame, screw head, pilot and speaker envelope checked.
+Both side rails, M4s, covers, wire exits, driver gaps and insertion checked.
+Pi ports, screw access, preplugged keyboard elbow, wire routes and carrier load checked. 576 total clearance checks
+
+Support samples
+pin 0
+pegs 0
+channels 0
+inside shell 0
+support in post bores 0
+
+Post heights
+Pi seat -28.0 -18.1 9.48 mm, path radius 2.99
+Pi seat -28.0 30.9 9.48 mm, path radius 2.99
+Pi seat 30.0 -18.1 9.48 mm, path radius 2.99
+Pi seat 30.0 30.9 9.48 mm, path radius 2.99
+
+Seat -38.5 -29.5 final layer 36.84 radius range, nozzle path 1.702746971807629 3.9908417988865623 ['Gap infill', 'Outer wall', 'Top surface']
+Seat -45.5 41.0 final layer 36.84 radius range, nozzle path 1.7071125475492293 3.990493099395433 ['Gap infill', 'Outer wall', 'Top surface']
+Seat 36.5 -29.0 final layer 36.84 radius range, nozzle path 1.7027822086221274 3.9908417988865645 ['Gap infill', 'Outer wall', 'Top surface']
+Seat 36.5 41.0 final layer 36.84 radius range, nozzle path 1.707855160720614 3.9904963548921635 ['Gap infill', 'Outer wall', 'Top surface']
+All seats terminate on exactly one layer
+
+No disconnected model islands identified by the raster screen. This checks toolpaths, not physical fit or warping.

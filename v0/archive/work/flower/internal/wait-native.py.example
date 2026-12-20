@@ -1,0 +1,17 @@
+import socket, subprocess, time
+from pathlib import Path
+end=time.monotonic()+260
+while time.monotonic()<end:
+    for h in ('192.0.2.10','192.0.2.10'):
+        try:
+            with socket.create_connection((h,22),.8) as s:
+                s.settimeout(2)
+                if not s.recv(80).startswith(b'SSH-'): continue
+            opts=['-F','/dev/null','-o','BatchMode=yes','-o','IdentitiesOnly=yes','-o','ConnectTimeout=4','-o','HostKeyAlias=up7000-usb','-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile=/tmp/mona-panel-assets/known_hosts','-i',str(Path.home()/'.ssh/REPLACE_KEY')]
+            cmd='grep -q " / ext4 " /proc/mounts && test "$(cat /sys/class/dmi/id/board_name)" = UP-ADLN01 && { cat /proc/sys/kernel/random/boot_id; grep " / ext4 " /proc/mounts; efibootmgr | head -4; cat /proc/uptime; }'
+            r=subprocess.run(['ssh',*opts,'root@'+h,cmd],timeout=9,capture_output=True,text=True)
+            if not r.returncode:
+                print('NATIVE',h,r.stdout,flush=True);raise SystemExit
+        except (OSError,subprocess.TimeoutExpired): pass
+    time.sleep(2)
+raise SystemExit('Native SSH not ready')

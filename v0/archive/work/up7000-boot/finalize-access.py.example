@@ -1,0 +1,57 @@
+import subprocess, tempfile, hashlib, shlex
+from pathlib import Path
+from datetime import datetime, timezone
+p=Path(__file__).resolve().parent
+ssh=['ssh','-F','/dev/null','-o','BatchMode=yes','-o','ConnectTimeout=8','-o','StrictHostKeyChecking=yes','-o','HostKeyAlias=up7000-usb','-o','UserKnownHostsFile='+str(p/'physical_known_hosts'),'-o','IdentitiesOnly=yes','-i',str(Path.home()/'.ssh/REPLACE_KEY'),'root@192.0.2.10']
+def run(command,body=None):
+    return subprocess.run(ssh+[command],input=body,check=True,capture_output=True).stdout.decode()
+assert run('cat /sys/class/dmi/id/board_name').strip()=='UP-ADLN01'
+# Only the bootloader module travels from Mac to UP. Host private keys stay on the UP.
+mod=(p/'boot-trace/grub-marker/loadenv.mod').read_bytes()
+run('umask 077; cat > /run/up7000-loadenv.mod',mod)
+source=p/'alpine-tree/up7000.apkovl.tar.gz'
+seed_hash=hashlib.sha256(source.read_bytes()).hexdigest()
+config_hash=hashlib.sha256((p/'alpine-tree/boot/grub/grub.cfg').read_bytes()).hexdigest()
+mod_hash=hashlib.sha256(mod).hexdigest()
+script='''set -eu
+umask 077
+usb=/media/usb
+test "$(cat "$usb/up7000-status/usb.id")" = UP7000-CRUZER-558E3248
+test "$(cat /sys/class/net/eth0/address)" = REPLACE_BOARD_MAC
+work=$(mktemp -d /run/up7000-save.XXXXXX)
+trap 'rm -rf "$work"' EXIT
+echo "SEED_HASH  $usb/up7000.apkovl.tar.gz" | sha256sum -c - >/dev/null
+echo "CFG_HASH  $usb/boot/grub/grub.cfg" | sha256sum -c - >/dev/null
+echo "MOD_HASH  /run/up7000-loadenv.mod" | sha256sum -c - >/dev/null
+mkdir "$work/seed"
+tar -xzf "$usb/up7000.apkovl.tar.gz" -C "$work/seed"
+cp -p /etc/ssh/ssh_host_ed25519_key /etc/ssh/ssh_host_ed25519_key.pub "$work/seed/etc/ssh/"
+chmod 600 "$work/seed/etc/ssh/ssh_host_ed25519_key"
+echo 'HostKey /etc/ssh/ssh_host_ed25519_key' >> "$work/seed/etc/ssh/sshd_config.d/00-up7000.conf"
+ln -s /etc/init.d/ntpd "$work/seed/etc/runlevels/default/ntpd"
+tar -czf "$work/seed.gz" -C "$work/seed" .
+tar -xzOf "$work/seed.gz" ./etc/ssh/ssh_host_ed25519_key | cmp -s - /etc/ssh/ssh_host_ed25519_key
+sed '/        save_env/i\        insmod /boot/grub/loadenv.mod' "$usb/boot/grub/grub.cfg" > "$work/grub.cfg"
+grep -q 'insmod /boot/grub/loadenv.mod' "$work/grub.cfg"
+dev=$(awk '$2=="/media/usb" && $3=="vfat"{print $1}' /proc/mounts)
+test -b "$dev"
+mount -o remount,rw "$dev" "$usb"
+trap 'sync; mount -o remount,ro "$dev" "$usb"; rm -rf "$work"' EXIT
+test ! -e "$usb/boot/grub/loadenv.mod"
+for f in "$usb/boot/grub/loadenv.new" "$usb/boot/grub/grub.new" "$usb/up7000-seed.new"; do test ! -e "$f"; done
+cp /run/up7000-loadenv.mod "$usb/boot/grub/loadenv.new"
+cmp -s /run/up7000-loadenv.mod "$usb/boot/grub/loadenv.new"
+mv "$usb/boot/grub/loadenv.new" "$usb/boot/grub/loadenv.mod"
+cp "$work/grub.cfg" "$usb/boot/grub/grub.new"
+cmp -s "$work/grub.cfg" "$usb/boot/grub/grub.new"
+mv -f "$usb/boot/grub/grub.new" "$usb/boot/grub/grub.cfg"
+cp "$work/seed.gz" "$usb/up7000-seed.new"
+cmp -s "$work/seed.gz" "$usb/up7000-seed.new"
+mv -f "$usb/up7000-seed.new" "$usb/up7000.apkovl.tar.gz"
+sync
+tar -xzOf "$usb/up7000.apkovl.tar.gz" ./etc/ssh/ssh_host_ed25519_key | cmp -s - /etc/ssh/ssh_host_ed25519_key
+echo 'Verified saved board SSH host identity.'
+'''.replace('SEED_HASH',seed_hash).replace('CFG_HASH',config_hash).replace('MOD_HASH',mod_hash)
+print(run('/bin/sh',script.encode()),end='')
+stamp=datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
+print(run('date -u -s '+shlex.quote(stamp)+' && rc-service ntpd start && rc-update add ntpd default && grep " /media/usb " /proc/mounts'),end='')

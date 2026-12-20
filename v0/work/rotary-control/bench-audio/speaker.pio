@@ -1,0 +1,15 @@
+.program speaker
+.side_set 2
+; Side-set bit 0 is BCLK, bit 1 is LRCLK. Change LRCLK one bit before each new channel.
+.wrap_target
+left_channel:
+    out pins, 1  side 0
+    jmp x-- left_channel side 1
+    out pins, 1  side 2
+    set x, 14    side 3
+right_channel:
+    out pins, 1   side 2
+    jmp x-- right_channel side 3
+    out pins, 1   side 0
+    set x, 14     side 1
+.wrap

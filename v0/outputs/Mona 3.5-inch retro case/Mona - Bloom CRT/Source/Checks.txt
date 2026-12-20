@@ -1,0 +1,43 @@
+MONA BLOOM  /  CAD AND SLICE CHECKS
+
+front face centre -9.5 6.0
+glass centre -9.5 6.0
+outline centre -9.5 6.0
+Housing width at -3.0 = 136.8
+Housing width at -80.0 = 114.0
+Centred in both axes, optical datum matches the 480 x 320 display.
+Original keyboard, sliding latch, trim, frame, screw head, pilot and speaker envelope checked.
+Both side rails, M4s, covers, wire exits, driver gaps and insertion checked.
+Pi ports, screw access, amp and mic space, wire routes and carrier load checked. 483 total clearance checks
+stock straight plug nominal shoulder gap 2.5 mm
+low side exit nominal shoulder gap 1.35 mm
+4 mm cable path to keyboard, including the shift to the foot and the latch, clear.
+z -20.8 available to outer contour 21.0 straight plug beyond 8.5 mm
+z -15.8 available to outer contour 22.29 straight plug beyond 7.21 mm
+z -10.8 available to outer contour 23.01 straight plug beyond 6.49 mm
+Additional geometric tests 105
+Knob and eight keycaps checked at rest, plus 4 mm cap travel. Knob min local Z 18.269 mm against 9.32 mm front limit.
+Envelope bbox: -78.0000001 <= x <= 59.0000001, -1.0000000222044604e-07 <= y <= 156.0404086527541, -1e-07 <= z <= 169.59400544355557
+01 M4 side frame - print two.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+02 One-piece CRT shell.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+03 Dual amp Pi carrier.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+04 Flush rear panel.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+05 Blush bezel.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+06 Tangerine flower.step solids 1 valid True
+STL solid, STEP volume, single-object plate and G-code checksum verified.
+Mona Bloom - enclosure assembly.step solids 37 valid True
+Speaker - reconstructed fit model.step solids 1 valid True
+
+01 M4 side frame - print two.stl    24.3 min   7.23 g
+02 One-piece CRT shell.stl    626.9 min   190.32 g
+03 Dual amp Pi carrier.stl    53.3 min   20.69 g
+04 Flush rear panel.stl    62.9 min   31.79 g
+05 Blush bezel.stl    33.0 min   14.07 g
+06 Tangerine flower.stl    2.4 min   0.38 g
+
+Digital checks only. The physical mount and finished print still need testing.

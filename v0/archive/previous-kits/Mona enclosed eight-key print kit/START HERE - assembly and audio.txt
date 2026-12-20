@@ -1,0 +1,111 @@
+MONA • PI 5 DESKTOP
+Eight switches • internal USB microphone • GPIO Pico • two enclosed speakers
+137 mm wide × 118 mm deep × 154.3 mm high, including feet.
+
+SPEAKER CONNECTION
+Unplug the Pi's USB-C power. The two passive speakers share one keyed white
+four-pin plug. Seat the connector in the socket marked SPEAKER on
+the Waveshare WM8960. Leave the plug intact. The HAT supplies the amplifier.
+For the simplest bench test, remove the LCD and fit the HAT squarely onto the
+Pi's 40-pin header, with pin 1 matched at both ends. Keep the USB mic in USB.
+The HAT previously failed to respond on the control bus. Playback on this
+particular HAT is still unverified.
+
+For the finished case, fix the HAT on the four 14 mm posts beside the Pico,
+away from the LCD. Use a low-profile straight-through header breakout/tap
+to branch from the Pi while the LCD stays on its header. A full-height
+stacking adapter can change the display height. Trial-fit it before closing.
+Use the same PHYSICAL pin numbers at the HAT and Pi ends:
+  2  +5 V supply             6  ground
+  3  I²C SDA                 5  I²C SCL
+ 12  I²S bit clock          35  I²S word clock
+ 40  Pi audio out to HAT    38  HAT audio in to Pi (for HAT microphones)
+The two minus speaker connections are separate driven outputs. Keep them
+away from Pi ground and from each other. Direct GPIO cannot drive these boxes.
+
+On Raspberry Pi OS, check 'aplay -l' for wm8960, then 'wpctl status -n'.
+Once it appears, use 'wpctl set-default <WM8960 playback sink ID>' and
+'wpctl set-default <USB mic source ID>', substituting the actual numbers.
+Test at low volume with a new playback stream. An app configured to target
+the paired headset by name will need to select the new sink or system default.
+Where the HAT is absent from ALSA, PipeWire routing alone cannot produce sound.
+Waveshare documents the Pi 5 driver and board setup in its wiki.
+
+If the HAT cannot be recovered, the case also has two insulated mounting
+pads for MAX98357A modules (one per 8-ohm speaker). Use these as an alternative
+to the WM8960. Each module connects to Pi 2→VIN, 6→GND, 12→BCLK, 35→LRC,
+40→DIN. Each box's + and − go ONLY to one module's speaker outputs. Use a
+matching four-pin mating pigtail to preserve the plug. Match marks LP/LN for
+left and RP/RN for right. Set each board's channel-select per its own pinout
+for separate L/R audio. Use the MAX98357A Pi playback overlay/driver for this
+variant. The USB mic remains the capture source.
+
+PRINT AND ASSEMBLE (units in mm)
+1. Print switch-fit-test at 100%. Try your actual MX-style switch before
+   printing the deck. The eight 14.1 square apertures have a 1.5 clip ledge.
+   Pitch is 22 across, 19.05 row to row. Keycaps shown are illustrative 1U.
+2. Print one each of keyboard-shell, monitor-shell, screen-trim, pi-carrier,
+   base-cover and audio-tray. Print two audio-skids and four pi-spacers.
+   STLs are oriented and placed on the print bed. Review supports for the
+   deck, monitor neck and port roofs in your slicer. Fit all parts dry first.
+3. Mount the Pi on the carrier, USB-A towards the wide mic side. Start with
+   all four 3 mm spacer rings and M2.5 × 10 screws. Slide the screen/Pi/mic
+   assembly in from the rear. Adjust the four posts equally with 1 mm shims
+   or thinner spacers so the LCD face is clear of the trim. Adding a shim
+   brings the screen forward. Keep screw tips clear of the PCB components.
+   Secure carrier with four M2.5 × 8. Seat the locating pins of the trim;
+   add small removable adhesive dots if needed.
+4. Plug the compact USB microphone into the Pi port behind the four vertical
+   grille slots. Leave the inlet open. Route short flexible wires to the
+   base through the 19 × 14 clear passage before joining both parts. Use
+   four M3 × 8 screws from the base into the monitor neck.
+5. Clip the eight switches into the deck and wire them as in the keypad
+   guide. Screw the Pico to the floor (four M2 × 5), underside clear and USB
+   towards the left. Attach the WM8960 with M2.5 screws to the separate
+   58 × 23 mounting pattern. The two alternative amplifier pads take up to
+   20 × 18 × 13 boards on insulating mounting tape.
+6. Rest one speaker horizontally across each lower pocket. Point the side
+   with two circles down towards the grille. Support only each plastic rim.
+   If the narrower housing misses the printed ledges, add 3 mm adhesive foam
+   pads under its rim so the moving surfaces clear the grille. Thread soft
+   narrow ties through the slots and across the rigid backs. Route the plug
+   through the floor's 17 × 10 opening before fixing the tray.
+7. Secure the skids under the tray with their locating pegs and removable
+   adhesive. They give sound a 5 mm exit gap above the desk. Use four
+   M2.5 × 10 from the underside wells to hold the tray and floor to the base.
+   Without the speaker tray use M2.5 × 8 through the floor alone. Shorten
+   screws if they bottom out before the joint seats.
+
+WHAT WAS CHECKED
+CAD checks covered eight individual switch openings, each printed solid,
+printed part intersections, rear installation, the top power/HDMI opening,
+microSD access, microphone and cable paths, amp and speaker envelopes. Each
+speaker pocket allows 103 × 46.4 clear between stops and 25.6 from support
+to the electronics floor. Each was checked with a 100 × 45 × 21 box.
+Waveshare's separate speaker drawing shows 92 × 36. The exact variant,
+housing rim and wiring bends still need a physical fit check. The Pi 5 and
+LCD are the measured-drawing design basis. The LCD drawing matches the
+photographed layout. The fitted stack height (24 nominal), switch family
+and mic projection from the photo (about 13) are assumptions. The mic
+allowance is 18 × 22 × 18 with 24.2 from socket to the nearest flat wall.
+The white Pico USB cable in the photo is replaced by the GPIO harness.
+Check any cooler, bulky header tap, power-plug strain relief or other
+unmeasured accessory before committing to the full print. No physical
+print or output from these speakers has been tested for this revision.
+
+REFERENCES
+Pi 5 mechanical drawing
+https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf
+Matching display reference drawing
+https://www.lcdwiki.com/res/MPI3501/3.5inch-MPI3501.pdf
+Waveshare speaker pair and alternate drawing
+https://www.waveshare.com/product/accessories/8ohm-5w-speaker.htm
+https://www.waveshare.com/img/devkit/accessories/8ohm-5w-speaker/8ohm-5w-speaker-size.jpg
+Waveshare HAT, driver and pinout (page 4)
+https://www.waveshare.com/wiki/WM8960_Audio_HAT
+https://files.waveshare.com/upload/5/54/WM8960_Audio_HAT_User_Manual_EN.pdf
+Alternative I²S amplifier
+https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/raspberry-pi-wiring
+https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/pinouts
+PipeWire routing
+https://pipewire.pages.freedesktop.org/wireplumber/man/wpctl.html

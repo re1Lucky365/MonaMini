@@ -1,0 +1,17 @@
+Mona keyboard • inset screw-on floor
+Use the shell and floor in “Full housing - inset screw-on floor.3mf” together. The shell prints on its rear edge. In use, its cream wall wraps around the bottom panel. The bottom panel is recessed 0.75 mm above the lower rim, with a nominal gap of 0.55 mm on each side.
+
+Case screws
+Use four fully threaded M3 × 10 mm socket-head screws (length measured underneath the head). Each screw starts in the round recess on the underside of the cover. Turn it gently past the two small retaining tabs until the head begins to enter the recess. The tabs are designed to grip the thread when the cover is removed.
+
+Place the cover inside the rim and start each screw in its matching corner post. The first time, turn by hand so the steel screws form threads in the 2.60 mm plastic pilots. Snug them evenly and stop when the cover seats. The little notch at the rear is accessible from underneath to lift the cover after loosening all four screws.
+
+“One corner - screw fit.3mf” reproduces one shell corner and the corresponding cover corner in their actual print orientations. This small test uses one of your screws. Check the grip with the cover detached, then fasten and undo the assembled corner. Print tolerances and screw head sizes can vary.
+
+Encoder board
+Use two M2 × 6 mm screws and two M2 washers about 0.4 mm thick. With the floor off, feed the encoder shaft through the shell from inside. Point the five-pin header toward the monitor. Both mounting holes are on one edge of the circuit board. Seen from the shaft side with the header pointing down as in the photo, they are on the left. The hole centres are 13.8 mm apart. The other edge rests on the raised seat inside the shell.
+
+Pass each screw through a washer and its existing PCB hole, then into the corresponding blind boss. The bosses have 1.80 mm printed pilots with flared entrances. For M2 machine screws, start the threads squarely with an M2 × 0.4 tap if needed. Snug both screws evenly. The washer and 1.6 mm board allow about 4 mm of thread engagement. Check that the encoder can turn and click freely.
+
+Knob
+Pink spring-grip knob.3mf prints the knob by itself, socket up. Align the D-flat and press the knob onto the shaft while supporting the encoder body. The internal flex tab holds the shaft against the drive flat. The unloaded distance from the tab to the flat is 4.83 mm for the measured 5.0 mm shaft, giving 0.17 mm nominal preload. The relief behind the tab is 1 mm wide. Actual holding force depends on filament and dimensional accuracy. Check the knob's grip by turning it both ways, pressing the encoder and gently pulling upwards.

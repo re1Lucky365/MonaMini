@@ -1,0 +1,14 @@
+INMP441   •   One mic on the Pico 2 stereo keyboard
+Disconnect all power before wiring. With the chip facing you and USB at the top, read down the right row. Follow the labels printed on the microphone board.
+
+Mic       Physical Pico 2 pin     Role
+L/R       38 GND if free          Choose the left data slot. Any spare GND works, e.g. pin 8 on the left if available.
+VDD       36 3V3(OUT)             Share the knob's 3.3 V supply. Do not use pin 37, VSYS or VBUS.
+SD        29 GP22                 Data into the Pico
+GND       28 GND                  Ground
+WS        27 GP21                 Word select from the Pico
+SCK       26 GP20                 Bit clock from the Pico
+
+Both GND jumpers can go to separate Pico ground pins. Leave existing ground connections in place. The optional older Pi UART harness also uses pin 38. Keep the sound port uncovered and use short leads. The playback-only firmware does not yet read these pins or expose an input to USB. The planned microphone interface requires 64 bit clocks per audio frame on its own clock pair. Leave both amplifiers alone.
+https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-008301-DS-1-Pico-2-Pinout.pdf
+https://invensense.tdk.com/wp-content/uploads/2015/02/INMP441.pdf#page=8

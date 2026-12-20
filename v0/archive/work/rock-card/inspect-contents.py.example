@@ -1,0 +1,74 @@
+import array, code, datetime, fcntl, hashlib, io, os, plistlib, re, socket, struct, subprocess, sys, tempfile, uuid
+from pathlib import Path
+from dissect.extfs import ExtFS
+
+def info(disk):
+    return plistlib.loads(subprocess.check_output(['diskutil', 'info', '-plist', disk]))
+
+ident=sys.argv[1]
+parts=[info(ident+'s'+str(i)) for i in (1,2,3)]
+whole=info(ident)
+assert whole['Internal'] is False and whole['TotalSize']==62599987200
+assert parts[2]['DiskUUID'].lower()=='REPLACE_VOLUME_UUID'
+sock, peer=socket.socketpair()
+p=subprocess.Popen(['/usr/libexec/authopen','-stdoutpipe','/dev/'+ident], stdout=peer)
+peer.close()
+_,cms,_,_=sock.recvmsg(128,socket.CMSG_SPACE(16))
+assert p.wait()==0, 'macOS declined read-only access'
+fds=array.array('i')
+for level,typ,value in cms:
+    if level==socket.SOL_SOCKET and typ==socket.SCM_RIGHTS:
+        fds.frombytes(value[:len(value)//fds.itemsize*fds.itemsize])
+assert len(fds)==1
+fd=fds[0]
+assert fcntl.fcntl(fd,fcntl.F_GETFL)&os.O_ACCMODE == os.O_RDONLY
+gpt=os.pread(fd,512,512)
+assert gpt[:8]==b'EFI PART'
+start,count,entry_size=struct.unpack_from('<QII',gpt,72)
+entries=os.pread(fd,4096,start*512)
+assert str(uuid.UUID(bytes_le=entries[2*entry_size+16:2*entry_size+32]))==parts[2]['DiskUUID'].lower()
+
+class Partition(io.RawIOBase):
+    def __init__(self, part):
+        self.start=part['PartitionMapPartitionOffset']
+        self.size=part['TotalSize']
+        self.pos=0
+    def readable(self): return True
+    def seekable(self): return True
+    def tell(self): return self.pos
+    def seek(self, offset, whence=0):
+        position=(0,self.pos,self.size)[whence]+offset
+        if position<0: raise ValueError('Negative seek')
+        self.pos=position
+        return position
+    def readinto(self, target):
+        n=max(0,min(len(target),self.size-self.pos))
+        if not n:return 0
+        off=self.start+self.pos
+        base=off//512*512
+        end=(off+n+511)//512*512
+        chunk=os.pread(fd,end-base,base)[off-base:off-base+n]
+        target[:len(chunk)]=chunk
+        self.pos+=len(chunk)
+        return len(chunk)
+def partition(n): return io.BufferedReader(Partition(parts[n-1]),buffer_size=65536)
+ext=ExtFS(partition(3))
+def ls(path):return sorted(n for n in ext.get(path).listdir() if n not in ('.','..'))
+def read(path,n=1000000):return ext.get(path).open().read(n)
+def cat(path,n=8000):return read(path,n).decode(errors='replace')
+def describe(path):
+    node=ext.get(path);return (node.size,str(node.mtime))
+scratch=Path(tempfile.mkdtemp(prefix='rock-evidence-',dir='/tmp'))
+os.chmod(scratch,0o700)
+def check(label,func):
+    try: print(label,func(),flush=True)
+    except Exception as e: print(label,type(e).__name__,str(e)[:200],flush=True)
+for k in ('/etc/hostname','/etc/debian_version','/boot/extlinux/extlinux.conf'):
+    check(k,lambda:cat(k))
+for k in ('/boot','/var/log','/var/log/journal','/var/lib/NetworkManager','/etc/NetworkManager/system-connections','/etc/ssh/authorized_keys','/etc/ssh/sshd_config.d','/var/lib/systemd','/usr/lib/linux-image-6.1.43-20-rk2312'):
+    check(k,lambda:ls(k))
+for k in ('/etc/machine-id','/var/log/wtmp','/boot/vmlinuz-6.1.43-20-rk2312','/boot/initrd.img-6.1.43-20-rk2312','/boot/dtbo/rk3588-dwc3-peripheral.dtbo'):
+    check(k,lambda:describe(k))
+check('enabled services',lambda:[n for n in ls('/etc/systemd/system/multi-user.target.wants') if re.search('ssh|network|radxa|first|resize',n,re.I)])
+print('Read-only inspection ready. Scratch:',scratch,flush=True)
+code.interact(banner='',local=globals(),exitmsg='')

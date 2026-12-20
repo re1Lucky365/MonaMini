@@ -1,0 +1,6 @@
+[Unit]
+Description=Mona eight-key LCD tester
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u %h/.local/share/mona-key-test/key_test.py

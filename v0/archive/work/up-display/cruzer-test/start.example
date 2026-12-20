@@ -1,0 +1,78 @@
+#!/bin/sh
+export PATH=/sbin:/usr/sbin:/bin:/usr/bin
+set -u
+mkdir -p /run/lock /run/sshd /dev/pts /mnt/cruzer
+mount -t devpts devpts /dev/pts
+mount -t efivarfs efivarfs /sys/firmware/efi/efivars 2>/dev/null || :
+hostname up7000
+echo 'UP7000 LCD rescue: starting tests' >/dev/console
+exec >>/run/lcd-boot.log 2>&1
+set -x
+cat /sys/class/dmi/id/sys_vendor /sys/class/dmi/id/board_name
+if [ "$(cat /sys/class/dmi/id/board_name)" != UP-ADLN01 ]; then
+    echo 'This test is for an UP-ADLN01. Header left idle.' >/dev/console
+    exit 0
+fi
+for mod in crc32c_generic xhci_pci usb_storage uas sd_mod vfat nls_cp437 nls_iso8859_1 mmc_block sdhci_pci ext4 r8169 realtek e1000 af_packet ipv6 efivarfs pinctrl_alderlake intel_lpss_pci gpio_keys button; do
+    modprobe "$mod" || :
+done
+mdev -s
+ip link set lo up
+# The radio is optional. Keep this recovery login on the independent Ethernet link.
+for i in $(seq 1 20); do
+    for n in /sys/class/net/*; do
+        [ "$(cat "$n/address")" = REPLACE_BOARD_MAC ] || continue
+        wired=${n##*/}
+        ip link set "$wired" up
+        udhcpc -b -t 3 -T 2 -A 4 -s /sbin/test-dhcp -i "$wired" -x hostname:up7000 >/run/lcd-dhcp.log 2>&1 &
+        break 2
+    done
+    sleep 1
+done
+for i in $(seq 1 25); do
+    for dev in /dev/sd*[0-9]; do
+        [ -b "$dev" ] || continue
+        mount -t vfat -o ro,umask=077,iocharset=iso8859-1 "$dev" /mnt/cruzer 2>/dev/null || continue
+        if [ "$(cat /mnt/cruzer/up7000-status/usb.id 2>/dev/null)" = UP7000-CRUZER-558E3248 ]; then
+            echo "$dev" > /run/test-usb
+            break 2
+        fi
+        umount /mnt/cruzer
+    done
+    sleep 1
+done
+if [ -s /run/test-usb ]; then
+    /sbin/test-log before-display
+    umask 077
+    mkdir -p /root/.ssh
+    seed=/mnt/cruzer/up7000.apkovl.tar.gz
+    if tar xOzf "$seed" root/.ssh/authorized_keys >/root/.ssh/authorized_keys &&
+       tar xOzf "$seed" etc/ssh/ssh_host_ed25519_key >/etc/ssh/ssh_host_ed25519_key &&
+       [ -s /root/.ssh/authorized_keys ] && [ -s /etc/ssh/ssh_host_ed25519_key ]; then
+        # Unlock the account for public-key login with an unknown random password.
+        set +x
+        secret=$(head -c 48 /dev/urandom | sha256sum | cut -c1-64)
+        printf 'root:%s\n' "$secret" | chpasswd
+        unset secret
+        set -x
+        /usr/sbin/sshd -f /etc/ssh/sshd_config -E /run/lcd-sshd.log
+    fi
+fi
+/sbin/test-log ssh
+for mod in upboard_fpga pinctrl_upboard spi_gpio ili9486 up7000_lcd; do
+    /sbin/test-log "loading-$mod"
+    modprobe "$mod" || break
+done
+for i in $(seq 1 10); do
+    for fb in /sys/class/graphics/fb*; do
+        [ -f "$fb/name" ] || continue
+        case "$(cat "$fb/name")" in
+            *ili9486*) /usr/local/bin/up7000-lcd-check bars "/dev/${fb##*/}" && echo bars-written > /run/lcd-result
+                       break 2 ;;
+        esac
+    done
+    sleep 1
+done
+/sbin/test-log display
+echo 'UP7000 LCD rescue: test finished' >/dev/console
+(sleep 20; /sbin/test-log final) &
