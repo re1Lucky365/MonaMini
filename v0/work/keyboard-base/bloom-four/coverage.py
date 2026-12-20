@@ -13,6 +13,9 @@ def model(a):return [i for i in a if not i[4].startswith(('Ironing','Support','B
 def check(k):
  d=pickle.load(open(Path(k)/'layers.pkl','rb'))
  print(k,flush=True)
+ if (Path(k)/'guarded.3mf').is_file():
+  from vent_supports import check_paths
+  check_paths(d)
  model_d={z:model(a) for z,a in d.items() if model(a)}
  support_d={z:[t for t in a if t[4].startswith('Support')] for z,a in d.items()}
  longs=[];orphans=[]

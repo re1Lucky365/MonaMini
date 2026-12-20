@@ -8,6 +8,14 @@ The [01 carrier](<../Flush base/01 Mona - LCD 1 mm right - carrier B.3mf>) still
 
 With the power disconnected and back removed, slide the leads through the single 5.8 mm opening in the lower shell rim, one at a time. Feed them forward into the wider underside path. Fit the Pi assembly before the speakers. Route the power lead underneath. Keep the speaker leads clear of the outer runners and plate tabs. The [orange cable paths](Preview/Leads.png) illustrate where the leads can lie. There is 4.95 mm of vertical clearance at the entrance and 5.95 mm below the speakers inside. Check that the panel seats freely before tightening.
 
-Bambu Studio estimates 16 h 17 min and 314.7 g of PLA with the P2S 0.4 mm profile. Use the open back on the plate, front up, 0.16 mm layers, snug supports and topmost ironing. The rear plate uses its previous outside-up orientation.
+## Printing and support removal
+
+Open the 07 3MF as a project in Bambu Studio. Keep the open back on the plate and the front facing up. The P2S 0.4 mm profile uses 0.16 mm layers, snug supports and topmost ironing. The slice estimates **15 h 5 min and 293.9 g of PLA**. Print the rear plate separately with the outside facing up.
+
+Three non-printing blockers keep support out of both speaker grilles and the roof vents. They are saved in the 3MF and absent from the STL. Before printing, check Preview by line type. The vent openings should be clear of support and interface lines. Keep the backing under the front face, carrier posts and projecting keyboard dock.
+
+![Case and support paths 25 mm above the plate, before and after adding the three vent blockers](<Preview/Support comparison.png>)
+
+After cooling, work from the open back. Clip the support into small sections and pull them inward. Keep tools off the thin bars and avoid using them as leverage. The toolpaths have been checked in the slicer. Support removal still needs a physical test.
 
 The CAD checks used the actual cover file, driver references, 3.6 mm modelled speaker leads and a 4.8 mm power cable. Print fit and cable flexibility need a physical check.

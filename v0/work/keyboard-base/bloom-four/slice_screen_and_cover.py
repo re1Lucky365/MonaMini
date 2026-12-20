@@ -37,9 +37,21 @@ for mode in sys.argv[2:]:
         settings={k:fast[k] for k in keys if k in fast and k in s}
         for k in ('enable_support','brim_type','raft_layers','layer_height','support_on_build_plate_only','ironing_type','initial_layer_print_height'):
             settings[k]=fast[k]
+    if mode == '07':
+        # Angle the underside bridges so the new clear strips stay short.
+        settings['bridge_angle']='18'
+    overrides=set(settings)|set('initial_layer_print_height outer_wall_speed bridge_speed elefant_foot_compensation'.split())
     s.update(settings)
     (q/'process.json').write_text(json.dumps(s))
     cmd=[cli,'--datadir',str(q/'config'),'--load-settings',str(preset/'machine.json')+';'+str(q/'process.json'),'--load-filaments',str(preset/'filament.json'),'--filament-colour',color,'--orient','0','--arrange','1','--slice','0','--outputdir',str(q),'--export-3mf',stl.with_suffix('.3mf').name,str(stl)]
+    if mode == '07':
+        from vent_supports import protect
+        # Export the centred project first. Blockers are local to the shell.
+        prepare=cmd[:cmd.index('--slice')]+['--outputdir',str(q),'--export-3mf','shell.3mf',str(stl)]
+        with (q/'prepare.log').open('w') as f:
+            subprocess.run(prepare,cwd=q,stdout=f,stderr=subprocess.STDOUT,check=True)
+        protect(q/'shell.3mf',q/'guarded.3mf',overrides)
+        cmd=[cli,'--datadir',str(q/'config'),'--orient','0','--arrange','0',*cmd[cmd.index('--slice'):-1],str(q/'guarded.3mf')]
     with (q/'slice.log').open('w') as f:subprocess.run(cmd,cwd=q,stdout=f,stderr=subprocess.STDOUT,check=True)
     res=json.loads((q/'result.json').read_text()); assert not res['return_code']
     a=res['sliced_plates'][0]; print(mode,a['warning_message'],a['total_predication'],a['filaments'],flush=True)
@@ -50,8 +62,7 @@ for mode in sys.argv[2:]:
             content=src.read(member)
             if member.filename=='Metadata/project_settings.config':
                 data=json.loads(content)
-                keys=set(settings)|set('initial_layer_print_height outer_wall_speed bridge_speed elefant_foot_compensation'.split())
-                data['different_settings_to_system'][0]=';'.join(sorted(keys&set(data)))
+                data['different_settings_to_system'][0]=';'.join(sorted(overrides&set(data)))
                 content=json.dumps(data,indent=4).encode()
             dst.writestr(member,content)
     with ZipFile(q/'ready.3mf') as z:
@@ -60,6 +71,9 @@ for mode in sys.argv[2:]:
         assert data['printer_settings_id']=='Bambu Lab P2S 0.4 nozzle'
         for k in ['enable_support','brim_type','raft_layers','ironing_type','layer_height','support_on_build_plate_only']:
             assert data[k]==settings[k],(k,data[k],settings[k])
+        if mode == '07':
+            assert data['bridge_angle']=='18'
+            assert z.read('Metadata/model_settings.config').count(b'subtype="support_blocker"')==3
         g=z.read('Metadata/plate_1.gcode')
         assert hashlib.md5(g).hexdigest()==z.read('Metadata/plate_1.gcode.md5').decode().strip().lower()
         assert (b'; FEATURE: Support' in g)==supports

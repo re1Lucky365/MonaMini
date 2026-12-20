@@ -15,7 +15,12 @@ python inset_back.py "$out/Print"
 python check_screen_and_cover.py "$out/Print" --inset --reference
 /Applications/Blender.app/Contents/MacOS/Blender -b --python-exit-code 1 -P check_flush_wires.py -- --inset "$out"
 python slice_screen_and_cover.py "$out" 07
+parser="$PWD/../bloom-tilt/pathread.py"
+(cd "$out/07" && python "$parser")
+python coverage.py "$out/07"
 ```
+
+Plate 07 includes three non-printing support blockers in the 3MF. The 18° bridge direction shortens the spans near the front rim. The check uses the saved P2S orientation and plate position. It looks for support crossing the side and roof grilles, missing interface under the front, and disconnected starts. Use the locally generated toolpaths for this check. Inspect the preview again after changing slicer settings or moving the shell.
 
 ## Raised speakers and flush base
 

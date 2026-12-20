@@ -28,6 +28,8 @@ Start with the [inset shell guide](<outputs/Mona 3.5-inch retro case/Mona - Bloo
 | Mechanical design | [Build instructions and source](work/keyboard-base/bloom-four/) · [CAD](<outputs/Mona 3.5-inch retro case/Mona - Bloom CRT - oblong M3/Tilt/Screen centred/Classic Four/Inset back/CAD/>) · [Print meshes](<outputs/Mona 3.5-inch retro case/Mona - Bloom CRT - oblong M3/Tilt/Screen centred/Classic Four/Inset back/Print/>) |
 | Pico 2 | [Stereo, keypad and microphone firmware](<outputs/Keypad/INMP441/Mona Pico 2 - stereo and INMP441.uf2>) · [source and build steps](work/pico-mic/) · [mic diagram](<outputs/Keypad/Mona - INMP441 wiring.png>) |
 
+**For the cream case, open the 07 3MF as a project in Bambu Studio.** It includes three support blockers that keep the speaker and roof vents clear. The STL contains only the shell. Print with the front facing up and the open back on the plate.
+
 Reuse the pink bezel and the no-notch daisy plate if you already have them. The revised carrier shifts the LCD 1 mm to the right. Check the screen alignment, cable clearance and panel fit before tightening the screws.
 
 Use the 480 × 320 SPI LCD, the Pi 5, eight full-height MX-style switches, one KY-040, two MAX98357A modules, two separate passive speakers and one INMP441. Check your speaker tabs and printed screw fit before final assembly.
