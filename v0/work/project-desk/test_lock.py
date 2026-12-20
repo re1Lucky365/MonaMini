@@ -1,6 +1,7 @@
 """Drive the real Desk keypad handler with synthetic events and isolated preferences."""
 
 import asyncio
+from datetime import datetime
 from itertools import permutations
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -8,7 +9,9 @@ from unittest.mock import Mock, patch
 
 from PIL import Image
 
+import clocks
 import desk
+import view
 import prefs
 from desk import ENTER, KEYS, LEFT, RIGHT, UNDO, UP, Desk
 
@@ -73,7 +76,31 @@ def run(path):
     locked()
     s = screen()
     locked()
-    with patch("view.time.strftime", return_value="12:34"):
+    with patch("clocks.datetime") as clock:
+        with (
+            patch.object(s.settings, "wake", True),
+            patch.object(s, "assistant", Mock(restricted=True, active=True, stage="Listening", words="private")),
+            patch.object(s, "song", "private draft"),
+            patch.object(s, "idle_track", side_effect=AssertionError("Locked display requested music")),
+        ):
+            for hour, style in ((6, 1), (7, 0), (18, 0), (19, 1)):
+                now = clock.now.return_value = datetime(2026, 5, 15, hour, 34)
+                plain = clocks.clock(now, style)
+                locked_image = view.render(s)
+                assert locked_image.size == (480, 320)
+                # Compare the time, date, sky and edges outside the two lock controls.
+                for rect in ((0, 68, 480, 244), (0, 0, 72, 320), (408, 0, 480, 320)):
+                    assert locked_image.crop(rect) == plain.crop(rect)
+                assert locked_image != plain
+                s.assistant.words = "another private question"
+                s.assistant.answer = "private reply"
+                s.song = "another title"
+                assert view.render(s) == locked_image
+                s.assistant.stage = "Speaking"
+                assert view.render(s) != locked_image
+                s.assistant.stage = "Listening"
+                assert clocks.idle() == plain
+        print("PASS  Locked day and night clocks, isolated artwork and private content")
         rendered = s.frame().tobytes()
         s.t.insert("secret")
         assert s.frame().tobytes() == rendered

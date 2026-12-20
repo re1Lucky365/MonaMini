@@ -561,11 +561,11 @@ def mic_panel(d, s):
 
 
 def render(s):
+    if s.mode == "locked":
+        return locked_panel(s)
     im = Image.new("RGB", (480, 320), PAPER)
     d = ImageDraw.Draw(im)
-    if s.mode == "locked":
-        locked_panel(d, s)
-    elif s.assistant and s.assistant.active:
+    if s.assistant and s.assistant.active:
         assistant_panel(d, s.assistant)
     elif s.idle:
         return clocks.idle(s.idle_track())
@@ -766,29 +766,36 @@ def padlock(d, x, y, u):
     d.line((x, y + 3 * u, x, y + 6 * u), PEACH, 2 * u)
 
 
-def locked_panel(d, s):
-    # No project names, terminal text, notifications or unlock instructions.
-    sprite(d, 5, 13, 9)
-    label(d, 49, 22, "Mona", 22, INK, True)
+def locked_panel(s):
+    # Use a fresh clock face. Never pass the player, a draft or an unlocked frame.
+    im = clocks.idle()
+    d = ImageDraw.Draw(im)
     status = "Locked"
     voice = s.assistant
     if voice and voice.restricted is True and s.settings.wake:
-        # Never draw a transcript, result or the previous unlocked stage here.
+        # Only fixed labels are safe here, even during a spoken reply.
         if voice.active:
-            status = "Locked  ·  Speaking" if voice.stage == "Speaking" else "Locked  ·  Listening" if voice.stage.startswith("Listening") else "Locked  ·  Thinking"
+            if voice.stage == "Speaking":
+                status += "  ·  Speaking"
+            elif voice.stage.startswith("Listening"):
+                status += "  ·  Listening"
+            else:
+                status += "  ·  Thinking"
         elif voice.indicator == "Hey Mona":
-            status = "Locked  ·  Hey Mona"
-    label(d, 462, 22, status, 16, PLUM, True, "rm")
-    dot(d, 240, 94, PINK, 45)
-    padlock(d, 240, 94, 3)
-    label(d, 240, 187, time.strftime("%H:%M"), 62, PLUM, True, "mm")
-    panel(d, (78, 243, 402, 293), 16, WHITE, LINE)
+            status += "  ·  Hey Mona"
+
+    half = round(font(16, True).getlength(status) / 2) + 30
+    panel(d, (240 - half, 25, 240 + half, 65), 20, PAPER, PLUM)
+    padlock(d, 264 - half, 45, 1)
+    label(d, 254, 45, status, 16, PLUM, True, "mm")
+    panel(d, (78, 246, 402, 290), 22, PAPER, PLUM)
     if s.settings.error:
         label(d, 240, 268, "Couldn’t save  ·  Try again", 16, ROSE, True, "mm")
     elif s.connected and s.volume:
         meter(d, 98, 268, s.volume, show_level=True)
     else:
         label(d, 240, 268, "Waiting for Pico", 16, DIM, True, "mm")
+    return im
 
 
 def stamp(im, idx, x, y, scale):

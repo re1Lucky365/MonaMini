@@ -1,5 +1,5 @@
 // Large-print keyboard focus view. No accounts, cookies, network calls or storage.
-// Enter selects manually. Desk can also send one explicit play shortcut.
+// Enter selects manually. Desk controls verified song or artist requests.
 (() => {
   'use strict';
   const host = document.createElement('div');
@@ -39,7 +39,7 @@
   const label = el => clean(el?.getAttribute('aria-label') || el?.innerText || el?.title);
   const tracks = () => /^\/search\/.+\/tracks/.test(location.pathname);
   let index = 0, list = [], path = '', last = '', library = false, raw = false, keys = null;
-  let playKey = false;
+  let playKey = null, mix = null;
   const normal = s => s.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
   function playable(query) {
     if(!tracks() || library || raw || !query || location.pathname!==path) return;
@@ -52,29 +52,103 @@
       !node.disabled && node.getAttribute('aria-disabled')!=='true' && !/^pause\b/i.test(label(node)));
     const credited = (row, who) => row.artists.some(a=>normal(a)===who) || normal(row.detail)===who;
     if(artist) return eligible.find(row=>normal(row.name).includes(title) && credited(row,artist))?.node;
-    // Prefer a credited performer over an unrelated song named after them.
-    // For an artist request, avoid the paused track when another song is available.
-    const byArtist = eligible.filter(row=>credited(row,title));
-    if (byArtist.length) {
-      const current = document.querySelector('[data-testid="now-playing-widget"] a[href*="/track/"]');
-      const other = current && byArtist.find(row=>row.track && row.track!==current.pathname);
-      return (other || byArtist[0]).node;
+    // Navigate via the exact credit. Spotify then owns the artist queue,
+    // including tracks beyond the small set of mounted search results.
+    for (const row of list) {
+      const link = row.artistLinks?.find(a=>a.isConnected && artistPath(a) &&
+        normal(clean(a.innerText) || label(a))===title);
+      if (link) return link;
     }
+    if (eligible.some(row=>credited(row,title))) return; // still loading links
     return eligible.find(row=>normal(row.name)===title)?.node ||
       eligible.find(row=>normal(row.name).includes(title) || normal(row.name+row.detail)===title)?.node;
   }
+  function artistPath(link) {
+    return link?.origin===location.origin &&
+      /^\/(?:intl-[^/]+\/)?artist\/[a-zA-Z0-9]+\/?$/.test(link?.pathname || '') &&
+      link.pathname.replace(/\/$/,'');
+  }
+  function shuffleMode(button) {
+    if (!button || button.disabled || button.getAttribute('aria-disabled')==='true') return 'unknown';
+    const name = label(button).toLowerCase();
+    if (/disable smart shuffle|turn off smart shuffle/.test(name)) return 'smart';
+    if (/disable shuffle|turn off shuffle|enable smart shuffle/.test(name)) return 'on';
+    if (/enable shuffle|turn on shuffle/.test(name)) return 'off';
+    for (const key of ['aria-checked','aria-pressed','data-active']) {
+      const value=button.getAttribute(key);
+      if (value==='true' || value==='false') return value==='true' ? 'on' : 'off';
+    }
+    return 'unknown';
+  }
+  // Rendering is read-only. Desk must still own the request before each action.
+  function artistStep() {
+    if (!mix || library || raw || location.pathname.replace(/\/$/,'')!==mix.path) return {};
+    const main=document.querySelector('main,[role="main"]');
+    if (!main) return {};
+    const button=main.querySelector(
+        '[data-testid="action-bar-row"] button[data-testid="play-button"],'+
+        '[data-testid="action-bar-row"] button[aria-label^="Play "],'+
+        '[data-testid="action-bar-row"] button[aria-label^="Pause "]')
+      || Array.from(main.querySelectorAll('button[data-testid="play-button"]')).find(
+        b=>!b.closest('[data-testid="tracklist-row"],[role="row"]') &&
+           normal(label(b).replace(/^(?:play|pause)\s+/i,''))===mix.who);
+    if (!button || button.disabled || button.getAttribute('aria-disabled')==='true') return {};
+    const name=label(button);
+    const heading=main.querySelector('h1,[data-testid="entityTitle"]');
+    const titles=[heading?.innerText,heading?.textContent,(document.title || '').split('|')[0],
+      name.replace(/^(?:play|pause)(?: the)?(?: artist)?[\s:]+/i,'')];
+    // The link and URL already identify the exact credited artist.
+    // Spotify adds status and playback qualifiers to some title labels.
+    if (!titles.some(t=>t && normal(t).includes(mix.who))) return {};
+    const toggle=document.querySelector('button[data-testid="control-button-shuffle"],button[data-testid="shuffle-button"]')
+      || document.querySelector('button[aria-label*="shuffle" i]');
+    const mode=shuffleMode(toggle);
+    const playing=/^pause\b/i.test(name);
+    if (mode==='on' && playing) return {state:'shuffled'};
+    if (mode==='smart' || mode==='off') {
+      // An idle player may ignore shuffle until it has a playback context.
+      // Allow at most one enable click before Play and one after it starts.
+      if (mix.started && !playing) return {};
+      if (!mix.toggled.has(mode)) return {state:mode, node:toggle};
+      if (mix.started || performance.now()-mix.lastToggle<1400) return {};
+    }
+    if (!playing && !mix.started && /^play\b/i.test(name)) return {state:'start', node:button};
+    return {};
+  }
+  function continueArtist() {
+    const {state,node}=artistStep();
+    if (!node?.isConnected) return;
+    if (state==='start') {
+      mix.started=true;
+      mix.toggled.clear();
+    } else {
+      mix.lastToggle=performance.now();
+      mix.toggled.add(state);
+    }
+    node.click();
+  }
+  function startSelection(query, artist) {
+    const target=playable(query);
+    if (!target) return;
+    const route=artistPath(target);
+    if (Boolean(route)!==artist) return; // A late result must not switch intent.
+    mix=route ? {path:route, who:normal(query), started:false, toggled:new Set()} : null;
+    target.click();
+  }
+  const signals={track:'#267153',artist:'#245292',start:'#724a90',off:'#ab5423',
+    smart:'#a12c67',shuffled:'#179887'};
   const newNode = (tag,text) => {
     const n=document.createElement(tag); n.textContent=text; return n;
   };
   function visibleControls() {
     const main = document.querySelector('main,[role="main"]') || document;
     const rows = [], seen=new Set();
-    function add(node,name,detail,kind,artists=[],track=''){
+    function add(node,name,detail,kind,artists=[],artistLinks=[]){
       if(!node || !name || node.disabled || !node.isConnected || node.closest('[aria-hidden=true]')) return;
       const id = (node.href || name) + '-' + detail;
       if (seen.has(id)) return;
       seen.add(id);
-      rows.push({node,name,detail,kind,artists,track});
+      rows.push({node,name,detail,kind,artists,artistLinks});
     }
     // Only locally mounted, user-visible navigation and music controls.
     if(!library){
@@ -85,11 +159,11 @@
       for(const row of main.querySelectorAll('[data-testid="tracklist-row"],[role="row"][aria-rowindex]')){
         const song = row.querySelector('a[href*="/track/"]');
         const name = clean(song?.innerText || row.querySelector('[data-testid="internal-track-link"],[dir="auto"]')?.innerText);
-        const artists = Array.from(row.querySelectorAll('a[href*="/artist/"]'))
-          .map(link=>clean(link.innerText) || label(link)).filter(Boolean);
+        const artistLinks=Array.from(row.querySelectorAll('a[href*="/artist/"]'));
+        const artists = artistLinks.map(link=>clean(link.innerText) || label(link)).filter(Boolean);
         const btn = row.querySelector('button[data-testid="play-button"],button[aria-label^="Play "],button[aria-label^="Pause "]');
         if(name) add(btn||song,name,artists.join(', ')||label(btn)||'Track',
-          btn?'▶':'♫',artists,song?.pathname);
+          btn?'▶':'♫',artists,artistLinks);
       }
     }
     if(library || !rows.length) {
@@ -113,7 +187,8 @@
     if (location.pathname!==path) {path=location.pathname;index=0;library=false;last='';}
     list=visibleControls();
     const ready = tracks() && playable(decodeURIComponent(path.split('/')[2]));
-    $('#ready').style.background = ready ? '#267153' : '#fff7e9';
+    const state=mix ? artistStep().state : ready && (artistPath(ready) ? 'artist' : 'track');
+    $('#ready').style.background = signals[state] || '#fff7e9';
     index=Math.min(index,Math.max(0,list.length-1));
     const start=Math.max(0,Math.min(index-1,list.length-3));
     const shown=list.slice(start,start+3);
@@ -141,8 +216,14 @@
   function setRaw(value) {raw=value;host.style.display=raw?'none':'block';last='';if (!raw) render();}
   window.addEventListener('keydown', e=>{
     if(!e.isTrusted || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.key==='F8' && mix) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (!e.repeat) continueArtist();
+      return;
+    }
+    if (['F2','F4','F9','F7','Escape','ArrowLeft','ArrowRight'].includes(e.key)) mix=null;
     if (e.key==='F7') {e.preventDefault();e.stopImmediatePropagation();setRaw(!raw);return;}
-    if (e.key==='F2' || e.key==='F4'){keys='';playKey=e.key==='F4';setRaw(false);}
+    if (['F2','F4','F9'].includes(e.key)){keys='';playKey=e.key;setRaw(false);}
     if (raw)return;
     if (keys===null && !['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Enter','Escape'].includes(e.key))return;
     e.preventDefault(); e.stopImmediatePropagation();
@@ -152,9 +233,9 @@
         const data=keys;keys=null;
         if (!/^(?:[a-f0-9]{2}){1,440}$/i.test(data))return;
         const q=new TextDecoder().decode(Uint8Array.from(data.match(/../g),x=>parseInt(x,16))).trim();
-        if(playKey) {
+        if(playKey!=='F2') {
           render();
-          playable(q)?.click();
+          startSelection(q,playKey==='F9');
         } else if(q) location.assign('/search/'+encodeURIComponent(q)+'/tracks');
       }else if(e.key==='Escape')keys=null;
       else if(/^[a-f0-9]$/i.test(e.key) && keys.length<880)keys+=e.key;

@@ -342,6 +342,14 @@ async def check(path):
                 ]
                 send.reset_mock()
                 restore.assert_not_awaited()
+            probe.side_effect = [(2, False), (3, "artist"), (3, "off"), (3, "start"), (3, "shuffled")]
+            await request("Play Amber Vale")
+            assert send.call_args_list == [
+                call("F2", "Amber Vale"), call("F9", "Amber Vale"), call("F8", ""), call("F8", "")
+            ]
+            assert confirm.await_args.kwargs["artist_only"] is True
+            restore.assert_not_awaited()
+            send.reset_mock()
             a.speaker.say.assert_awaited_once_with("What would you like to hear?")
             await request("Pause the music")
             restore.assert_not_awaited()

@@ -36,12 +36,12 @@ def song_request(words, explicit=False, play_only=False):
     )
     match = re.fullmatch(
         r"(?:(?:(?:can|could|would|will) (?:you|we)|i(?:'d|’d| would) like (?:you )?to|i want (?:you )?to|please|just|spotify)\b[ ,.!?…:-]*)*"
-        r"(play|put on|queue|request|listen to|find (?:the |a )?song|search spotify for)\b[ ,.!?…:-]+(.+)",
+        r"(play|shuffle|put on|queue|request|listen to|find (?:the |a )?song|search spotify for)\b[ ,.!?…:-]+(.+)",
         words,
         re.IGNORECASE,
     )
     if match:
-        if play_only and match[1].lower() not in ("play", "put on", "listen to"):
+        if play_only and match[1].lower() not in ("play", "shuffle", "put on", "listen to"):
             return None
         query = match[2]
     elif play_only:
@@ -74,7 +74,7 @@ def song_request(words, explicit=False, play_only=False):
         flags=re.IGNORECASE,
     )
     query = re.sub(
-        r"(?: on spotify| for me|,? please)+$", "", query, flags=re.IGNORECASE
+        r"(?: on spotify| on shuffle| for me|,? please)+$", "", query, flags=re.IGNORECASE
     )
     # Strip a conversational prefix only for unqualified searches.
     if not re.search(r"\s+by\s+", query, re.I):
@@ -92,7 +92,7 @@ def song_request(words, explicit=False, play_only=False):
     return query.strip(" ,.!?")[:110] or None
 
 
-def matches_request(query, track):
+def matches_request(query, track, *, artist_only=False):
     """Confirm playback against the local media session, including co-credits."""
     def norm(text):
         return "".join(c for c in unicodedata.normalize("NFKD", text.lower())
@@ -108,6 +108,8 @@ def matches_request(query, track):
         return bool(wanted and who and wanted in title and who in artist)
     wanted = norm(query)
     credits = {norm(a) for a in re.split(r",\s+|\s+(?:&|feat\.?|ft\.?)\s+", track.artist, flags=re.I)}
+    if artist_only:
+        return bool(wanted and (wanted == artist or wanted in credits))
     return bool(wanted and (wanted in title or wanted in credits or
                             wanted in (artist, title + artist)))
 
@@ -270,7 +272,7 @@ class Music:
                     self.due = 0
                     return pid, air, web, before
 
-    async def confirm_request(self, proc, query, active):
+    async def confirm_request(self, proc, query, active, *, artist_only=False):
         """Wait for actual Spotify playback. A sent key alone proves nothing."""
         pid = proc.pid
         deadline = time.monotonic() + 6
@@ -280,7 +282,7 @@ class Music:
                     return False
                 with suppress(OSError, ImportError, ValueError, TypeError):
                     current = await asyncio.to_thread(player, pid, None, False, True)
-                    if active() and matches_request(query, current):
+                    if active() and matches_request(query, current, artist_only=artist_only):
                         self.track = current
                         self.due = 0
                         return True

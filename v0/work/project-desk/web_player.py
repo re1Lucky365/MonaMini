@@ -15,6 +15,18 @@ SERVICE = "mona-web-player.service"
 WIDTH, HEIGHT = 1080, 720
 
 
+# Six colours of the extension's existing ready indicator. Only the
+# first two represent a new search result. The others belong to an artist.
+SIGNALS = {
+    (38, 113, 83): True,
+    (36, 82, 146): "artist",
+    (114, 74, 144): "start",
+    (171, 84, 35): "off",
+    (161, 44, 103): "smart",
+    (23, 152, 135): "shuffled",
+}
+
+
 def enabled():
     return (PROFILE / ".desk-enabled").is_file()
 
@@ -153,7 +165,7 @@ class Browser:
             marker = self.marker(d.screen().root)
             if code != "F7" and not marker:
                 return False
-            if code in ("F2", "F4"):
+            if code in ("F2", "F4", "F9"):
                 # X keycodes are layout dependent. Encode the Unicode draft
                 # in hex so punctuation cannot become a browser shortcut.
                 clean = query.strip()[:110].encode("utf8").hex()
@@ -173,7 +185,7 @@ class Browser:
         finally:
             d.close()
 
-    async def key(self, screen, code, generation=None):
+    async def key(self, screen, code, generation=None, *, artist=False):
         async with self.keys:
             if (
                 not self.browsing
@@ -195,7 +207,9 @@ class Browser:
                     # Consume the request before the first event. Never retry
                     # a Play click, even if the browser disappears mid-request.
                     query, self.autoplay = self.autoplay, ""
-                ok = await asyncio.to_thread(self.keyboard, code, query)
+                # F9 can only open a matching artist page. F4 can only play a song.
+                command = "F9" if code == "F4" and artist else code
+                ok = await asyncio.to_thread(self.keyboard, command, query)
                 if current != self.generation:
                     return
                 if code == "F2" and ok:
@@ -211,7 +225,11 @@ class Browser:
                                 and screen.mode == "spotify" and not screen.settings.locked
                                 and screen.music.process is self and screen.song is None)
 
-                    played = ok and await screen.music.confirm_request(self, query, active)
+                    if ok and artist:
+                        ok = await self.finish_artist(active)
+                    played = ok and await screen.music.confirm_request(
+                        self, query, active, artist_only=artist
+                    )
                     if not active():
                         return
                     self.close_view()
@@ -223,6 +241,26 @@ class Browser:
                     screen.music.due = 0
             except Exception:  # noqa: BLE001 - X11 can close during a key event
                 self.fault = True
+
+    async def finish_artist(self, active):
+        """Start an artist context and require ordinary shuffle, even on a cold player."""
+        deadline = time.monotonic() + 10
+        sent = set()
+        while active() and time.monotonic() < deadline:
+            await asyncio.sleep(0.12)
+            _, state = await asyncio.to_thread(self.playback_marker)
+            if not active():
+                break
+            if state == "shuffled":
+                return True
+            if state in ("start", "off", "smart") and state not in sent:
+                if state == "start":
+                    # A new Spotify context can reset the previous shuffle setting.
+                    sent.difference_update(("off", "smart"))
+                sent.add(state)
+                if not await asyncio.to_thread(self.keyboard, "F8", ""):
+                    break
+        return False
 
     def playback_marker(self):
         """Read only the extension's page token and ready flag, never the player view."""
@@ -237,7 +275,7 @@ class Browser:
             left, top = marker
             strip = root.get_image(left, top + 2, 20, 1, X.ZPixmap, 0xFFFFFFFF)
             image = Image.frombytes("RGB", (20, 1), strip.data, "raw", "BGRX")
-            return image.getpixel((10, 0)), image.getpixel((18, 0)) == (38, 113, 83)
+            return image.getpixel((10, 0)), SIGNALS.get(image.getpixel((18, 0)), False)
         finally:
             d.close()
 
@@ -277,11 +315,16 @@ class Browser:
                                 return False
                             previous = page
                             deadline = time.monotonic() + 10
-                        elif page is not None and page != previous and ready:
+                        elif page is not None and page != previous and ready in (True, "artist"):
                             # The extension also verifies the title and artist against
                             # this exact query before activating a single matching row.
-                            sent = await asyncio.to_thread(self.keyboard, "F4", query)
-                            return sent and await screen.music.confirm_request(self, query, active)
+                            command = "F9" if ready == "artist" else "F4"
+                            sent = await asyncio.to_thread(self.keyboard, command, query)
+                            if sent and ready == "artist":
+                                sent = await self.finish_artist(active)
+                            return sent and await screen.music.confirm_request(
+                                self, query, active, artist_only=ready == "artist"
+                            )
                     await asyncio.sleep(0.15)
             except Exception:  # noqa: BLE001 - X11 drivers can fail during a player restart
                 return False
@@ -301,7 +344,7 @@ class Browser:
                 buf = root.get_image(left, top, w, h, X.ZPixmap, 0xFFFFFFFF)
                 img = Image.frombytes("RGB", (w, h), buf.data, "raw", "BGRX")
                 page = img.getpixel((10, 2))
-                ready = img.getpixel((18, 2)) == (38, 113, 83)
+                ready = SIGNALS.get(img.getpixel((18, 2)), False)
                 img.paste("#fff7e9", (0, 0, 24, 8))
                 frame = img.resize((480, 320), Image.Resampling.LANCZOS)
                 frame.info.update(page=page, playable=ready)
@@ -356,10 +399,10 @@ class Browser:
                         if (
                             not page
                             or self.previous_page == page
-                            or not frame.info.get("playable")
+                            or frame.info.get("playable") not in (True, "artist")
                         ):
                             return
-                        await self.key(screen, "F4", generation)
+                        await self.key(screen, "F4", generation, artist=frame.info["playable"] == "artist")
                         return
                     self.autoplay = ""
                     # Suppress the previous page and the temporary empty state

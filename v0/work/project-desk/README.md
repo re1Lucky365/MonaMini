@@ -14,7 +14,9 @@ Start with an empty list or configure a timer you already run. For example, put 
 
 After one quiet minute the clock appears at 30% brightness or your usual level if it’s lower. Waking Mona restores your chosen brightness. During playback, a small player at the bottom shows the title, artist and song progress when available. Use ← → to change songs and ↵ to pause or resume when controls are available. After you pause, the player stays for eight seconds. Turn the dial to adjust volume. Tap Back to wake the display without sending a key to the active app.
 
-Use your configured three keys together at the configured dial level to lock or unlock. Release all three between attempts. The idle clock leaves Mona unlocked.
+Use your configured three keys together at the configured dial level to lock or unlock. Release all three between attempts. The idle clock leaves Mona unlocked. The lock screen keeps the daytime meadow and moonlit skyline, with a lock badge and live volume meter. It hides song details, transcripts and drafts.
+
+[Day preview](<../../outputs/Mona Desk/Locked day.png>) · [Night preview](<../../outputs/Mona Desk/Locked night.png>)
 
 - **Projects** keeps your existing checkouts, open terminals and unsent drafts available while you switch apps.
 - **Spotify** without the local web player opens in AirPlay mode when the optional iPhone receiver is installed. Start a song on your iPhone, open Control Centre, tap the AirPlay icon in the audio panel and choose **Mona**. Use the password on Mona’s screen if prompted. The phone and Mona need to be on the same Wi-Fi. Adjust the dial for speaker volume. Back keeps active music playing and Undo disconnects. Before playback, Back closes the receiver.
@@ -32,9 +34,11 @@ Copy the `player` directory with Desk. Its large-print view runs only on the Spo
 
 Open Spotify. Use ↓ for AirPlay or ↑ for Browse. Enter pauses or resumes a song and ← → skip tracks from the player. Back returns from Browse to the player. Back again keeps the current track playing while you switch apps.
 
-With the wake word enabled, say **“Hey Mona, play Golden Hour by JVKE”** or ask for an artist by name. For artist requests, Mona prioritises tracks that credit the artist, including collaborations. She tries a different track if the paused one is visible among the results. Say **“Hey Mona, play a song”** to have Mona ask for a title.
+To shuffle an artist’s songs, say **“Hey Mona, play Adele”** or **“Hey Mona, shuffle Adele”**. Mona follows an exact artist credit to the artist’s page and starts Spotify’s regular shuffle. The player checks that shuffle is on and the current track credits the artist. Spotify controls the queue and may carry its shuffle setting into later playback.
 
-Desk activates one matching result on the fresh search page and waits for the media session to confirm playback. A failed request leaves the previous song paused. On an unlocked screen you can use Enter to choose manually or Back to cancel a pending request. Locked playback requires both `locked_spotify` and `locked_public`.
+For a specific song, say **“Hey Mona, play Golden Hour by JVKE”**. For a follow-up prompt, say **“Hey Mona, play a song”**.
+
+Desk waits for a fresh search result and checks the media session for playback. A failed request does not automatically resume the previous song. On an unlocked screen you can use Enter to choose manually or Back to cancel a pending request. Locked playback requires both `locked_spotify` and `locked_public`.
 
 For manual selection, hold TALK in Spotify and dictate the artist and song. Undo drops one word, TALK replaces the draft, and Back cancels. Enter submits the query. Pick an item with ↑ ↓ and press Enter to activate the highlighted control. Changing pages may interrupt playback. Suggestions from Codex stay as editable drafts.
 

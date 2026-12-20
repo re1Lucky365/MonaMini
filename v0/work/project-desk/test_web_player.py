@@ -71,8 +71,29 @@ async def check(path):
         for phrase in ("play Amber Vale", "play some Amber Vale",
                        "Hey Mona, play music by Amber Vale.", "Play songs by Amber Vale"):
             assert spotify.song_request(phrase, play_only=True) == "Amber Vale"
+        assert spotify.song_request("shuffle Amber Vale", play_only=True) == "Amber Vale"
+        assert spotify.song_request("play Amber Vale on shuffle", play_only=True) == "Amber Vale"
+        with (
+            patch.object(web, "keyboard", return_value=True) as send,
+            patch.object(web, "playback_marker") as probe,
+            patch.object(asyncio, "sleep", AsyncMock()),
+        ):
+            probe.side_effect = [(2, x) for x in ("artist", "off", "off", "start", "shuffled")]
+            assert await web.finish_artist(lambda: True)
+            assert [c.args for c in send.call_args_list] == [("F8", ""), ("F8", "")]
+            send.reset_mock()
+            probe.side_effect = [(2, x) for x in ("off", "start", "off", "shuffled")]
+            assert await web.finish_artist(lambda: True)
+            assert send.call_count == 3
+            send.reset_mock()
+            probe.side_effect = [(2, "start")]
+            enabled = iter([True, False])
+            assert not await web.finish_artist(lambda: next(enabled))
+            send.assert_not_called()
         previous = spotify.Track(title="Unrelated", artist="Another Band", playing=True)
         requested = spotify.Track(title="New song", artist="Singer, Guest", playing=True)
+        assert spotify.matches_request("Guest", requested, artist_only=True)
+        assert not spotify.matches_request("New song", requested, artist_only=True)
         assert not spotify.matches_request("Singer", previous)
         assert not spotify.matches_request("Singer", spotify.Track(title="Song", artist="Singer"))
         assert spotify.matches_request("Singer", requested)
@@ -127,6 +148,15 @@ async def check(path):
             await show(2)
             assert keys.call_count == 2 and not web.browsing
             keys.assert_called_with("F4", "Example")
+            with patch.object(web, "finish_artist", AsyncMock(return_value=True)) as shuffle:
+                s.search_song("Amber Vale", autoplay=True)
+                await show(2)
+                await show(3, "artist")
+                shuffle.assert_awaited_once()
+                assert confirm.await_args.kwargs["artist_only"] is True
+                assert confirm.await_args.args[1] == "Amber Vale"
+                keys.assert_called_with("F9", "Amber Vale")
+                assert not web.browsing
             confirm.return_value = False
             s.search_song("Singer", autoplay=True)
             await show(2)
